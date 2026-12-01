@@ -1,7 +1,7 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Code, Database, Brain, Wrench, Sparkles, Award, CheckCircle2, Trophy, Cpu, Globe, Smartphone } from "lucide-react";
+import { Code, Database, Brain, Wrench, Award, CheckCircle2, Trophy, Cpu, Globe, Smartphone } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import translationsFallback from "@/data/translations.json";
 import skills from "@/data/skills.json";
@@ -154,12 +154,10 @@ const Skills: React.FC = () => {
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Heading */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center space-x-2 mb-4">
-            <Sparkles className="h-8 w-8 text-primary animate-pulse" />
-            <h2 className="text-5xl font-extrabold gradient-text font-display">
+          <div className="mb-4">
+            <h2 className="text-4xl font-bold gradient-text font-display">
               {t.title}
             </h2>
-            <Sparkles className="h-8 w-8 text-accent animate-pulse" />
           </div>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             {t.subtitle}

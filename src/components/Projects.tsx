@@ -29,7 +29,10 @@ const getTypeColor = (type: string) => {
     case "Research":
       return "bg-accent/20 text-accent border-accent/50";
     case "Mobile":
+    case "Mobile Development":
       return "bg-secondary/20 text-secondary border-secondary/50";
+    case "IoT & Hardware":
+      return "bg-amber-500/20 text-amber-300 border-amber-500/50";
     case "Web Development":
       return "bg-purple-500/20 text-purple-700 dark:text-purple-300 border-purple-500/50";
     default:

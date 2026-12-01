@@ -10,7 +10,6 @@ import {
   Calendar,
   MapPin,
   Images,
-  Sparkles,
 } from "lucide-react";
 import { fetchPublicPhotos, PortfolioPhoto, useContent } from "@/lib/contentClient";
 import galleryFallback from "@/data/gallery.json";
@@ -323,12 +322,10 @@ const Gallery: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center gap-3 mb-4">
-            <Sparkles className="h-8 w-8 text-primary animate-pulse" />
-            <h2 className="text-4xl sm:text-5xl font-extrabold font-display text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">
+          <div className="mb-4">
+            <h2 className="text-4xl font-bold font-display gradient-text">
               Gallery & Events
             </h2>
-            <Sparkles className="h-8 w-8 text-accent animate-pulse" />
           </div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Moments from workshops, conferences, and technology community events

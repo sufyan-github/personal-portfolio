@@ -5,17 +5,11 @@
     "location": "Cox's Bazar, Bangladesh",
     "year": "2024",
     "type": "Conference Paper",
-    "problem": "During geopolitical conflicts, social-media discourse is contaminated by sentiment polarisation and systemic bias, making impartial situational awareness extremely difficult.",
-    "methodology": "Compared BERT and BiLSTM approaches for sentiment and bias detection in social-media discourse about geopolitical conflicts, using WordPiece and GloVe representations.",
-    "impact": "The paper reports comparative results for sentiment classification and bias detection, highlighting the different strengths of the two approaches.",
-    "description": "Cross-analysing pipeline for sentiment and bias in geopolitical social-media discourse — surfacing measurable bias signals during conflict events.",
-    "keywords": [
-      "Sentiment Analysis",
-      "Bias Detection",
-      "Social Media",
-      "Machine Learning",
-      "NLP"
-    ],
+    "problem": "Social-media posts about geopolitical conflicts mix strong sentiment with bias, which makes the discourse hard to read impartially.",
+    "methodology": "Compared a BiLSTM with GloVe embeddings against BERT for sentiment and bias classification, with bias labels assigned by zero-shot labelling. My part: data preparation, experiments and the evaluation write-up.",
+    "impact": "BERT reached 80% bias-classification accuracy, against 76% for the LSTM model.",
+    "description": "BiLSTM (GloVe) vs BERT for sentiment and bias detection in conflict-related social-media posts; BERT reached 80% bias-classification accuracy.",
+    "keywords": ["Sentiment Analysis", "Bias Detection", "BERT", "BiLSTM", "NLP"],
     "paperUrl": "",
     "conferenceUrl": ""
   },
@@ -25,17 +19,11 @@
     "location": "Cox's Bazar, Bangladesh",
     "year": "2024",
     "type": "Conference Paper",
-    "problem": "Public-health agencies needed earlier, more reliable forecasts of Monkeypox outbreak trajectories to plan response and allocation.",
-    "methodology": "Compared XGBoost, LSTM and Prophet on monkeypox death time-series data from 2019–2023, with lag and rolling-window features.",
-    "impact": "The study reports the lowest mean squared error among the compared models for Prophet (0.4175), within its experimental setup.",
-    "description": "Comparative time-series forecasting of monkeypox deaths using XGBoost, LSTM and Prophet.",
-    "keywords": [
-      "Time-Series Forecasting",
-      "XGBoost",
-      "LSTM",
-      "Prophet",
-      "Healthcare Analytics"
-    ],
+    "problem": "Public-health planning for Monkeypox needs reliable short-term forecasts of how an outbreak will develop.",
+    "methodology": "Compared XGBoost, LSTM and Prophet on Monkeypox time-series data, using lag and rolling-window features. My part: data preparation, experiments and the evaluation write-up.",
+    "impact": "Prophet gave the lowest error of the three models (MSE 0.4175) and the highest R² (0.5911).",
+    "description": "XGBoost vs LSTM vs Prophet for Monkeypox time-series forecasting; Prophet gave the lowest MSE (0.4175).",
+    "keywords": ["Time-Series Forecasting", "XGBoost", "LSTM", "Prophet", "Healthcare Analytics"],
     "paperUrl": "",
     "conferenceUrl": ""
   }

@@ -26,6 +26,19 @@ type Cert = Omit<RawCert, "image" | "images"> & { images: { center: string } };
 
 const PLACEHOLDER = "/placeholder.svg";
 
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+/** Render stored dates (YYYY, YYYY-MM or YYYY-MM-DD) in a readable form. */
+const formatCertDate = (value: string): string => {
+  if (!value) return "";
+  const parts = value.split("-");
+  const [y, m, d] = parts;
+  const month = MONTHS[Number(m) - 1];
+  if (parts.length === 3 && month) return `${month} ${Number(d)}, ${y}`;
+  if (parts.length === 2 && month) return `${month} ${y}`;
+  return value;
+};
+
 const Certifications: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [query, setQuery] = useState("");
@@ -201,7 +214,7 @@ const Certifications: React.FC = () => {
                         </span>
                         <span className="inline-flex items-center">
                           <Calendar className="h-3 w-3 mr-1" />
-                          {cert.date}
+                          {formatCertDate(cert.date)}
                         </span>
                       </div>
                     </CardHeader>
@@ -303,7 +316,7 @@ const Certifications: React.FC = () => {
                       </span>
                       <span className="inline-flex items-center">
                         <Calendar className="h-4 w-4 mr-2" />
-                        {selectedCert.date}
+                        {formatCertDate(selectedCert.date)}
                       </span>
                       {selectedCert.credentialId && (
                         <Badge variant="secondary" className="border-primary/20">

@@ -42,6 +42,7 @@ const CommunityImpact = lazy(() => import("@/components/CommunityImpact"));
 const Testimonials = lazy(() => import("@/components/Testimonials"));
 const Blog = lazy(() => import("@/components/Blog"));
 const ResumeDownload = lazy(() => import("@/components/ResumeDownload"));
+const ThesisSpotlight = lazy(() => import("@/components/ThesisSpotlight"));
 
 const SectionFallback = () => <div className="min-h-[200px]" aria-hidden />;
 
@@ -91,6 +92,9 @@ const Index = () => {
             <CareerTimeline />
             <div id="academic">
               <Academic />
+            </div>
+            <div>
+              <ThesisSpotlight />
             </div>
             <div>
               <Experience />
@@ -217,6 +221,12 @@ const Index = () => {
                     className="text-muted-foreground hover:text-primary transition-colors py-1 hover:translate-x-1 inline-block"
                   >
                     → {t.nav.academic}
+                  </a>
+                  <a 
+                    href="#thesis" 
+                    className="text-muted-foreground hover:text-primary transition-colors py-1 hover:translate-x-1 inline-block"
+                  >
+                    → Thesis
                   </a>
                   <a 
                     href="#experience" 

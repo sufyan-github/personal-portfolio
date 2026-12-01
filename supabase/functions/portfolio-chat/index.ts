@@ -165,8 +165,8 @@ Technical Skills:
 
 Selected Projects:
 1. Traffic Sign Detection (2025) — YOLOv8, MobileNet, ResNet + web interface.
-2. Sentiment & Bias Detection in Social Media — ML/DL (ICCiT 2024).
-3. Monkeypox Outbreak Prediction — XGBoost/LSTM/Prophet (ICCiT 2024).
+2. Sentiment & Bias Detection in Social Media — BiLSTM vs BERT (ICCiT 2024).
+3. Monkeypox Outbreak Prediction — XGBoost/LSTM/Prophet comparison (ICCiT 2024).
 4. Attendance Management App — Flutter, Firebase, Riverpod.
 5. Full-Stack Web Projects — React, Node, Laravel.
 6. SpotSync smart parking and EV charging REST API — Go, Echo, GORM, PostgreSQL, STRIDE/DREAD coursework.

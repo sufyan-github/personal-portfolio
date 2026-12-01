@@ -19,58 +19,6 @@
       ]
     },
     {
-      "id": "ev01",
-      "title": "ICCiT 2024 Conference",
-      "description": "Presented two research papers on sentiment analysis and health analytics at the International Conference on Computer and Information Technology",
-      "date": "December 2024",
-      "location": "Cox's Bazar, Bangladesh",
-      "category": "Conference",
-      "images": [
-        "/gallery/iccit-2024-1.jpg",
-        "/gallery/iccit-2024-2.jpg",
-        "/gallery/iccit-2024-3.jpg"
-      ]
-    },
-    {
-      "id": "ev02",
-      "title": "Machine Learning Fundamentals Workshop - RUET",
-      "description": "Conducted hands-on workshop on Machine Learning fundamentals and practical implementation for students",
-      "date": "November 2024",
-      "location": "RUET Campus",
-      "category": "Machine Learning",
-      "images": [
-        "/gallery/ml-workshop-1.jpg",
-        "/gallery/ml-workshop-2.jpg",
-        "/gallery/ml-workshop-3.jpg"
-      ]
-    },
-    {
-      "id": "ev03",
-      "title": "IoT Project Exhibition",
-      "description": "Showcased IoT-based smart solutions at the university tech fair",
-      "date": "October 2024",
-      "location": "RUET Tech Fair",
-      "category": "Exhibition",
-      "images": [
-        "/gallery/iot-expo-1.jpg",
-        "/gallery/iot-expo-2.jpg",
-        "/gallery/iot-expo-3.jpg"
-      ]
-    },
-    {
-      "id": "ev04",
-      "title": "Hackathon Participation",
-      "description": "Team collaboration on AI-powered solutions at the regional hackathon",
-      "date": "September 2024",
-      "location": "Dhaka, Bangladesh",
-      "category": "Hackathon",
-      "images": [
-        "/gallery/hackathon-1.jpg",
-        "/gallery/hackathon-2.jpg",
-        "/gallery/hackathon-3.jpg"
-      ]
-    },
-    {
       "id": "ev05",
       "title": "Tree Plantation Drive",
       "description": "Actively participating in a campus-wide tree plantation drive to promote environmental sustainability and community engagement.",
