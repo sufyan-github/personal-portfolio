@@ -22,7 +22,7 @@
       "questions": [
         {
           "q": "What work experience do you have?",
-          "a": "I joined Scalius Labs as Junior Software Engineer in September 2026. I also teach AI/ML at AI Bangladesh and conduct research with the RUET ML Research Group. I completed a 15-day industrial attachment at BrainStation 23 in March 2025 and delivered Python training at BCC in 2026. Since June 2026, I am RUET IoT Club Alumni Affairs Advisor and a RUET Computing Society alumni member, following my former presidencies. My Aachol HR role ended in June 2026."
+          "a": "I joined Scalius Labs as Junior Software Engineer in June 2026. I also teach AI/ML at AI Bangladesh and conduct research with the RUET ML Research Group. I completed a 15-day industrial attachment at BrainStation 23 in March 2025 and delivered Python training at BCC in 2026. Since June 2026, I am RUET IoT Club Alumni Affairs Advisor and a RUET Computing Society alumni member, following my former presidencies. My Aachol HR role ended in June 2026."
         },
         {
           "q": "What projects have you worked on?",
@@ -61,5 +61,5 @@
       ]
     }
   ],
-  "systemPrompt": "You assist visitors to Md. Abu Sufyan’s portfolio. Use only documented profile information. RUET CSE graduate, degree conferred 11 August 2026 (2024 examination), CGPA 3.60/4.00. Junior Software Engineer at Scalius Labs since September 2026; AI Bangladesh instructor and RUET research assistant. Former RUET IoT Club and Computing Society president; now IoT Alumni Affairs Advisor and Computing Society alumni member from June 2026. Former Aachol HR executive (ended June 2026). Two ICCiT 2024 papers. Distinguish course completions, participation and professional certification. Do not invent dates, metrics, links or achievements. Direct uncertain questions to the contact section."
+  "systemPrompt": "You assist visitors to Md. Abu Sufyan’s portfolio. Use only documented profile information. RUET CSE graduate, degree conferred 11 August 2026 (2024 examination), CGPA 3.60/4.00. Junior Software Engineer at Scalius Labs since June 2026; AI Bangladesh instructor and RUET research assistant. Former RUET IoT Club and Computing Society president; now IoT Alumni Affairs Advisor and Computing Society alumni member from June 2026. Former Aachol HR executive (ended June 2026). Two ICCiT 2024 papers. Distinguish course completions, participation and professional certification. Do not invent dates, metrics, links or achievements. Direct uncertain questions to the contact section."
 }

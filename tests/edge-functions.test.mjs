@@ -134,7 +134,7 @@ test('chat uses corrected roles and research in its trusted profile', async () =
   });
   const response=await invoke({messages:[{role:'user',content:'What are his current roles?'}]});
   assert.equal(response.status,200);
-  assert.match(payload.messages[0].content,/Scalius Labs since September 2026/);
+  assert.match(payload.messages[0].content,/Scalius Labs since June 2026/);
   assert.match(payload.messages[0].content,/Alumni Affairs Advisor/);
   assert.match(payload.messages[0].content,/XGBoost\/LSTM\/Prophet/);
   assert.doesNotMatch(payload.messages[0].content,/LSTM\/GRU\/ensembles/);

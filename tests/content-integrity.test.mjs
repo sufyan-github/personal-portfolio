@@ -15,7 +15,7 @@ test('credential catalogue has unique records and real local previews',()=>{
 });
 test('public profile reflects confirmed career transitions',()=>{
  const experience=data('experience');
- assert.equal(experience.find(e=>e.company==='Scalius Labs').period,'September 2026 – Present');
+ assert.equal(experience.find(e=>e.company==='Scalius Labs').period,'June 2026 – Present');
  assert.equal(experience.find(e=>e.title==='Former President').period,'February 2025 – June 2026');
  assert.equal(experience.find(e=>e.title==='Alumni Affairs Advisor').period,'June 2026 – Present');
  assert.equal(experience.find(e=>e.company==='Aachol Foundation').period,'July 2025 – June 2026');

@@ -21,7 +21,7 @@ para('MD. ABU SUFYAN','NameCV');para('Software Engineering | Applied AI Research
 heading('PROFILE');para('Junior Software Engineer at Scalius Labs, AI and machine learning instructor, and RUET CSE graduate. Co-author of two ICCiT 2024 papers, with project experience in web APIs, computer vision and explainable intrusion detection. Interested in trustworthy AI, practical software engineering and research collaboration.')
 heading('EDUCATION');para('B.Sc. in Computer Science &amp; Engineering | RUET','RoleCV');para('Degree conferred: 11 August 2026 (2024 examination) | CGPA: 3.60/4.00<br/>Academic session: 2020–2021','BodyCV');para('HSC: Gurudoyal Govt College, 2020 | SSC: Alhaj Amir Uddin High School, 2018','SmallCV')
 heading('EXPERIENCE')
-role('Junior Software Engineer','Scalius Labs','September 2026 – Present','Software engineering using Codex and Claude as AI-assisted development tools.')
+role('Junior Software Engineer','Scalius Labs','June 2026 – Present','Software engineering using Codex and Claude as AI-assisted development tools.')
 role('Fellow 2026','The Earth','April 2026 – Present','Fellow in The Earth\'s 2026 fellowship programme.')
 role('Research Assistant','Machine Learning Research Group, RUET','July 2024 – Present','Developed and evaluated NLP and forecasting models; contributed to preprocessing, experiments, analysis and technical writing for two ICCiT 2024 papers.')
 role('Machine Learning & AI Instructor','Artificial Intelligence Bangladesh','March 2024 – Present','Delivered Python, machine learning, deep learning and computer vision instruction, with practical materials spanning data preparation, training and evaluation.')

@@ -2,7 +2,7 @@
   {
     "title": "Junior Software Engineer",
     "company": "Scalius Labs",
-    "period": "September 2026 \u2013 Present",
+    "period": "June 2026 \u2013 Present",
     "description": [
       "Software engineering with AI-assisted development workflows using Codex and Claude."
     ],
@@ -14,25 +14,25 @@
   {
     "title": "Fellow 2026",
     "company": "The Earth",
-    "period": "April 2026 – Present",
+    "period": "April 2026 \u2013 Present",
     "description": [
       "Fellow in The Earth's 2026 fellowship programme."
     ],
-    "location": "Remote · Bangladesh",
+    "location": "Remote \u00b7 Bangladesh",
     "logo": "/assets/logo/research.jpeg",
     "website": "",
     "featured": false
   },
   {
-    "title": "Python Trainer",
+    "title": "Contractual Trainer \u2014 Python, ML & Deep Learning",
     "company": "Bangladesh Computer Council (BCC), Rajshahi",
     "logo": "/assets/logo/research.jpeg",
     "location": "Rajshahi, Bangladesh",
-    "period": "2026",
+    "period": "August 2025 \u2013 Present",
     "website": "https://bcc.gov.bd",
     "description": [
-      "Delivered Python training at Bangladesh Computer Council (BCC), Rajshahi.",
-      "Supported practical programming instruction and learner mentoring."
+      "Deliver Python, machine learning and deep learning training at Bangladesh Computer Council (BCC), Rajshahi.",
+      "Support practical programming instruction and learner mentoring."
     ],
     "featured": true
   },
@@ -84,6 +84,7 @@
     "period": "November 2025 \u2013 June 2026",
     "website": "https://ruetcs.org",
     "description": [
+      "Co-founded the society in August 2025 and served as President from November 2025 to June 2026.",
       "Led computing research, innovation and collaborative learning initiatives.",
       "Organized technology seminars and coordinated student teams.",
       "Continues as an alumni member from June 2026."
@@ -165,7 +166,7 @@
     "company": "Volunteer for Bangladesh (VBD)",
     "logo": "/assets/logo/futurenation.jpeg",
     "location": "Rajshahi District, Bangladesh",
-    "period": "January \u2013 December 2025",
+    "period": "December 2024 \u2013 December 2025",
     "website": "https://vbd.com.bd",
     "description": [
       "Led environmental cleaning drives, tree plantation campaigns, and community awareness programs aligned with SDGs",
@@ -191,7 +192,7 @@
     "company": "Volunteer for Bangladesh (JAAGO Foundation)",
     "logo": "/assets/logo/futurenation.jpeg",
     "location": "Rajshahi, Bangladesh",
-    "period": "June 2023 \u2013 Present",
+    "period": "November 2024 \u2013 Present",
     "website": "",
     "description": [
       "Organized public health, environmental campaigns, and youth development projects",
