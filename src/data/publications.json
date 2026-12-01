@@ -10,7 +10,7 @@
     "impact": "BERT reached 80% bias-classification accuracy, against 76% for the LSTM model.",
     "description": "BiLSTM (GloVe) vs BERT for sentiment and bias detection in conflict-related social-media posts; BERT reached 80% bias-classification accuracy.",
     "keywords": ["Sentiment Analysis", "Bias Detection", "BERT", "BiLSTM", "NLP"],
-    "paperUrl": "",
+    "paperUrl": "https://doi.org/10.1109/ICCIT64611.2024.11021854",
     "conferenceUrl": ""
   },
   {
@@ -24,7 +24,7 @@
     "impact": "Prophet gave the lowest error of the three models (MSE 0.4175) and the highest R² (0.5911).",
     "description": "XGBoost vs LSTM vs Prophet for Monkeypox time-series forecasting; Prophet gave the lowest MSE (0.4175).",
     "keywords": ["Time-Series Forecasting", "XGBoost", "LSTM", "Prophet", "Healthcare Analytics"],
-    "paperUrl": "",
+    "paperUrl": "https://doi.org/10.1109/ICCIT64611.2024.11022396",
     "conferenceUrl": ""
   }
 ]

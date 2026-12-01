@@ -141,7 +141,7 @@ const Research: React.FC = () => {
                   {paper.paperUrl && paper.paperUrl !== "" && (
                     <Button asChild variant="outline" size="sm" className="glow-border hover-lift">
                       <a href={paper.paperUrl} target="_blank" rel="noreferrer">
-                        <FileText className="h-4 w-4 mr-2" /> Download Paper
+                        <FileText className="h-4 w-4 mr-2" /> View Paper
                       </a>
                     </Button>
                   )}
