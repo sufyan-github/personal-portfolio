@@ -51,7 +51,7 @@ const ThesisSpotlight: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 px-3 py-1 text-xs">
-                    Completed 2024 – 2025
+                    Completed 2025 – 2026
                   </Badge>
                   <Badge variant="secondary" className="px-3 py-1 text-xs">
                     Degree Requirement
