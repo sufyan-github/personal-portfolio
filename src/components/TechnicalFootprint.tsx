@@ -1,6 +1,6 @@
 import { useContent } from "@/lib/contentClient";
 import { useEffect, useState } from "react";
-import { Github, Code2, Trophy, GitCommit, Star, GitFork, Activity } from "lucide-react";
+import { Github, Code2, Trophy, GitCommit, Star, GitFork } from "lucide-react";
 import githubFallback from "@/data/github.json";
 import codingData from "@/data/coding_profiles.json";
 
@@ -15,7 +15,6 @@ interface Stat {
 
 
 const LEETCODE_USER = "abu_sufyan";
-const CODEFORCES_USER = "abu_sufyan_cse";
 
 const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : `${n}`);
 
@@ -29,8 +28,6 @@ const TechnicalFootprint = () => {
   const [ghCommits, setGhCommits] = useState<string>("—");
   const [lcSolved, setLcSolved] = useState<string>("—");
   const [lcRank, setLcRank] = useState<string>("—");
-  const [cfRating, setCfRating] = useState<string>("—");
-  const [cfRank, setCfRank] = useState<string>("—");
   const [liveSources, setLiveSources] = useState<string[]>([]);
   const [updated, setUpdated] = useState<string | null>(null);
 
@@ -80,24 +77,7 @@ const TechnicalFootprint = () => {
     };
 
 
-    const loadCodeforces = async () => {
-      try {
-        const res = await fetch(
-          `https://codeforces.com/api/user.info?handles=${CODEFORCES_USER}`
-        );
-        if (!res.ok) return;
-        const data = await res.json();
-        if (cancelled || data.status !== "OK" || !data.result?.[0]) return;
-        const u = data.result[0];
-        setLiveSources((sources) => [...sources, "Codeforces"]);
-        if (u.rating) setCfRating(`${u.rating}`);
-        if (u.rank) setCfRank(u.rank.replace(/\b\w/g, (c: string) => c.toUpperCase()));
-      } catch {
-        /* keep defaults */
-      }
-    };
-
-    Promise.allSettled([loadGitHub(), loadLeetCode(), loadCodeforces()]).then(() => {
+    Promise.allSettled([loadGitHub(), loadLeetCode()]).then(() => {
       if (!cancelled) setUpdated(new Date().toLocaleDateString());
     });
 
@@ -154,22 +134,6 @@ const TechnicalFootprint = () => {
       icon: <Trophy className="h-4 w-4" aria-hidden />,
       source: "LeetCode",
     },
-    {
-      label: "Codeforces Rating",
-      value: cfRating,
-      href: `https://codeforces.com/profile/${CODEFORCES_USER}`,
-      icon: <Activity className="h-4 w-4" aria-hidden />,
-      source: "Codeforces",
-
-    },
-    {
-      label: "Codeforces Rank",
-      value: cfRank,
-      href: `https://codeforces.com/profile/${CODEFORCES_USER}`,
-      icon: <Trophy className="h-4 w-4" aria-hidden />,
-      source: "Codeforces",
-
-    },
   ];
 
   return (
@@ -190,7 +154,7 @@ const TechnicalFootprint = () => {
             Technical Footprint
           </h2>
           <p className="text-muted-foreground mt-3 max-w-2xl mx-auto text-sm md:text-base">
-            Engineering activity across GitHub, LeetCode, and Codeforces. Available public APIs refresh automatically; unverified metrics remain blank.
+            Engineering activity across GitHub and LeetCode. Available public APIs refresh automatically; unverified metrics remain blank.
           </p>
         </header>
 
@@ -214,7 +178,6 @@ const TechnicalFootprint = () => {
                 <meta itemProp="position" content={`${i + 1}`} />
                 <Wrapper
                   {...wrapperProps}
-                  aria-label={`${s.label}: ${s.value} (source: ${s.source})`}
                   className="group flex flex-col gap-2 p-4 rounded-xl border border-border bg-card/40 hover:bg-card/70 hover:border-primary/40 transition-all hover:-translate-y-0.5"
                 >
                   <div className="flex items-center justify-between">

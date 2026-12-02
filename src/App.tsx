@@ -7,15 +7,17 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import SiteLayout from "@/components/layout/SiteLayout";
 import Home from "./pages/site/Home";
+// Page shells are small and load with the app, so a page's heading paints
+// without waiting for another file; the sections inside each page load lazily.
+import ResearchPage from "./pages/site/ResearchPage";
+import ProjectsPage from "./pages/site/ProjectsPage";
+import CVPage from "./pages/site/CVPage";
+import ActivitiesPage from "./pages/site/ActivitiesPage";
 import NotFound from "./pages/NotFound";
 
 // Secondary routes load on demand so home-page visitors do not download
 // the PDF viewer or the sitemap page.
 const Sitemap = lazy(() => import("./pages/Sitemap"));
-const ResearchPage = lazy(() => import("./pages/site/ResearchPage"));
-const ProjectsPage = lazy(() => import("./pages/site/ProjectsPage"));
-const CVPage = lazy(() => import("./pages/site/CVPage"));
-const ActivitiesPage = lazy(() => import("./pages/site/ActivitiesPage"));
 const Resume = lazy(() => import("./pages/Resume"));
 
 const RouteFallback = () => (

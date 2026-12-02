@@ -61,7 +61,7 @@ const REGISTRY: Record<string, Entry> = {
 
   projects: ["Work", "Projects", "Project cards with technologies and links.", CodeIcon],
   skills: ["Work", "Skills", "Skill categories and the skills in each.", WrenchIcon],
-  coding_profiles: ["Work", "Coding profiles", "LeetCode, Codeforces, HackerRank and GitHub cards.", TargetIcon],
+  coding_profiles: ["Work", "Coding profiles", "LeetCode, HackerRank and GitHub cards.", TargetIcon],
   github: ["Work", "GitHub activity", "GitHub username and the activity section.", GithubLogoIcon],
 
   publications: ["Research", "Publications", "Papers with problem, method and result.", ArticleIcon],

@@ -14,7 +14,7 @@ const PortfolioChatbot = lazy(() =>
   import("@/components/PortfolioChatbot").then((m) => ({ default: m.PortfolioChatbot })),
 );
 
-export const PageFallback = () => <div className="min-h-[60vh]" role="status" aria-label="Loading page" />;
+export const PageFallback = () => <div className="min-h-screen" role="status" aria-label="Loading page" />;
 
 /** Everything every public page shares: menu, background, footer, assistant. */
 export function SiteLayout() {
