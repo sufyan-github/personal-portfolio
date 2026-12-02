@@ -49,7 +49,13 @@ const Memberships: React.FC = () => {
                   </Badge>
                 </div>
                 <CardTitle className="text-xl group-hover:text-primary transition-colors">
-                  {membership.name}
+                  {membership.link ? (
+                    <a href={membership.link} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
+                      {membership.name}
+                    </a>
+                  ) : (
+                    membership.name
+                  )}
                 </CardTitle>
               </CardHeader>
               <CardContent>

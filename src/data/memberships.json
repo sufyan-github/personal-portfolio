@@ -3,6 +3,13 @@
   "subtitle": "Current affiliations, former leadership, campus outreach and service",
   "memberships": [
     {
+      "name": "Young Learners' Research Lab (YLRL), RUET",
+      "role": "Lab Member",
+      "logo": "/assets/logo/research.jpeg",
+      "description": "Member of the research lab led by Md. Azmain Yakin Srizon, Department of CSE, RUET.",
+      "link": "https://azmainsrizon.com/my-lab.php"
+    },
+    {
       "name": "RUET Computing Society",
       "role": "Alumni Member · Former President & Founding Member",
       "logo": "/assets/logo/research.jpeg",

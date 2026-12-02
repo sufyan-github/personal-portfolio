@@ -2,7 +2,11 @@ import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { FileText, ExternalLink, Users, Calendar } from "lucide-react";
+import { FileText, ExternalLink, Users, Calendar, FlaskConical } from "lucide-react";
+import { SiGooglescholar } from "react-icons/si";
+import ProfileLinks from "@/components/ProfileLinks";
+import { ACADEMIC_TYPES, type Social } from "@/lib/socials";
+import heroFallback from "@/data/hero.json";
 
 // =====================================================
 // JSON‑DRIVEN RESEARCH SECTION
@@ -27,12 +31,14 @@ export type Publication = {
   location?: string;
   year: string;
   type: string;
+  authors?: string[];
   description: string;
   problem?: string;
   methodology?: string;
   impact?: string;
   keywords?: string[];
   paperUrl?: string;
+  scholarUrl?: string;
   conferenceUrl?: string;
 };
 
@@ -43,6 +49,10 @@ export type RAProfile = {
   supervisorName?: string;
   profileUrl?: string;   // optional CTA link
   ctaText?: string;      // optional button label (defaults to "View Research Profile")
+  labName?: string;      // research lab the owner belongs to
+  labRole?: string;
+  labHead?: string;
+  labUrl?: string;
 };
 
 const Research: React.FC = () => {
@@ -52,6 +62,8 @@ const Research: React.FC = () => {
   const pubs = publications;
   const interests = researchInterests;
   const ra = raInfo;
+  const { value: hero } = useContent<{ socials?: Social[] }>("hero", heroFallback as { socials?: Social[] });
+  const researchProfiles = (hero.socials ?? []).filter((link) => ACADEMIC_TYPES.includes(link.type));
 
   return (
     <section id="research" className="py-20 bg-gradient-secondary">
@@ -61,6 +73,9 @@ const Research: React.FC = () => {
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Contributing to AI research with focus on social impact and healthcare applications
           </p>
+          {researchProfiles.length > 0 && (
+            <ProfileLinks links={researchProfiles} variant="labeled" className="justify-center mt-6" />
+          )}
         </div>
 
         {/* Publications */}
@@ -74,7 +89,21 @@ const Research: React.FC = () => {
               <CardHeader>
                 <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between">
                   <div className="flex-1">
-                    <CardTitle className="text-xl mb-3 leading-relaxed">{paper.title}</CardTitle>
+                    <CardTitle className="text-xl mb-2 leading-relaxed">{paper.title}</CardTitle>
+                    {paper.authors && paper.authors.length > 0 && (
+                      <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
+                        {paper.authors.map((author, i) => (
+                          <React.Fragment key={author + i}>
+                            {i > 0 && ", "}
+                            {/Abu Sufyan/i.test(author) ? (
+                              <strong className="font-semibold text-foreground">{author}</strong>
+                            ) : (
+                              author
+                            )}
+                          </React.Fragment>
+                        ))}
+                      </p>
+                    )}
                     <div className="flex flex-wrap items-center gap-4 mb-4">
                       <Badge className="bg-gradient-accent text-accent-foreground">
                         <FileText className="h-4 w-4 mr-1" />
@@ -145,7 +174,14 @@ const Research: React.FC = () => {
                       </a>
                     </Button>
                   )}
-                  {!paper.paperUrl && (
+                  {paper.scholarUrl && (
+                    <Button asChild variant="outline" size="sm" className="glow-border hover-lift">
+                      <a href={paper.scholarUrl} target="_blank" rel="noreferrer">
+                        <SiGooglescholar className="h-4 w-4 mr-2" aria-hidden="true" /> Google Scholar
+                      </a>
+                    </Button>
+                  )}
+                  {!paper.paperUrl && !paper.scholarUrl && (
                     <p className="text-sm text-muted-foreground">Paper link coming soon.</p>
                   )}
                   {paper.conferenceUrl && paper.conferenceUrl !== "" && (
@@ -181,6 +217,7 @@ const Research: React.FC = () => {
           </CardContent>
         </Card>
 
+        <div className={ra.labName ? "grid gap-6 md:grid-cols-2" : ""}>
         {/* Research Assistant Info */}
         <Card className="hover-lift glow-border bg-card/50 backdrop-blur-sm animate-slide-up">
           <CardContent className="p-8 text-center">
@@ -205,6 +242,33 @@ const Research: React.FC = () => {
             )}
           </CardContent>
         </Card>
+
+        {/* Research lab */}
+        {ra.labName && (
+          <Card className="hover-lift glow-border bg-card/50 backdrop-blur-sm animate-slide-up">
+            <CardContent className="p-8 text-center">
+              <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <FlaskConical className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">Research lab</p>
+              <h3 className="text-2xl font-bold mb-4">{ra.labName}</h3>
+              <p className="text-muted-foreground mb-4">
+                {[ra.labRole, "Department of CSE, RUET"].filter(Boolean).join(" · ")}
+              </p>
+              {ra.labHead && <p className="text-sm text-accent">Lab head: {ra.labHead}</p>}
+              {ra.labUrl && (
+                <div className="mt-6">
+                  <Button asChild variant="outline" className="glow-border">
+                    <a href={ra.labUrl} target="_blank" rel="noreferrer">
+                      <ExternalLink className="h-4 w-4 mr-2" aria-hidden="true" /> Lab page
+                    </a>
+                  </Button>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )}
+        </div>
       </div>
     </section>
   );
