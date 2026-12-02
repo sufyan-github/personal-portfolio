@@ -1,10 +1,15 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { v4 as uuidv4 } from "uuid";
 
 const Analytics = () => {
+  // One session per visit; one page view per page the visitor opens.
+  const sessionRef = useRef<string>(uuidv4());
+  const { pathname } = useLocation();
+
   useEffect(() => {
-    const sessionId = uuidv4();
+    const sessionId = sessionRef.current;
 
     // Track page view
     const trackPageView = async () => {
@@ -81,7 +86,7 @@ const Analytics = () => {
       window.removeEventListener("scroll", trackScrollDepth);
       window.removeEventListener("beforeunload", trackTimeOnPage);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 };

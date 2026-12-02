@@ -58,31 +58,8 @@ const Testimonials = () => {
       .toUpperCase();
   };
 
-  if (loading) {
-    return (
-      <section className="py-20">
-        <div className="container mx-auto px-6">
-          <div className="text-center">
-            <div className="animate-pulse space-y-4">
-              <div className="h-8 bg-muted rounded w-64 mx-auto"></div>
-              <div className="h-4 bg-muted rounded w-96 mx-auto"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  if (testimonials.length === 0) {
-    return (
-      <section className="py-20">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-4 gradient-text">What People Say</h2>
-          <p className="text-muted-foreground">Testimonials will appear here when published.</p>
-        </div>
-      </section>
-    );
-  }
+  // Nothing to show until a testimonial is published.
+  if (loading || testimonials.length === 0) return null;
 
   return (
     <section className="py-20">

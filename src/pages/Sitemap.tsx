@@ -1,5 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { sectionHref } from "@/lib/siteMap";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +12,7 @@ import {
 } from "lucide-react";
 
 const Sitemap: React.FC = () => {
+  usePageMeta("Sitemap", "Every page and section of Md. Abu Sufyan's portfolio.", "/sitemap");
   const sections = [
     {
       id: "home",
@@ -216,7 +219,7 @@ const Sitemap: React.FC = () => {
                             </CardTitle>
                             <div className="flex items-center gap-2 text-xs text-muted-foreground">
                               <MapPin className="h-3 w-3" />
-                              <code className="bg-muted px-2 py-0.5 rounded">#{section.id}</code>
+                              <code className="bg-muted px-2 py-0.5 rounded">{sectionHref(section.id)}</code>
                             </div>
                           </div>
                         </div>
@@ -225,7 +228,7 @@ const Sitemap: React.FC = () => {
                         <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                           {section.description}
                         </p>
-                        <Link to={`/#${section.id}`}>
+                        <Link to={sectionHref(section.id)}>
                           <Button 
                             variant="outline" 
                             size="sm" 

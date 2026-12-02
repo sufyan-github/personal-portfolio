@@ -399,4 +399,5 @@ All colors MUST be HSL.
 }
 
 /* Keep anchored sections visible below the fixed navigation. */
-html { scroll-padding-top: 5rem; }
+/* Room for the fixed menu plus the sticky "On this page" bar. */
+html { scroll-padding-top: 8rem; }

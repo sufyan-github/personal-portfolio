@@ -1,7 +1,8 @@
 import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowDown, Brain, Cpu, Database } from "lucide-react";
+import { ArrowRight, Brain, Cpu, Database } from "lucide-react";
+import { Link } from "react-router-dom";
 import { TypeAnimation } from "react-type-animation";
 import ResumeDownload from "@/components/ResumeDownload";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -33,14 +34,6 @@ const iconForChip = (icon: "brain" | "cpu" | "db") => {
   }
 };
 
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-const scrollToId = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-};
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 16 },
@@ -148,9 +141,11 @@ const Hero: React.FC = () => {
               {...fade(0.3)}
               className="flex flex-col sm:flex-row gap-3 mb-8 w-full sm:w-auto justify-center lg:justify-start"
             >
-              <Button size="lg" className="font-medium" onClick={() => scrollToId("projects")}>
-                {t.cta}
-                <ArrowDown className="ml-2 h-4 w-4" />
+              <Button asChild size="lg" className="font-medium">
+                <Link to="/projects">
+                  {t.cta}
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
               </Button>
               <ResumeDownload />
             </motion.div>
