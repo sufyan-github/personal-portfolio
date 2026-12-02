@@ -7,10 +7,16 @@ import { Toasty } from "@cloudflare/kumo/components/toast";
 import { TooltipProvider } from "@cloudflare/kumo/components/tooltip";
 import {
   ArrowSquareOutIcon,
+  BriefcaseIcon,
+  CertificateIcon,
+  ChatsCircleIcon,
+  CodeIcon,
   EnvelopeSimpleIcon,
   EyeIcon,
   EyeSlashIcon,
   FilePdfIcon,
+  FlaskIcon,
+  GearIcon,
   HouseIcon,
   ImagesIcon,
   LockKeyIcon,
@@ -19,6 +25,9 @@ import {
   QuotesIcon,
   SignOutIcon,
   SunIcon,
+  UserFocusIcon,
+  UsersThreeIcon,
+  type Icon,
 } from "@phosphor-icons/react";
 import { adminLogin, getAdminToken, setAdminToken } from "@/lib/contentClient";
 import { ConfirmProvider, notify, toastManager, useConfirm } from "./feedback";
@@ -32,6 +41,53 @@ import { ResumeView } from "./views/ResumeView";
 
 // ─── Routing (hash based, so the page works as a single static file) ───────
 const readRoute = () => window.location.hash.replace(/^#\/?/, "") || "overview";
+
+// ─── Sidebar menu: one folding group per area ──────────────────────────────
+interface NavItem { route: string; label: string; icon: Icon; sectionKey?: string }
+interface NavGroup { name: string; icon: Icon; items: NavItem[] }
+
+const GROUP_ICONS: Record<string, Icon> = {
+  Profile: UserFocusIcon,
+  Career: BriefcaseIcon,
+  Work: CodeIcon,
+  Research: FlaskIcon,
+  Credentials: CertificateIcon,
+  Community: UsersThreeIcon,
+  Site: GearIcon,
+};
+
+const NAV_GROUPS: NavGroup[] = [
+  ...GROUPS.map((group) => ({
+    name: group as string,
+    icon: GROUP_ICONS[group] ?? GearIcon,
+    items: SECTIONS.filter((section) => section.group === group).map((section) => ({
+      route: `content/${section.key}`,
+      label: section.label,
+      icon: section.icon,
+      sectionKey: section.key,
+    })),
+  })),
+  {
+    name: "Media",
+    icon: ImagesIcon,
+    items: [
+      { route: "photos", label: "Photos", icon: ImagesIcon },
+      { route: "resume", label: "CV / Resume", icon: FilePdfIcon },
+    ],
+  },
+  {
+    name: "Engagement",
+    icon: ChatsCircleIcon,
+    items: [
+      { route: "inbox", label: "Inbox", icon: EnvelopeSimpleIcon },
+      { route: "blog", label: "Blog", icon: NotePencilIcon },
+      { route: "testimonials", label: "Recommendations", icon: QuotesIcon },
+    ],
+  },
+].filter((group) => group.items.length > 0);
+
+/** The menu group that holds a route, or null (Overview belongs to none). */
+const groupOfRoute = (route: string) => NAV_GROUPS.find((group) => group.items.some((item) => item.route === route))?.name ?? null;
 
 const ROUTE_TITLES: Record<string, string> = {
   overview: "Overview",
@@ -118,6 +174,8 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
   const confirm = useConfirm();
   const [route, setRoute] = useState(readRoute);
   const [edited, setEdited] = useState<Set<string>>(new Set());
+  // Only one menu group is open at a time: opening one folds the rest.
+  const [openGroup, setOpenGroup] = useState<string | null>(() => groupOfRoute(readRoute()));
   const [mode, toggleMode] = useMode();
   const dirty = useRef(false);
   const setDirty = useCallback((value: boolean) => {
@@ -167,6 +225,13 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
     onSignOut();
   };
 
+  // Keep the group of the page being edited open, e.g. after choosing a
+  // section from the overview.
+  useEffect(() => {
+    const group = groupOfRoute(route);
+    if (group) setOpenGroup(group);
+  }, [route]);
+
   const sectionKey = route.startsWith("content/") ? route.slice("content/".length) : null;
   const section = sectionKey ? sectionByKey(sectionKey) : undefined;
   const title = section?.label ?? ROUTE_TITLES[route] ?? "Overview";
@@ -200,44 +265,36 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
             </Sidebar.Menu>
           </Sidebar.Group>
 
-          {GROUPS.map((group) => {
-            const items = SECTIONS.filter((item) => item.group === group);
-            if (items.length === 0) return null;
-            return (
-              <Sidebar.Group key={group}>
-                <Sidebar.GroupLabel>{group}</Sidebar.GroupLabel>
-                <Sidebar.Menu>
-                  {items.map((item) => (
-                    <Sidebar.MenuButton
-                      key={item.key}
-                      icon={item.icon}
-                      tooltip={item.label}
-                      active={sectionKey === item.key}
-                      onClick={() => go(`content/${item.key}`)}
-                    >
-                      {item.label}
-                      {edited.has(item.key) && <span className="adm-dot" title="Saved in this session" />}
-                    </Sidebar.MenuButton>
-                  ))}
-                </Sidebar.Menu>
-              </Sidebar.Group>
-            );
-          })}
-
           <Sidebar.Group>
-            <Sidebar.GroupLabel>Media</Sidebar.GroupLabel>
             <Sidebar.Menu>
-              <Sidebar.MenuButton icon={ImagesIcon} tooltip="Photos" active={route === "photos"} onClick={() => go("photos")}>Photos</Sidebar.MenuButton>
-              <Sidebar.MenuButton icon={FilePdfIcon} tooltip="CV / Resume" active={route === "resume"} onClick={() => go("resume")}>CV / Resume</Sidebar.MenuButton>
-            </Sidebar.Menu>
-          </Sidebar.Group>
-
-          <Sidebar.Group>
-            <Sidebar.GroupLabel>Engagement</Sidebar.GroupLabel>
-            <Sidebar.Menu>
-              <Sidebar.MenuButton icon={EnvelopeSimpleIcon} tooltip="Inbox" active={route === "inbox"} onClick={() => go("inbox")}>Inbox</Sidebar.MenuButton>
-              <Sidebar.MenuButton icon={NotePencilIcon} tooltip="Blog" active={route === "blog"} onClick={() => go("blog")}>Blog</Sidebar.MenuButton>
-              <Sidebar.MenuButton icon={QuotesIcon} tooltip="Recommendations" active={route === "testimonials"} onClick={() => go("testimonials")}>Recommendations</Sidebar.MenuButton>
+              {NAV_GROUPS.map((group) => {
+                const open = openGroup === group.name;
+                const holdsCurrent = group.items.some((item) => item.route === route);
+                return (
+                  <Sidebar.MenuItem key={group.name}>
+                    <Sidebar.Collapsible open={open} onOpenChange={(next: boolean) => setOpenGroup(next ? group.name : null)}>
+                      <Sidebar.CollapsibleTrigger
+                        render={
+                          <Sidebar.MenuButton icon={group.icon} tooltip={group.name} active={!open && holdsCurrent}>
+                            {group.name}
+                            <Sidebar.MenuChevron />
+                          </Sidebar.MenuButton>
+                        }
+                      />
+                      <Sidebar.CollapsibleContent>
+                        <Sidebar.MenuSub>
+                          {group.items.map((item) => (
+                            <Sidebar.MenuSubButton key={item.route} active={route === item.route} onClick={() => go(item.route)}>
+                              {item.label}
+                              {item.sectionKey && edited.has(item.sectionKey) && <span className="adm-dot" title="Saved in this session" />}
+                            </Sidebar.MenuSubButton>
+                          ))}
+                        </Sidebar.MenuSub>
+                      </Sidebar.CollapsibleContent>
+                    </Sidebar.Collapsible>
+                  </Sidebar.MenuItem>
+                );
+              })}
             </Sidebar.Menu>
           </Sidebar.Group>
         </Sidebar.Content>
