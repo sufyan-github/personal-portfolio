@@ -1,0 +1,362 @@
+{
+  "title": "Activities & Milestones",
+  "subtitle": "Dated achievements, teaching, leadership, community work and events.",
+  "items": [
+    {
+      "date": "2026-08-11",
+      "title": "B.Sc. in Computer Science & Engineering conferred",
+      "description": "RUET conferred the degree on 11 August 2026 (2024 examination), with a final CGPA of 3.60 out of 4.00.",
+      "tags": [
+        "Education",
+        "Milestone"
+      ],
+      "location": "RUET, Rajshahi",
+      "link": "/cv#academics",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2026-06",
+      "title": "Joined Scalius Labs as Junior Software Engineer",
+      "description": "Software engineering with AI-assisted development workflows.",
+      "tags": [
+        "Career",
+        "Milestone"
+      ],
+      "location": "Rajshahi",
+      "link": "/cv#experience",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2026-04",
+      "title": "Selected as a Fellow of The Earth (2026)",
+      "description": "Joined The Earth's 2026 fellowship programme.",
+      "tags": [
+        "Fellowship"
+      ],
+      "location": "Remote",
+      "link": "",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2026-02-16",
+      "title": "FutureNation Campus Volunteer Recognition",
+      "description": "Recognised by FutureNation (UNDP Bangladesh) for dedication to youth upskilling and community development as Campus Representative at RUET.",
+      "tags": [
+        "Recognition",
+        "Community"
+      ],
+      "location": "RUET, Rajshahi",
+      "link": "/cv#certifications",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2026-01-01",
+      "title": "Certificate of appreciation from Volunteer for Bangladesh",
+      "description": "Appreciation for serving as Human Resource Officer of VBD in Rajshahi District during 2025.",
+      "tags": [
+        "Recognition",
+        "Community"
+      ],
+      "location": "Rajshahi District",
+      "link": "/cv#certifications",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2025-12",
+      "title": "Youth trainer at the Ekannor Jaagoron divisional session",
+      "description": "Trained young people on civic awareness and youth empowerment with JAAGO Foundation Trust.",
+      "tags": [
+        "Teaching",
+        "Community"
+      ],
+      "location": "Bangladesh",
+      "link": "",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2025-11",
+      "title": "Became President of RUET Computing Society",
+      "description": "Led the society he co-founded in August 2025, from November 2025 to June 2026.",
+      "tags": [
+        "Leadership"
+      ],
+      "location": "RUET, Rajshahi",
+      "link": "/cv#leadership",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2025-10-30",
+      "title": "Machine learning workshop at Varendra University",
+      "description": "Conducted a hands-on machine learning and AI workshop as ML Instructor from AI Bangladesh, with the Department of CSE, Varendra University, and received a token of appreciation.",
+      "tags": [
+        "Teaching",
+        "Workshop"
+      ],
+      "location": "Department of CSE, Varendra University, Rajshahi",
+      "link": "",
+      "photoEvent": "",
+      "images": [
+        {
+          "image": "/gallery/vu-ml-workshop-1.jpg",
+          "caption": "ML workshop trainers, VU CSE"
+        },
+        {
+          "image": "/gallery/vu-ml-workshop-2.jpg",
+          "caption": "Department of CSE, Varendra University"
+        },
+        {
+          "image": "/gallery/vu-ml-workshop-3.jpg",
+          "caption": "Workshop group photo"
+        },
+        {
+          "image": "/gallery/vu-ml-workshop-4.jpg",
+          "caption": "Certificate distribution"
+        },
+        {
+          "image": "/gallery/vu-ml-workshop-5.jpg",
+          "caption": "Token of appreciation"
+        },
+        {
+          "image": "/gallery/vu-ml-workshop-6.jpg",
+          "caption": "Session photo"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "RUET Computing Society members orientation",
+      "description": "Presided over the members orientation, welcomed new members and shared the society's plans for programming and AI.",
+      "tags": [
+        "Leadership",
+        "Community"
+      ],
+      "location": "RUET, Rajshahi",
+      "link": "",
+      "photoEvent": "RUET CS Orientation 2025",
+      "images": [
+        {
+          "image": "/gallery/ruet-cs-orientation-1.jpg",
+          "caption": "Crest recognition"
+        },
+        {
+          "image": "/gallery/ruet-cs-orientation-2.jpg",
+          "caption": "Recognition of excellence"
+        },
+        {
+          "image": "/gallery/ruet-cs-orientation-3.jpg",
+          "caption": "Presidential speech"
+        },
+        {
+          "image": "/gallery/ruet-cs-orientation-4.jpg",
+          "caption": "Vision and strategy"
+        },
+        {
+          "image": "/gallery/ruet-cs-orientation-5.jpg",
+          "caption": "Group photo"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Machine learning session for RUET Computing Society",
+      "description": "Instructional session on machine learning and AI for society members, focused on real-world applications and engineering fundamentals.",
+      "tags": [
+        "Teaching",
+        "Workshop"
+      ],
+      "location": "RUET, Rajshahi",
+      "link": "",
+      "photoEvent": "",
+      "images": [
+        {
+          "image": "/gallery/ruet-ml-session-1.jpg",
+          "caption": "RUET Computing Society ML session"
+        },
+        {
+          "image": "/gallery/ruet-ml-session-2.jpg",
+          "caption": "Session in the hall"
+        },
+        {
+          "image": "/gallery/ruet-ml-session-3.jpg",
+          "caption": "Podium session"
+        }
+      ]
+    },
+    {
+      "date": "2025-08",
+      "title": "Started as Contractual Trainer at Bangladesh Computer Council",
+      "description": "Python, machine learning and deep learning training with practical learner mentoring.",
+      "tags": [
+        "Teaching",
+        "Career"
+      ],
+      "location": "BCC, Rajshahi",
+      "link": "/cv#experience",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2025-03",
+      "title": "Industrial attachment at BrainStation 23",
+      "description": "Completed the 15-day CSE 4108 industrial attachment in machine learning, working on a real-time traffic sign detection system.",
+      "tags": [
+        "Industry"
+      ],
+      "location": "Dhaka",
+      "link": "/cv#industrial-attachment",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2025-02",
+      "title": "Became President of RUET IoT Club",
+      "description": "Led the club from February 2025 to June 2026; now Alumni Affairs Advisor.",
+      "tags": [
+        "Leadership"
+      ],
+      "location": "RUET, Rajshahi",
+      "link": "/cv#leadership",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2025-02",
+      "title": "VBD volunteers meetup and Great Kindness Day",
+      "description": "Volunteer meetup and Great Kindness Day celebration with the Volunteer for Bangladesh team to discuss social impact projects.",
+      "tags": [
+        "Community"
+      ],
+      "location": "Rajshahi",
+      "link": "",
+      "photoEvent": "VBD Meetup",
+      "images": [
+        {
+          "image": "/gallery/vbd-volunteers-1.jpg",
+          "caption": "VBD volunteers meeting"
+        },
+        {
+          "image": "/gallery/vbd-volunteers-2.jpg",
+          "caption": "Social project discussion"
+        }
+      ]
+    },
+    {
+      "date": "2024-12",
+      "title": "Two papers presented at IEEE ICCIT 2024",
+      "description": "Co-authored papers on sentiment and bias detection in social media and on monkeypox outbreak forecasting, presented at the 27th ICCIT in Cox's Bazar.",
+      "tags": [
+        "Research",
+        "Publication"
+      ],
+      "location": "Cox's Bazar",
+      "link": "/research#research",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2024-11",
+      "title": "Pedal for Planet",
+      "description": "Took part in the Pedal for Planet cycling event to raise awareness of environmental issues and sustainable transport.",
+      "tags": [
+        "Environment",
+        "Community"
+      ],
+      "location": "Rajshahi",
+      "link": "",
+      "photoEvent": "Pedal for Planet",
+      "images": [
+        {
+          "image": "/gallery/pedal-for-planet-1.jpg",
+          "caption": "Pedal for Planet event"
+        },
+        {
+          "image": "/gallery/pedal-for-planet-2.jpg",
+          "caption": "Community cycling"
+        },
+        {
+          "image": "/gallery/pedal-for-planet-3.jpg",
+          "caption": "Environmental awareness drive"
+        }
+      ]
+    },
+    {
+      "date": "2024-08",
+      "title": "Tree plantation drive",
+      "description": "Took part in a campus-wide tree plantation drive promoting environmental sustainability and community engagement.",
+      "tags": [
+        "Environment",
+        "Community"
+      ],
+      "location": "Rajshahi",
+      "link": "",
+      "photoEvent": "Tree Plantation Drive",
+      "images": [
+        {
+          "image": "/gallery/tree-plantation-1.jpg",
+          "caption": "Tree plantation drive"
+        },
+        {
+          "image": "/gallery/tree-plantation-2.jpg",
+          "caption": "Planting seedlings"
+        },
+        {
+          "image": "/gallery/tree-plantation-3.jpg",
+          "caption": "Team volunteers"
+        },
+        {
+          "image": "/gallery/tree-plantation-4.jpg",
+          "caption": "Environmental awareness"
+        },
+        {
+          "image": "/gallery/tree-plantation-5.jpg",
+          "caption": "Campus green initiative"
+        }
+      ]
+    },
+    {
+      "date": "2024-07",
+      "title": "Joined the Machine Learning Research Group at RUET",
+      "description": "Research assistant working on sentiment analysis and predictive modelling.",
+      "tags": [
+        "Research"
+      ],
+      "location": "RUET, Rajshahi",
+      "link": "/research",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2024-03",
+      "title": "Started teaching machine learning at AI Bangladesh",
+      "description": "Hands-on training in machine learning, deep learning, computer vision and data science for students and professionals.",
+      "tags": [
+        "Teaching",
+        "Career"
+      ],
+      "location": "Rajshahi",
+      "link": "/cv#experience",
+      "photoEvent": "",
+      "images": []
+    },
+    {
+      "date": "2021-08-27",
+      "title": "Joint 22nd place, Bangladesh Chemistry Olympiad",
+      "description": "Preliminary round of the 11th Bangladesh Chemistry Olympiad 2020, held on 27 August 2021.",
+      "tags": [
+        "Competition",
+        "Recognition"
+      ],
+      "location": "Kishoreganj",
+      "link": "/cv#certifications",
+      "photoEvent": "",
+      "images": []
+    }
+  ]
+}

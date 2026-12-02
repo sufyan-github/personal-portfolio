@@ -18,7 +18,7 @@ export const PAGES: PageInfo[] = [
   { path: "/research", label: "Research", description: "Publications, thesis, research interests and lab." },
   { path: "/projects", label: "Projects", description: "Software, AI and IoT projects, plus coding activity." },
   { path: "/cv", label: "CV", description: "Education, experience, leadership, skills and certificates." },
-  { path: "/activities", label: "Activities", description: "Achievements, community work, memberships and events." },
+  { path: "/activities", label: "Activities", description: "Dated milestones and events, community work, memberships and recommendations." },
 ];
 
 /** Default menu: the pages, then a jump to the contact form. */
@@ -51,11 +51,10 @@ export const SECTIONS: SectionInfo[] = [
   { id: "languages-skills", label: "Languages", path: "/cv" },
   { id: "certifications", label: "Certificates", path: "/cv" },
 
-  { id: "achievements", label: "Achievements", path: "/activities" },
+  { id: "activities", label: "Timeline", path: "/activities" },
   { id: "community", label: "Community", path: "/activities" },
   { id: "memberships", label: "Memberships", path: "/activities" },
-  { id: "gallery", label: "Gallery", path: "/activities" },
-  { id: "testimonials", label: "Testimonials", path: "/activities" },
+  { id: "testimonials", label: "Recommendations", path: "/activities" },
   { id: "blog", label: "Blog", path: "/activities" },
 ];
 
@@ -63,6 +62,9 @@ export const SECTIONS: SectionInfo[] = [
 const ALIASES: Record<string, string> = {
   academic: "academics",
   resume: "academics",
+  achievements: "activities",
+  gallery: "activities",
+  recommendations: "testimonials",
 };
 
 export const sectionsForPath = (path: string) => SECTIONS.filter((section) => section.path === path);

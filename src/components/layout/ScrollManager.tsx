@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { locateSection } from "@/lib/siteMap";
 
@@ -13,8 +13,13 @@ const prefersReducedMotion = () =>
 export function ScrollManager() {
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
+  // Jumps within the page being read animate; arriving from another page jumps
+  // straight to the section, as a browser does with an anchor link.
+  const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
+    const samePage = lastPath.current === pathname;
+    lastPath.current = pathname;
     if (!hash) {
       window.scrollTo({ top: 0, behavior: "auto" });
       return;
@@ -27,18 +32,20 @@ export function ScrollManager() {
       return;
     }
 
-    let frame = 0;
+    // Poll with timers rather than animation frames: frames pause in tabs
+    // that are not being drawn, which left redirected links unscrolled.
+    let timer = 0;
     const started = Date.now();
     const tryScroll = () => {
       const target = document.getElementById(id);
       if (target) {
-        target.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+        target.scrollIntoView({ block: "start", behavior: samePage && !prefersReducedMotion() ? "smooth" : "auto" });
         return;
       }
-      if (Date.now() - started < 4000) frame = requestAnimationFrame(tryScroll);
+      if (Date.now() - started < 5000) timer = window.setTimeout(tryScroll, 100);
     };
-    frame = requestAnimationFrame(tryScroll);
-    return () => cancelAnimationFrame(frame);
+    timer = window.setTimeout(tryScroll, 0);
+    return () => window.clearTimeout(timer);
   }, [pathname, hash, navigate]);
 
   return null;
