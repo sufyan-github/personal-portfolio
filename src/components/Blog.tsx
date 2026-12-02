@@ -22,7 +22,6 @@ const Blog = () => {
   const [loading, setLoading] = useState(true);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [showAll, setShowAll] = useState(false);
-  const [error, setError] = useState(false);
 
   useEffect(() => {
     fetchPosts();
@@ -38,7 +37,6 @@ const Blog = () => {
       if (error) throw error;
       setPosts(data || []);
     } catch (error) {
-      setError(true);
       console.error('Error fetching blog posts:', error);
     } finally {
       setLoading(false);
@@ -59,39 +57,8 @@ const Blog = () => {
     return Math.ceil(wordCount / wordsPerMinute);
   };
 
-  if (loading) {
-    return (
-      <section id="blog" className="py-20 bg-gradient-secondary">
-        <div className="container mx-auto px-6">
-          <div className="text-center">
-            <div className="animate-pulse space-y-4">
-              <div className="h-8 bg-muted rounded w-64 mx-auto"></div>
-              <div className="h-4 bg-muted rounded w-96 mx-auto"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  if (posts.length === 0) {
-    return (
-      <section id="blog" className="py-20 bg-gradient-secondary">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 gradient-text">Latest Articles</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Insights on AI, machine learning, and technology
-            </p>
-          </div>
-          <div className="text-center">
-            <BookOpen className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-            <p className="text-lg text-muted-foreground">{error ? "Articles are temporarily unavailable. Please try again later." : "More articles coming soon!"}</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
+  // Nothing to show until a post is published.
+  if (loading || posts.length === 0) return null;
 
   return (
     <section id="blog" className="py-20 bg-gradient-secondary">

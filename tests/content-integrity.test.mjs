@@ -58,3 +58,14 @@ test('research profiles, author lists and lab membership are linked',()=>{
  assert.match(data('ra_profile').labUrl,/^https:\/\/azmainsrizon\.com\//);
  assert.match(data('education')[0].description,/supervised by Md\. Azmain Yakin Srizon/);
 });
+test('menu links point at pages that exist',()=>{
+ const routes=['/','/research','/projects','/cv','/activities'];
+ const items=data('navigation').items;
+ assert.ok(items.length>=5);
+ for(const item of items){
+  const [path]=item.href.split('#');
+  assert.ok(routes.includes(path||'/'),`${item.name}: unknown page ${item.href}`);
+ }
+ const sitemap=readFileSync(new URL('../public/sitemap.xml',import.meta.url),'utf8');
+ for(const r of routes) assert.ok(sitemap.includes(`https://abusufyan.online${r}</loc>`),`sitemap.xml missing ${r}`);
+});

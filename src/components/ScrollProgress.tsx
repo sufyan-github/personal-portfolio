@@ -1,25 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { sectionsForPath } from "@/lib/siteMap";
 
-const sections = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "academic", label: "Academic" },
-  { id: "experience", label: "Experience" },
-  { id: "industrial-attachment", label: "Training" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "research", label: "Research" },
-  { id: "certifications", label: "Certifications" },
-  { id: "achievements", label: "Achievements" },
-  { id: "memberships", label: "Memberships" },
-  { id: "coding", label: "Coding" },
-  { id: "gallery", label: "Gallery" },
-  { id: "contact", label: "Contact" },
-];
+// The rail lists the sections of the page being viewed.
+
 
 export const ScrollProgress = () => {
   const [progress, setProgress] = useState(0);
   const [activeSection, setActiveSection] = useState(0);
+  const { pathname } = useLocation();
+  const sections = useMemo(() => sectionsForPath(pathname), [pathname]);
 
   useEffect(() => {
     const updateProgress = () => {
@@ -45,7 +35,7 @@ export const ScrollProgress = () => {
     updateProgress();
 
     return () => window.removeEventListener("scroll", updateProgress);
-  }, []);
+  }, [sections]);
 
   return (
     <>
@@ -58,6 +48,7 @@ export const ScrollProgress = () => {
       </div>
 
       {/* Section Indicators - Right Side */}
+      {sections.length >= 3 && (
       <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-2">
         {sections.map((section, index) => (
           <button
@@ -92,6 +83,7 @@ export const ScrollProgress = () => {
           </button>
         ))}
       </div>
+      )}
     </>
   );
 };
