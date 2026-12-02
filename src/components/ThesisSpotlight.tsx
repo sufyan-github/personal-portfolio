@@ -48,6 +48,9 @@ const ThesisSpotlight: React.FC = () => {
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground mt-1">
                     CNN-BiLSTM NIDS with Adversarial Defense & XAI
                   </h3>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Supervisor: <span className="font-medium text-foreground">Md. Azmain Yakin Srizon</span>, Assistant Professor, Department of CSE, RUET
+                  </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 px-3 py-1 text-xs">

@@ -45,3 +45,16 @@ test('professional certification is distinguished from preparatory courses',()=>
  assert.equal(certs.find(c=>c.id===8).date,'2025-09-21');
  assert.equal(certs.find(c=>c.id===17).kind,'Registration');
 });
+test('research profiles, author lists and lab membership are linked',()=>{
+ const types=data('hero').socials.map(s=>s.type);
+ for(const t of ['scholar','orcid','researchgate','ieee']) assert.ok(types.includes(t),`hero socials missing ${t}`);
+ assert.ok(data('hero').socials.find(s=>s.type==='orcid').href.endsWith('0009-0005-5708-6452'));
+ const pubs=data('publications');
+ for(const p of pubs){
+  assert.ok(Array.isArray(p.authors)&&p.authors.some(a=>/Abu Sufyan/.test(a)),`${p.title}: author list must include him`);
+  assert.ok(p.paperUrl||p.scholarUrl,`${p.title}: needs a paper or Scholar link`);
+ }
+ assert.equal(pubs.find(p=>p.conference==='EFAST 2026').type,'Accepted Abstract');
+ assert.match(data('ra_profile').labUrl,/^https:\/\/azmainsrizon\.com\//);
+ assert.match(data('education')[0].description,/supervised by Md\. Azmain Yakin Srizon/);
+});

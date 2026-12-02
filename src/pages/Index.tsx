@@ -10,7 +10,8 @@ import About from "@/components/About";
 import ProfessionalBackground from "@/components/ProfessionalBackground";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { BackToTop } from "@/components/BackToTop";
-import { Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
+import ProfileLinks from "@/components/ProfileLinks";
 import { useLanguage } from "@/contexts/LanguageContext";
 import translationsFallback from "@/data/translations.json";
 
@@ -171,33 +172,7 @@ const Index = () => {
                 <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
                   {t.footer.about}
                 </p>
-                <div className="flex gap-3">
-                  <a
-                    href={contactLink("Github")}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-3 rounded-lg bg-muted hover:bg-primary/20 border border-border hover:border-primary/50 transition-all hover:scale-110"
-                    aria-label="GitHub"
-                  >
-                    <Github className="h-5 w-5" />
-                  </a>
-                  <a
-                    href={contactLink("Linkedin")}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-3 rounded-lg bg-muted hover:bg-primary/20 border border-border hover:border-primary/50 transition-all hover:scale-110"
-                    aria-label="LinkedIn"
-                  >
-                    <Linkedin className="h-5 w-5" />
-                  </a>
-                  <a
-                    href={contactLink("Mail")}
-                    className="p-3 rounded-lg bg-muted hover:bg-primary/20 border border-border hover:border-primary/50 transition-all hover:scale-110"
-                    aria-label="Email"
-                  >
-                    <Mail className="h-5 w-5" />
-                  </a>
-                </div>
+                <ProfileLinks links={hero.socials ?? []} variant="tile" className="gap-3" />
               </div>
 
               {/* Quick Navigation - Split into 2 columns */}

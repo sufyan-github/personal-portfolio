@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowDown, Github, Linkedin, Mail, Brain, Cpu, Database } from "lucide-react";
+import { ArrowDown, Brain, Cpu, Database } from "lucide-react";
 import { TypeAnimation } from "react-type-animation";
 import ResumeDownload from "@/components/ResumeDownload";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -9,8 +9,8 @@ import translationsFallback from "@/data/translations.json";
 import heroData from "@/data/hero.json";
 import { useContent } from "@/lib/contentClient";
 import AchievementSlider from "@/components/AchievementSlider";
-
-type Social = { label: string; type: "email" | "linkedin" | "github" | "custom"; href: string };
+import ProfileLinks from "@/components/ProfileLinks";
+import type { Social } from "@/lib/socials";
 
 type HeroConfig = {
   name: string;
@@ -156,36 +156,8 @@ const Hero: React.FC = () => {
             </motion.div>
 
             {cfg.socials?.length > 0 && (
-              <motion.div
-                {...fade(0.35)}
-                className="flex flex-wrap gap-2 justify-center lg:justify-start"
-              >
-                {cfg.socials.map((s) => {
-                  const Icon =
-                    s.type === "email" ? Mail : s.type === "linkedin" ? Linkedin : Github;
-                  const href =
-                    s.type === "email" && !s.href.startsWith("mailto:")
-                      ? `mailto:${s.href}`
-                      : s.href;
-                  return (
-                    <Button
-                      key={s.label}
-                      asChild
-                      variant="outline"
-                      size="icon"
-                      className="rounded-full"
-                    >
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={s.label}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </a>
-                    </Button>
-                  );
-                })}
+              <motion.div {...fade(0.35)}>
+                <ProfileLinks links={cfg.socials} variant="icon" className="justify-center lg:justify-start" />
               </motion.div>
             )}
           </div>

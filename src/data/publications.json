@@ -1,6 +1,40 @@
 [
   {
+    "title": "A Review on Real-Time Accident Detection and Severity Analysis in CCTV Surveillance Using Deep Learning",
+    "authors": [
+      "M. A. Hossain",
+      "M. A. Raihan",
+      "Md. Abu Sufyan",
+      "M. Abdullah",
+      "K. B. Mahbub"
+    ],
+    "conference": "EFAST 2026",
+    "location": "",
+    "year": "2026",
+    "type": "Accepted Abstract",
+    "description": "Accepted conference abstract reviewing deep-learning approaches to real-time accident detection and severity analysis in CCTV surveillance video. The full paper is not yet published.",
+    "keywords": [
+      "Computer Vision",
+      "Deep Learning",
+      "Video Surveillance",
+      "Accident Detection"
+    ],
+    "paperUrl": "",
+    "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=tUdc9swAAAAJ&citation_for_view=tUdc9swAAAAJ:2osOgNQ5qMEC",
+    "conferenceUrl": ""
+  },
+  {
     "title": "A Cross-Analyzing Approach to Sentiment and Bias Detection in Social Media: Insights from Geopolitical Conflicts",
+    "authors": [
+      "Shuvam Agarwala",
+      "Md. Sumon Ali",
+      "Md Abu Sufyan",
+      "Afifa Tasneem Quanita",
+      "Rakesh Kar",
+      "A S M Shahiduzzaman Sajid",
+      "Azmain Yakin Srizon",
+      "Md. Ali Hossain"
+    ],
     "conference": "ICCiT 2024",
     "location": "Cox's Bazar, Bangladesh",
     "year": "2024",
@@ -9,12 +43,28 @@
     "methodology": "Compared a BiLSTM with GloVe embeddings against BERT for sentiment and bias classification, with bias labels assigned by zero-shot labelling. My part: data preparation, experiments and the evaluation write-up.",
     "impact": "BERT reached 80% bias-classification accuracy, against 76% for the LSTM model.",
     "description": "BiLSTM (GloVe) vs BERT for sentiment and bias detection in conflict-related social-media posts; BERT reached 80% bias-classification accuracy.",
-    "keywords": ["Sentiment Analysis", "Bias Detection", "BERT", "BiLSTM", "NLP"],
+    "keywords": [
+      "Sentiment Analysis",
+      "Bias Detection",
+      "BERT",
+      "BiLSTM",
+      "NLP"
+    ],
     "paperUrl": "https://doi.org/10.1109/ICCIT64611.2024.11021854",
+    "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=tUdc9swAAAAJ&citation_for_view=tUdc9swAAAAJ:d1gkVwhDpl0C",
     "conferenceUrl": ""
   },
   {
     "title": "Improving Monkeypox Outbreak Prediction Through Time-Series Forecasting with Machine Learning Models",
+    "authors": [
+      "Shuvam Agarwala",
+      "Md Abu Sufyan",
+      "Most. Anamika Akter Zedni",
+      "Sonia Agarwala",
+      "Rakesh Kar",
+      "Onik Jahan Sagor",
+      "Azmain Yakin Srizon"
+    ],
     "conference": "ICCiT 2024",
     "location": "Cox's Bazar, Bangladesh",
     "year": "2024",
@@ -23,8 +73,15 @@
     "methodology": "Compared XGBoost, LSTM and Prophet on Monkeypox time-series data, using lag and rolling-window features. My part: data preparation, experiments and the evaluation write-up.",
     "impact": "Prophet gave the lowest error of the three models (MSE 0.4175) and the highest R² (0.5911).",
     "description": "XGBoost vs LSTM vs Prophet for Monkeypox time-series forecasting; Prophet gave the lowest MSE (0.4175).",
-    "keywords": ["Time-Series Forecasting", "XGBoost", "LSTM", "Prophet", "Healthcare Analytics"],
+    "keywords": [
+      "Time-Series Forecasting",
+      "XGBoost",
+      "LSTM",
+      "Prophet",
+      "Healthcare Analytics"
+    ],
     "paperUrl": "https://doi.org/10.1109/ICCIT64611.2024.11022396",
+    "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=tUdc9swAAAAJ&citation_for_view=tUdc9swAAAAJ:9yKSN-GCB0IC",
     "conferenceUrl": ""
   }
 ]
