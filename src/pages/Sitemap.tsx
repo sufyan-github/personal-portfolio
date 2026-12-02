@@ -87,10 +87,10 @@ const Sitemap: React.FC = () => {
       color: "from-teal-500 to-cyan-500"
     },
     {
-      id: "achievements",
-      title: "Achievements",
+      id: "activities",
+      title: "Activities & Milestones",
       icon: Trophy,
-      description: "Notable accomplishments in competitive programming, olympiads, and academic excellence showcasing problem-solving capabilities and dedication.",
+      description: "Dated feed of milestones, recognition, teaching, leadership and community events, with year and topic filters and event photos.",
       category: "Recognition",
       color: "from-amber-500 to-yellow-500"
     },
@@ -109,14 +109,6 @@ const Sitemap: React.FC = () => {
       description: "Coding profiles on LeetCode, Codeforces, HackerRank and GitHub, with available live platform statistics.",
       category: "Technical",
       color: "from-violet-500 to-purple-500"
-    },
-    {
-      id: "gallery",
-      title: "Gallery & Events",
-      icon: Image,
-      description: "Visual showcase of participation in ICCiT 2024 Conference, AI/ML Workshops, IoT Project Exhibitions, and Hackathons with photo carousels.",
-      category: "Events",
-      color: "from-fuchsia-500 to-pink-500"
     },
     {
       id: "contact",

@@ -39,7 +39,7 @@ const ROUTE_TITLES: Record<string, string> = {
   resume: "CV / Resume",
   inbox: "Inbox",
   blog: "Blog",
-  testimonials: "Testimonials",
+  testimonials: "Recommendations",
 };
 
 // ─── Color mode ────────────────────────────────────────────────────────────
@@ -237,7 +237,7 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
             <Sidebar.Menu>
               <Sidebar.MenuButton icon={EnvelopeSimpleIcon} tooltip="Inbox" active={route === "inbox"} onClick={() => go("inbox")}>Inbox</Sidebar.MenuButton>
               <Sidebar.MenuButton icon={NotePencilIcon} tooltip="Blog" active={route === "blog"} onClick={() => go("blog")}>Blog</Sidebar.MenuButton>
-              <Sidebar.MenuButton icon={QuotesIcon} tooltip="Testimonials" active={route === "testimonials"} onClick={() => go("testimonials")}>Testimonials</Sidebar.MenuButton>
+              <Sidebar.MenuButton icon={QuotesIcon} tooltip="Recommendations" active={route === "testimonials"} onClick={() => go("testimonials")}>Recommendations</Sidebar.MenuButton>
             </Sidebar.Menu>
           </Sidebar.Group>
         </Sidebar.Content>

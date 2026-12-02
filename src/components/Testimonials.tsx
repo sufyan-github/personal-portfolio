@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Quote, Star } from "lucide-react";
+import { Quote } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 interface Testimonial {
@@ -39,17 +39,6 @@ const Testimonials = () => {
     }
   };
 
-  const renderStars = (rating: number) => {
-    return Array.from({ length: 5 }, (_, index) => (
-      <Star
-        key={index}
-        className={`h-4 w-4 ${
-          index < rating ? 'text-yellow-400 fill-current' : 'text-muted-foreground'
-        }`}
-      />
-    ));
-  };
-
   const getInitials = (name: string) => {
     return name
       .split(' ')
@@ -65,9 +54,9 @@ const Testimonials = () => {
     <section className="py-20">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 gradient-text">What People Say</h2>
+          <h2 className="text-4xl font-bold mb-4 gradient-text">Recommendations</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Feedback from colleagues, mentors, and collaborators
+            From supervisors, colleagues and collaborators
           </p>
         </div>
 
@@ -103,9 +92,6 @@ const Testimonials = () => {
               </CardHeader>
               
               <CardContent className="space-y-4">
-                <div className="flex items-center space-x-1">
-                  {renderStars(testimonial.rating)}
-                </div>
                 
                 <blockquote className="text-muted-foreground leading-relaxed">
                   "{testimonial.content}"

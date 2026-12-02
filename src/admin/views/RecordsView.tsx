@@ -5,7 +5,6 @@ import { Empty } from "@cloudflare/kumo/components/empty";
 import { Input, InputArea } from "@cloudflare/kumo/components/input";
 import { LayerCard } from "@cloudflare/kumo/components/layer-card";
 import { Loader } from "@cloudflare/kumo/components/loader";
-import { Select } from "@cloudflare/kumo/components/select";
 import { Switch } from "@cloudflare/kumo/components/switch";
 import { Table } from "@cloudflare/kumo/components/table";
 import { TagInput } from "@cloudflare/kumo/components/tag-input";
@@ -24,7 +23,7 @@ const BLANK: Record<RecordTable, Row> = {
 
 const COPY: Record<RecordTable, { title: string; description: string; noun: string }> = {
   blog_posts: { title: "Blog", description: "Write articles. New posts stay as drafts until you publish them.", noun: "post" },
-  testimonials: { title: "Testimonials", description: "Add what colleagues and mentors said. Only published ones appear on the site.", noun: "testimonial" },
+  testimonials: { title: "Recommendations", description: "Short recommendations from supervisors and colleagues, shown on the Activities page. Only published ones appear, and only with the person's permission.", noun: "recommendation" },
 };
 
 const text = (value: unknown) => (typeof value === "string" ? value : "");
@@ -174,16 +173,8 @@ export function RecordsView({ table, onDirtyChange }: { table: RecordTable; onDi
               <div className="adm-field">
                 <Input label="Organization" value={text(editing.company)} onChange={(event) => set({ company: event.target.value })} />
               </div>
-              <div className="adm-field">
-                <Select
-                  label="Rating"
-                  value={String(editing.rating ?? 5)}
-                  onValueChange={(next) => set({ rating: Number(next ?? 5) })}
-                  items={{ "5": "5 stars", "4": "4 stars", "3": "3 stars", "2": "2 stars", "1": "1 star" }}
-                />
-              </div>
               <div className="adm-field adm-field-wide">
-                <InputArea label="What they said" value={text(editing.content)} autoResize minRows={4} maxRows={14} onValueChange={(next: string) => set({ content: next })} />
+                <InputArea label="Recommendation text" value={text(editing.content)} autoResize minRows={4} maxRows={14} onValueChange={(next: string) => set({ content: next })} />
               </div>
               <div className="adm-field adm-field-wide">
                 <Input label="Photo" placeholder="https://… (optional)" value={text(editing.avatar_url)} onChange={(event) => set({ avatar_url: event.target.value })} />
