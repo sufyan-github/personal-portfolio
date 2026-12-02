@@ -28,7 +28,7 @@ const CVPage = () => {
         contents={sectionsForPath("/cv")}
         actions={<ResumeDownload />}
       />
-      <Suspense fallback={<div className="min-h-[60vh]" aria-hidden />}>
+      <Suspense fallback={<div className="min-h-screen" aria-hidden />}>
         <div id="academic">
           <Academic />
         </div>

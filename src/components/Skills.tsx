@@ -121,7 +121,7 @@ const TechLogo = ({ name }: { name: string }) => {
     name.toLowerCase().includes(k)
   );
   return (
-    <span className="text-xl transition-transform duration-300 hover:scale-125">
+    <span className="text-xl transition-transform duration-300 hover:scale-125" aria-hidden="true">
       {key ? techIconMap[key] : "💻"}
     </span>
   );

@@ -198,9 +198,9 @@ const AchievementSlider: React.FC = () => {
                       {slide.event_name}
                     </span>
                   )}
-                  <h3 className="text-white text-lg sm:text-2xl font-bold mb-1 leading-tight drop-shadow-lg">
+                  <p className="text-white text-lg sm:text-2xl font-bold mb-1 leading-tight drop-shadow-lg">
                     {slide.caption}
-                  </h3>
+                  </p>
                   <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-2xl drop-shadow">
                     {slide.tagline}
                   </p>
@@ -236,20 +236,24 @@ const AchievementSlider: React.FC = () => {
         </div>
 
         {/* Dot indicators + thumbnails row */}
-        <div className="mt-4 flex items-center justify-center gap-2 flex-wrap">
+        <div className="mt-4 flex items-center justify-center gap-1 flex-wrap">
           {slides.map((s, i) => (
-            <motion.button
+            <button
               key={i}
+              type="button"
               onClick={() => goTo(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`relative rounded-full transition-all duration-300 overflow-hidden ${
-                i === current
-                  ? "w-8 h-3 bg-primary shadow-glow ring-2 ring-primary/50"
-                  : "w-3 h-3 bg-white/30 hover:bg-white/50"
-              }`}
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.9 }}
-            />
+              aria-current={i === current ? "true" : undefined}
+              className="group flex h-6 min-w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span
+                className={`block rounded-full transition-all duration-300 ${
+                  i === current
+                    ? "w-8 h-3 bg-primary shadow-glow ring-2 ring-primary/50"
+                    : "w-3 h-3 bg-white/30 group-hover:bg-white/50"
+                }`}
+              />
+            </button>
           ))}
         </div>
 

@@ -22,7 +22,7 @@ const ProjectsPage = () => {
         intro="Products in development, AI and research prototypes, and academic projects, with links to the code."
         contents={sectionsForPath("/projects")}
       />
-      <Suspense fallback={<div className="min-h-[60vh]" aria-hidden />}>
+      <Suspense fallback={<div className="min-h-screen" aria-hidden />}>
         <Projects />
         <GitHubHeatmap />
         <div id="coding">

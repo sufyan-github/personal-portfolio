@@ -180,7 +180,7 @@ export function ActivityFeed() {
                                 type="button"
                                 onClick={() => setViewer({ photos: item.photos, index, title: item.title })}
                                 className="relative block aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                                aria-label={`Open photo: ${photo.caption || item.title}`}
+                                aria-label={`Open photo: ${photo.caption || item.title}${more > 0 ? ` (+${more} more)` : ""}`}
                               >
                                 <img src={photo.image} alt={photo.caption || item.title} loading="lazy" className="h-full w-full object-cover transition-transform hover:scale-105" />
                                 {more > 0 && (

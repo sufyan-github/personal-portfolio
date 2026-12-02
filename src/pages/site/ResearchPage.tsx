@@ -20,7 +20,7 @@ const ResearchPage = () => {
         intro="Peer-reviewed papers, an accepted abstract, my undergraduate thesis on adversarially robust intrusion detection, and the groups I work with."
         contents={sectionsForPath("/research")}
       />
-      <Suspense fallback={<div className="min-h-[60vh]" aria-hidden />}>
+      <Suspense fallback={<div className="min-h-screen" aria-hidden />}>
         <Research />
         <ThesisSpotlight />
       </Suspense>

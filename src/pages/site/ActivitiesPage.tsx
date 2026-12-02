@@ -27,7 +27,7 @@ const ActivitiesPage = () => {
         intro="A dated record of milestones, recognition, teaching, leadership and community work, with photos from the events."
         contents={CONTENTS}
       />
-      <Suspense fallback={<div className="min-h-[60vh]" aria-hidden />}>
+      <Suspense fallback={<div className="min-h-screen" aria-hidden />}>
         <ActivityFeed />
         <CommunityImpact />
         <Memberships />

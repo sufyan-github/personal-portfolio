@@ -106,7 +106,7 @@ const Sitemap: React.FC = () => {
       id: "coding",
       title: "Competitive Programming",
       icon: Github,
-      description: "Coding profiles on LeetCode, Codeforces, HackerRank and GitHub, with available live platform statistics.",
+      description: "Coding profiles on LeetCode, HackerRank and GitHub, with available live platform statistics.",
       category: "Technical",
       color: "from-violet-500 to-purple-500"
     },

@@ -85,12 +85,9 @@ const Hero: React.FC = () => {
               Available for research & engineering roles
             </motion.p>
 
-            <motion.h1
-              {...fade(0.1)}
-              className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-3"
-            >
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-3">
               {t.name}
-            </motion.h1>
+            </h1>
 
             <motion.div
               {...fade(0.15)}
@@ -113,12 +110,10 @@ const Hero: React.FC = () => {
               />
             </motion.div>
 
-            <motion.p
-              {...fade(0.2)}
-              className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed mb-6"
-            >
+            {/* Not animated: this is the largest text on first paint. */}
+            <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed mb-6">
               {cfg.summary}
-            </motion.p>
+            </p>
 
             {cfg.chips?.length > 0 && (
               <motion.div

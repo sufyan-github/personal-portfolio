@@ -176,7 +176,6 @@ const Certifications: React.FC = () => {
                 <div
                   key={`${cert.id}-${position}`}
                   role="button" tabIndex={0}
-                  aria-label={`View certificate: ${cert.title}`}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setCurrentIndex(index); setSelectedCert(cert); }
                   }}
@@ -280,16 +279,22 @@ const Certifications: React.FC = () => {
           </Button>
         </div>
         {/* Dots indicator */}
-        <div className="flex flex-wrap justify-center mt-6 gap-2">
+        <div className="flex flex-wrap justify-center mt-6 gap-0">
           {certifications.map((_, index) => (
             <button
               key={index}
+              type="button"
               aria-label={`Go to certificate ${index + 1}`}
+              aria-current={index === currentIndex ? "true" : undefined}
               onClick={() => setCurrentIndex(index)}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                index === currentIndex ? 'bg-primary' : 'bg-primary/30 hover:bg-primary/50'
-              }`}
-            />
+              className="group flex h-6 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span
+                className={`block w-2 h-2 rounded-full transition-colors ${
+                  index === currentIndex ? 'bg-primary' : 'bg-primary/30 group-hover:bg-primary/50'
+                }`}
+              />
+            </button>
           ))}
         </div>
 
