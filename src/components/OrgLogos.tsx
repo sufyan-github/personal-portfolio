@@ -13,7 +13,7 @@ const OrgLogos: React.FC = () => {
       aria-label="Professional experience, education and community affiliations"
       className="py-12 border-y border-border/40 bg-card/30 backdrop-blur-sm"
     >
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}

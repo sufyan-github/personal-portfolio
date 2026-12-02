@@ -25,7 +25,7 @@ export const BackToTop = () => {
     <Button
       onClick={scrollToTop}
       size="icon"
-      className={`fixed bottom-28 right-6 z-50 h-12 w-12 rounded-full bg-gradient-primary shadow-glow transition-all duration-300 hover:scale-110 ${
+      className={`fixed bottom-28 right-6 z-50 h-12 w-12 rounded-full max-sm:hidden bg-gradient-primary shadow-glow transition-all duration-300 hover:scale-110 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16 pointer-events-none"
       }`}
       aria-label="Back to top"

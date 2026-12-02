@@ -20,8 +20,8 @@ export function SiteFooter() {
   const location = contact("MapPin");
 
   return (
-    <footer className="relative bg-gradient-to-b from-background to-card/30 backdrop-blur-sm border-t border-border py-16">
-      <div className="container mx-auto px-6">
+    <footer className="relative bg-gradient-to-b from-background to-card/30 backdrop-blur-sm border-t border-border pt-12 pb-24 md:py-16">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="grid md:grid-cols-12 gap-8 lg:gap-12 mb-12">
           <div className="md:col-span-12 lg:col-span-4">
             <h2 className="text-2xl font-bold gradient-text mb-4 font-display">{hero.name}</h2>

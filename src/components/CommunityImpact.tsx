@@ -5,17 +5,17 @@ import { HeartHandshake } from "lucide-react";
 const CommunityImpact = () => {
   const { value: data } = useContent("community_impact", communityFallback);
   return (
-    <section id="community" className="py-20">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-14">
+    <section id="community" className="py-12 md:py-20">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 md:mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/20 mb-4">
             <HeartHandshake className="h-4 w-4 text-accent" />
             <span className="text-xs font-semibold uppercase tracking-wider text-accent">
               Community
             </span>
           </div>
-          <h2 className="text-4xl font-bold mb-4 gradient-text">{data.headline}</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">{data.subtitle}</p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 gradient-text">{data.headline}</h2>
+          <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto">{data.subtitle}</p>
         </div>
 
         {/* Impact stats grid */}

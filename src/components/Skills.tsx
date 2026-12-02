@@ -143,7 +143,7 @@ const Skills: React.FC = () => {
   return (
     <section
       id="skills"
-      className="py-20 bg-gradient-to-b from-background via-muted/20 to-background relative overflow-hidden"
+      className="py-12 md:py-20 bg-gradient-to-b from-background via-muted/20 to-background relative overflow-hidden"
     >
       {/* Background Decorations */}
       <div className="absolute inset-0 pointer-events-none">
@@ -151,46 +151,46 @@ const Skills: React.FC = () => {
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Heading */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 md:mb-16">
           <div className="mb-4">
-            <h2 className="text-4xl font-bold gradient-text font-display">
+            <h2 className="text-3xl md:text-4xl font-bold gradient-text font-display">
               {t.title}
             </h2>
           </div>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             {t.subtitle}
           </p>
         </div>
 
         {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
+        <div className="grid grid-cols-3 gap-3 md:gap-6 mb-8 md:mb-12 max-w-4xl mx-auto">
           <Card className="text-center hover-lift glow-border bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border-primary/20">
-            <CardContent className="p-6">
-              <Code className="h-10 w-10 mx-auto mb-3 text-primary" />
-              <div className="text-3xl font-bold gradient-text mb-1">{totalSkills}+</div>
-              <div className="text-sm text-muted-foreground font-medium">{t.technicalSkills}</div>
+            <CardContent className="p-3 sm:p-6">
+              <Code className="h-6 w-6 sm:h-10 sm:w-10 mx-auto mb-2 sm:mb-3 text-primary" />
+              <div className="text-2xl sm:text-3xl font-bold gradient-text mb-1">{totalSkills}+</div>
+              <div className="text-xs sm:text-sm text-muted-foreground font-medium leading-tight">{t.technicalSkills}</div>
             </CardContent>
           </Card>
           <Card className="text-center hover-lift glow-border bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border-accent/20">
-            <CardContent className="p-6">
-              <Trophy className="h-10 w-10 mx-auto mb-3 text-accent" />
-              <div className="text-3xl font-bold gradient-text mb-1">{totalCertifications}</div>
-              <div className="text-sm text-muted-foreground font-medium">{t.certifications}</div>
+            <CardContent className="p-3 sm:p-6">
+              <Trophy className="h-6 w-6 sm:h-10 sm:w-10 mx-auto mb-2 sm:mb-3 text-accent" />
+              <div className="text-2xl sm:text-3xl font-bold gradient-text mb-1">{totalCertifications}</div>
+              <div className="text-xs sm:text-sm text-muted-foreground font-medium leading-tight">{t.certifications}</div>
             </CardContent>
           </Card>
           <Card className="text-center hover-lift glow-border bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border-primary/20">
-            <CardContent className="p-6">
-              <Award className="h-10 w-10 mx-auto mb-3 text-primary" />
-              <div className="text-3xl font-bold gradient-text mb-1">{skillCategories.length}</div>
-              <div className="text-sm text-muted-foreground font-medium">{t.coreDomains}</div>
+            <CardContent className="p-3 sm:p-6">
+              <Award className="h-6 w-6 sm:h-10 sm:w-10 mx-auto mb-2 sm:mb-3 text-primary" />
+              <div className="text-2xl sm:text-3xl font-bold gradient-text mb-1">{skillCategories.length}</div>
+              <div className="text-xs sm:text-sm text-muted-foreground font-medium leading-tight">{t.coreDomains}</div>
             </CardContent>
           </Card>
         </div>
 
         {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 max-w-6xl mx-auto">
           {skillCategories.map((category, index) => {
             const Icon = iconMap[category.icon] ?? Code;
             return (

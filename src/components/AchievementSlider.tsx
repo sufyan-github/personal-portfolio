@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Trophy, Pause, Play } from "lucide-react";
 import { fetchPublicPhotos, PortfolioPhoto } from "@/lib/contentClient";
@@ -123,6 +123,7 @@ const AchievementSlider: React.FC = () => {
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const touchX = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
   const autoplayPaused = paused || hovered || focused || !!reducedMotion;
   const [imgErrors, setImgErrors] = useState<Set<number>>(new Set());
@@ -166,6 +167,13 @@ const AchievementSlider: React.FC = () => {
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onFocusCapture={() => setFocused(true)}
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+        }}
         onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false); }}
       >
         {/* Main slide area */}
@@ -191,7 +199,7 @@ const AchievementSlider: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
 
               {/* Caption text */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8">
                 <div>
                   {slide.event_name && (
                     <span className="inline-block mb-2 px-3 py-1 rounded-full bg-primary/30 backdrop-blur-sm text-primary text-xs font-semibold border border-primary/40">
@@ -201,7 +209,7 @@ const AchievementSlider: React.FC = () => {
                   <p className="text-white text-lg sm:text-2xl font-bold mb-1 leading-tight drop-shadow-lg">
                     {slide.caption}
                   </p>
-                  <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-2xl drop-shadow">
+                  <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-2xl drop-shadow max-sm:line-clamp-2">
                     {slide.tagline}
                   </p>
                 </div>
@@ -212,14 +220,14 @@ const AchievementSlider: React.FC = () => {
           <button
             onClick={prev}
             aria-label="Previous achievement"
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/40 backdrop-blur-sm text-white hover:bg-black/60 hover:scale-110 transition-all border border-white/10"
+            className="max-sm:hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/40 backdrop-blur-sm text-white hover:bg-black/60 hover:scale-110 transition-all border border-white/10"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
           <button
             onClick={next}
             aria-label="Next achievement"
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/40 backdrop-blur-sm text-white hover:bg-black/60 hover:scale-110 transition-all border border-white/10"
+            className="max-sm:hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/40 backdrop-blur-sm text-white hover:bg-black/60 hover:scale-110 transition-all border border-white/10"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -229,14 +237,27 @@ const AchievementSlider: React.FC = () => {
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Resume autoplay" : "Pause autoplay"}
             aria-pressed={paused}
-            className="absolute top-3 right-3 z-20 p-2 rounded-full bg-black/40 backdrop-blur-sm text-white hover:bg-black/60 transition-all border border-white/10"
+            className="absolute top-2 right-2 sm:top-3 sm:right-3 z-20 p-2.5 sm:p-2 rounded-full bg-black/40 backdrop-blur-sm text-white hover:bg-black/60 transition-all border border-white/10"
           >
             {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
           </button>
         </div>
 
-        {/* Dot indicators + thumbnails row */}
-        <div className="mt-4 flex items-center justify-center gap-1 flex-wrap">
+        {/* Phones: swipe, or use these larger arrows with a counter */}
+        <div className="mt-3 flex items-center justify-center gap-2 sm:hidden">
+          <button type="button" onClick={prev} aria-label="Previous achievement" className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/60 text-foreground">
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <span className="min-w-16 text-center text-sm tabular-nums text-muted-foreground" aria-live="polite">
+            {current + 1} / {slides.length}
+          </span>
+          <button type="button" onClick={next} aria-label="Next achievement" className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/60 text-foreground">
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Dot indicators (larger screens) */}
+        <div className="mt-4 hidden sm:flex items-center justify-center gap-1 flex-wrap">
           {slides.map((s, i) => (
             <button
               key={i}

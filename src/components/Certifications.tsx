@@ -105,19 +105,19 @@ const Certifications: React.FC = () => {
   };
 
   if (!certifications.length) return (
-    <section id="certifications" className="py-20 text-center">
-      <h2 className="text-4xl font-bold mb-4 gradient-text">Certifications</h2>
+    <section id="certifications" className="py-12 md:py-20 text-center">
+      <h2 className="text-3xl md:text-4xl font-bold mb-4 gradient-text">Certifications</h2>
       <p className="text-muted-foreground">Certificates will appear here when published.</p>
     </section>
   );
 
   return (
-    <section id="certifications" className="py-20 bg-gradient-secondary">
-      <div className="container mx-auto px-6">
+    <section id="certifications" className="py-12 md:py-20 bg-gradient-secondary">
+      <div className="container mx-auto px-4 sm:px-6">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 gradient-text">Certifications</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 gradient-text">Certifications</h2>
+          <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto">
             Course completions, training, recognition and participation — accurately labelled.
           </p>
         </div>

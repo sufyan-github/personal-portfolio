@@ -7,18 +7,18 @@ import { motion } from "framer-motion";
 
 const ThesisSpotlight: React.FC = () => {
   return (
-    <section id="thesis" className="py-20 relative overflow-hidden bg-gradient-to-b from-background via-card/40 to-background">
+    <section id="thesis" className="py-12 md:py-20 relative overflow-hidden bg-gradient-to-b from-background via-card/40 to-background">
       {/* Decorative subtle ambient lights */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="text-center mb-8 md:mb-12"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary uppercase tracking-wider mb-4">
             <Sparkles className="h-3.5 w-3.5 text-primary" />

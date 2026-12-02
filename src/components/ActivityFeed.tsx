@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Images, MapPin } f
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { fetchPublicPhotos, useContent, type PortfolioPhoto } from "@/lib/contentClient";
 import { cn } from "@/lib/utils";
+import { PhoneClamp } from "@/components/ui/phone-fold";
 import activitiesFallback from "@/data/activities.json";
 
 interface Photo { image: string; caption: string }
@@ -21,6 +22,8 @@ interface ActivitiesContent { title: string; subtitle: string; items: Activity[]
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const PAGE = 8;
+// Phones: one sideways-scrolling row per filter group; wider screens wrap and centre.
+const CHIP_ROW = "flex items-center gap-2 overflow-x-auto -mx-4 px-4 pb-1 [scrollbar-width:none] md:mx-0 md:px-0 md:flex-wrap md:justify-center md:overflow-visible";
 
 function formatDate(date: string): string {
   const [y, m, d] = date.split("-");
@@ -44,7 +47,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "rounded-full border px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 md:py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card/60 text-muted-foreground hover:text-foreground hover:border-primary/50",
       )}
     >
@@ -108,8 +111,8 @@ export function ActivityFeed() {
     );
 
   return (
-    <section id="activities" className="py-16" aria-labelledby="activities-heading">
-      <div className="container mx-auto px-6 max-w-5xl">
+    <section id="activities" className="py-10 md:py-16" aria-labelledby="activities-heading">
+      <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
         <div className="text-center mb-8">
           <h2 id="activities-heading" className="text-3xl md:text-4xl font-bold font-display gradient-text mb-3">{content.title}</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">{content.subtitle}</p>
@@ -120,18 +123,18 @@ export function ActivityFeed() {
         </div>
 
         {/* Filters */}
-        <div className="space-y-3 mb-8" role="group" aria-label="Filter activities">
-          <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="space-y-2 md:space-y-3 mb-6 md:mb-8" role="group" aria-label="Filter activities">
+          <div className={CHIP_ROW}>
             <Chip active={year === "all"} onClick={() => setYear("all")}>All years</Chip>
             {years.map((y) => (
               <Chip key={y} active={year === y} onClick={() => setYear(y)}>{y}</Chip>
             ))}
-            <span className="mx-1 h-5 w-px bg-border" aria-hidden="true" />
+            <span className="mx-1 h-5 w-px shrink-0 bg-border" aria-hidden="true" />
             <Chip active={false} onClick={() => setNewestFirst((v) => !v)}>
               {newestFirst ? "Newest first" : "Oldest first"}
             </Chip>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className={CHIP_ROW}>
             <Chip active={tag === "all"} onClick={() => setTag("all")}>All topics</Chip>
             {tags.map(([t, count]) => (
               <Chip key={t} active={tag === t} onClick={() => setTag(t)}>
@@ -149,13 +152,13 @@ export function ActivityFeed() {
             </button>
           </p>
         ) : (
-          <ol className="relative space-y-4 border-l border-border/70 pl-6 md:pl-8">
+          <ol className="relative space-y-4 border-l border-border/70 pl-5 md:pl-8">
             {filtered.slice(0, shown).map((item) => {
               const internal = item.link?.startsWith("/");
               return (
                 <li key={`${item.date}-${item.title}`} className="relative">
-                  <span className="absolute -left-[31px] md:-left-[39px] top-5 h-3 w-3 rounded-full border-2 border-primary bg-background" aria-hidden="true" />
-                  <article className="rounded-2xl border border-border bg-card/60 p-5 md:p-6 backdrop-blur-sm">
+                  <span className="absolute -left-[27px] md:-left-[39px] top-5 h-3 w-3 rounded-full border-2 border-primary bg-background" aria-hidden="true" />
+                  <article className="rounded-2xl border border-border bg-card/60 p-4 md:p-6 backdrop-blur-sm">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-2 text-sm">
                       <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
                         <CalendarDays className="h-4 w-4" aria-hidden="true" />
@@ -168,7 +171,7 @@ export function ActivityFeed() {
                       )}
                     </div>
                     <h3 className="text-lg md:text-xl font-semibold leading-snug">{item.title}</h3>
-                    <p className="mt-2 text-muted-foreground leading-relaxed">{item.description}</p>
+                    <PhoneClamp text={item.description} className="mt-2 text-muted-foreground leading-relaxed" />
 
                     {item.photos.length > 0 && (
                       <ul className="mt-4 grid grid-cols-4 gap-2" aria-label={`Photos: ${item.title}`}>

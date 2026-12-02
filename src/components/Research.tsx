@@ -1,3 +1,4 @@
+import { PhoneClamp, PhoneFold } from "@/components/ui/phone-fold";
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -66,11 +67,11 @@ const Research: React.FC = () => {
   const researchProfiles = (hero.socials ?? []).filter((link) => ACADEMIC_TYPES.includes(link.type));
 
   return (
-    <section id="research" className="py-20 bg-gradient-secondary">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 gradient-text">Research & Publications</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+    <section id="research" className="py-12 md:py-20 bg-gradient-secondary">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 gradient-text">Research & Publications</h2>
+          <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto">
             Contributing to AI research with focus on social impact and healthcare applications
           </p>
           {researchProfiles.length > 0 && (
@@ -79,17 +80,17 @@ const Research: React.FC = () => {
         </div>
 
         {/* Publications */}
-        <div className="space-y-8">
+        <div className="space-y-5 md:space-y-8">
           {pubs.map((paper, index) => (
             <Card
               key={paper.title + index}
               className="hover-lift glow-border bg-card/50 backdrop-blur-sm border-primary shadow-glow animate-slide-up"
               style={{ animationDelay: `${index * 0.2}s` }}
             >
-              <CardHeader>
+              <CardHeader className="p-4 sm:p-6">
                 <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between">
                   <div className="flex-1">
-                    <CardTitle className="text-xl mb-2 leading-relaxed">{paper.title}</CardTitle>
+                    <CardTitle className="text-lg sm:text-xl mb-2 leading-snug sm:leading-relaxed">{paper.title}</CardTitle>
                     {paper.authors && paper.authors.length > 0 && (
                       <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
                         {paper.authors.map((author, i) => (
@@ -104,7 +105,7 @@ const Research: React.FC = () => {
                         ))}
                       </p>
                     )}
-                    <div className="flex flex-wrap items-center gap-4 mb-4">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-2 sm:mb-4">
                       <Badge className="bg-gradient-accent text-accent-foreground">
                         <FileText className="h-4 w-4 mr-1" />
                         {paper.type}
@@ -125,9 +126,10 @@ const Research: React.FC = () => {
                 </div>
               </CardHeader>
 
-              <CardContent>
+              <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
                 {(paper.problem || paper.methodology || paper.impact) ? (
-                  <div className="grid md:grid-cols-3 gap-4 mb-6">
+                  <div className="mb-4 sm:mb-6">
+                  <PhoneFold className="grid md:grid-cols-3 gap-3 md:gap-4" more="Problem, method and impact" less="Hide summary">
                     {paper.problem && (
                       <div className="p-4 rounded-lg bg-card/60 border border-border">
                         <div className="text-xs uppercase tracking-wider text-primary font-semibold mb-2">Problem</div>
@@ -146,13 +148,16 @@ const Research: React.FC = () => {
                         <p className="text-sm text-muted-foreground leading-relaxed">{paper.impact}</p>
                       </div>
                     )}
+                  </PhoneFold>
                   </div>
                 ) : (
-                  <p className="text-muted-foreground mb-6 leading-relaxed">{paper.description}</p>
+                  <div className="mb-4 sm:mb-6">
+                    <PhoneClamp text={paper.description} className="text-muted-foreground leading-relaxed" />
+                  </div>
                 )}
 
                 {paper.keywords && paper.keywords.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="flex flex-wrap gap-2 mb-4 sm:mb-6">
                     {paper.keywords.map((keyword, keyIndex) => (
                       <Badge
                         key={keyword + keyIndex}
@@ -166,7 +171,7 @@ const Research: React.FC = () => {
                   </div>
                 )}
 
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2 sm:gap-3">
                   {paper.paperUrl && paper.paperUrl !== "" && (
                     <Button asChild variant="outline" size="sm" className="glow-border hover-lift">
                       <a href={paper.paperUrl} target="_blank" rel="noreferrer">
