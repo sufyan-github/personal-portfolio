@@ -1,12 +1,11 @@
 import React, { useMemo } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, MapPin, Building } from 'lucide-react';
+import { Calendar, MapPin, Building, Link2 } from 'lucide-react';
 import { useLanguage } from "@/contexts/LanguageContext";
 import translationsFallback from "@/data/translations.json";
 import experienceData from '@/data/experience.json';
 import { useContent } from "@/lib/contentClient";
-import { PhoneFold } from "@/components/ui/phone-fold";
 
 type ExperienceItem = {
   title: string;
@@ -25,6 +24,8 @@ const toUrl = (site?: string) => {
   if (site.startsWith('http://') || site.startsWith('https://')) return site;
   return `https://${site}`;
 };
+
+const shortUrl = (site: string) => site.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
 
 const Experience: React.FC = () => {
   const { value: translations } = useContent("translations", translationsFallback);
@@ -81,7 +82,7 @@ const Experience: React.FC = () => {
                   {/* Content - Improved Layout */}
                   <div className="flex-1 min-w-0">
                     {/* Header Section */}
-                    <div className="mb-2 md:mb-4">
+                    <div className="sm:mb-2 md:mb-4">
                       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-2 md:gap-3 mb-2 md:mb-3">
                         <div className="flex-1">
                           <h3 className="text-lg md:text-2xl font-bold text-foreground mb-1 md:mb-1.5 leading-tight">
@@ -95,7 +96,7 @@ const Experience: React.FC = () => {
                           </div>
                         </div>
                         
-                        <div className="flex flex-col gap-2 lg:items-end">
+                        <div className="max-sm:hidden flex flex-col gap-2 lg:items-end">
                           <Badge
                             variant="outline"
                             className="w-fit bg-primary/5 text-primary border-primary/20 px-3 py-1"
@@ -106,8 +107,31 @@ const Experience: React.FC = () => {
                         </div>
                       </div>
 
+                      {/* Phones: date, place and link on one compact line */}
+                      <div className="sm:hidden flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                        <span className="inline-flex items-center gap-1 font-medium text-primary">
+                          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                          {exp.period}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                          {exp.location}
+                        </span>
+                        {exp.website && (
+                          <a
+                            href={toUrl(exp.website)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-accent hover:underline"
+                          >
+                            <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                            {shortUrl(exp.website)}
+                          </a>
+                        )}
+                      </div>
+
                       {/* Meta Information */}
-                      <div className="flex flex-col gap-1.5 text-sm">
+                      <div className="max-sm:hidden flex flex-col gap-1.5 text-sm">
                         <div className="flex items-start gap-2 text-muted-foreground">
                           <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" />
                           <span className="leading-relaxed">{exp.location}</span>
@@ -132,23 +156,25 @@ const Experience: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Responsibilities Section */}
+                    {exp.supervisor && (
+                      <p className="sm:hidden mt-1 text-xs italic text-muted-foreground">
+                        Supervised by: <span className="font-medium">{exp.supervisor}</span>
+                      </p>
+                    )}
+
+                    {/* Responsibilities: always shown; on phones they use the
+                        full card width instead of sitting beside the logo. */}
                     {exp.description?.length > 0 && (
-                    <PhoneFold
-                      className="space-y-2.5 pt-3 border-t border-border"
-                      more={`Show ${exp.description.length} highlight${exp.description.length === 1 ? "" : "s"}`}
-                      less="Hide highlights"
-                      enabled={exp.description.length > 1}
-                    >
+                    <ul className="max-sm:-ml-16 mt-3 sm:mt-0 space-y-2 sm:space-y-2.5 pt-3 border-t border-border">
                       {exp.description.map((desc, i) => (
-                        <div key={i} className="flex items-start gap-3 group">
-                          <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0 group-hover:scale-125 transition-transform" />
-                          <p className="text-sm text-muted-foreground leading-relaxed">
+                        <li key={i} className="flex items-start gap-2.5 sm:gap-3 group">
+                          <div className="w-1.5 h-1.5 bg-primary rounded-full mt-[7px] sm:mt-2 flex-shrink-0 group-hover:scale-125 transition-transform" aria-hidden="true" />
+                          <p className="text-[13px] leading-snug sm:text-sm sm:leading-relaxed text-muted-foreground">
                             {desc}
                           </p>
-                        </div>
+                        </li>
                       ))}
-                    </PhoneFold>
+                    </ul>
                     )}
                   </div>
                 </div>
