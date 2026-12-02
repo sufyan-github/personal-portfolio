@@ -37,8 +37,8 @@ export function HomeHighlights() {
   const milestones = [...timeline].reverse().slice(0, 3);
 
   return (
-    <section id="highlights" className="py-20" aria-labelledby="highlights-heading">
-      <div className="container mx-auto px-6 max-w-6xl">
+    <section id="highlights" className="py-12 md:py-20" aria-labelledby="highlights-heading">
+      <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
         <div className="mb-10 text-center">
           <h2 id="highlights-heading" className="text-3xl md:text-4xl font-bold font-display gradient-text mb-3">Highlights</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">

@@ -49,7 +49,7 @@ const Hero: React.FC = () => {
   const t = translations[language].hero;
 
   return (
-    <section className="relative flex flex-col justify-center overflow-hidden pt-28 pb-16 lg:pt-32 lg:pb-24">
+    <section className="relative flex flex-col justify-center overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-24">
       {/* Calm background: single soft radial wash, no JS-driven particles */}
       <div className="absolute inset-0 -z-10" aria-hidden>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,hsl(var(--primary)/0.10),transparent_70%)]" />
@@ -59,7 +59,7 @@ const Hero: React.FC = () => {
         {/* Bismillah */}
         <motion.div
           {...fade(0)}
-          className="flex flex-col items-center justify-center mb-10 px-2"
+          className="flex flex-col items-center justify-center mb-6 sm:mb-10 px-2"
           aria-label="Bismillah ir-Rahman ir-Raheem"
         >
           <span
@@ -158,7 +158,7 @@ const Hero: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:hidden mt-12">
+        <div className="lg:hidden mt-8 sm:mt-12">
           <AchievementSlider />
         </div>
       </div>

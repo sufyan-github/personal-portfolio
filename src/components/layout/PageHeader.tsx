@@ -14,7 +14,7 @@ export function PageHeader({ eyebrow, title, intro, contents, actions }: Props) 
   return (
     <>
       <header className="pt-28 pb-10 lg:pt-32">
-        <div className="container mx-auto px-6 max-w-5xl text-center">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl text-center">
           {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">{eyebrow}</p>}
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-4">{title}</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">{intro}</p>

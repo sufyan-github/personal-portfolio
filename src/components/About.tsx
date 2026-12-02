@@ -1,3 +1,4 @@
+import { PhoneFold } from "@/components/ui/phone-fold";
 import React from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
@@ -83,7 +84,7 @@ const About: React.FC = () => {
   };
 
   return (
-    <section id="about" className="py-20 relative overflow-hidden">
+    <section id="about" className="py-12 md:py-20 relative overflow-hidden">
       {/* Animated Diamond Background */}
       <DiamondShape className="top-10 left-10" delay={0} />
       <DiamondShape className="top-32 right-20" delay={1} />
@@ -93,10 +94,10 @@ const About: React.FC = () => {
       {/* Radial gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Header */}
         <motion.div 
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-16"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -116,8 +117,8 @@ const About: React.FC = () => {
           >
             <Sparkles className="h-8 w-8 text-primary mx-auto" />
           </motion.div>
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 gradient-text font-display">About Me</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-5xl font-bold mb-4 gradient-text font-display">About Me</h2>
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
             Passionate technologist bridging research and real-world innovation
           </p>
         </motion.div>
@@ -125,7 +126,7 @@ const About: React.FC = () => {
         <div className="max-w-6xl mx-auto">
           {/* Highlight Cards with 3D effect */}
           <motion.div 
-            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-10 md:mb-16"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
@@ -155,16 +156,16 @@ const About: React.FC = () => {
                       transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
                     />
                     
-                    <CardContent className="pt-6 text-center relative z-10">
+                    <CardContent className="p-3 pt-4 sm:p-6 sm:pt-6 text-center relative z-10">
                       <motion.div
-                        className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${item.color} mb-4 shadow-lg`}
+                        className={`inline-flex p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-br ${item.color} mb-3 sm:mb-4 shadow-lg`}
                         whileHover={{ rotate: 360, scale: 1.1 }}
                         transition={{ duration: 0.6, ease: "easeInOut" }}
                       >
-                        <Icon className="h-7 w-7 text-white" />
+                        <Icon className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
                       </motion.div>
-                      <h3 className="font-bold text-lg mb-2 text-foreground">{item.title}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+                      <h3 className="font-bold text-sm sm:text-lg mb-1 sm:mb-2 text-foreground leading-snug">{item.title}</h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                     </CardContent>
                   </Card>
                 </motion.div>
@@ -198,11 +199,12 @@ const About: React.FC = () => {
                 transition={{ duration: 4, delay: 2, repeat: Infinity, ease: "easeInOut" }}
               />
 
-              <CardContent className="pt-8 space-y-6 text-foreground leading-relaxed relative z-10">
-                <p className="text-lg">
+              <CardContent className="p-4 pt-6 sm:p-6 sm:pt-8 space-y-4 sm:space-y-6 text-foreground leading-relaxed relative z-10">
+                <p className="text-base sm:text-lg">
                   I am <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">{personal.name}</span>, a {personal.degree} graduate from {personal.university}. My expertise centers on <span className="text-primary font-semibold">Machine Learning</span>, <span className="text-secondary font-semibold">Deep Learning</span>, and <span className="text-accent font-semibold">Artificial Intelligence</span>—with research in sentiment analysis, time-series forecasting and explainable intrusion detection.
                 </p>
 
+                <PhoneFold className="space-y-4 sm:space-y-6" more="Read more" less="Show less">
                 <p className="text-base text-muted-foreground">
                   Throughout my academic journey, I've engaged in research that bridges theory and practice, contributing to projects that address real-world challenges. My passion lies in leveraging AI to build innovative solutions that make a tangible impact.
                 </p>
@@ -210,6 +212,7 @@ const About: React.FC = () => {
                 <p className="text-base text-muted-foreground">
                   As a Junior Software Engineer at Scalius Labs, AI instructor and research assistant, I connect practical software development with research and education. I also support RUET IoT Club as Alumni Affairs Advisor after my presidency ended in June 2026. My career goals include further study and collaborative research in explainable and trustworthy AI.
                 </p>
+                </PhoneFold>
               </CardContent>
             </Card>
           </motion.div>

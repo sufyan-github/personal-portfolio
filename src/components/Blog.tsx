@@ -61,11 +61,11 @@ const Blog = () => {
   if (loading || posts.length === 0) return null;
 
   return (
-    <section id="blog" className="py-20 bg-gradient-secondary">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 gradient-text">Latest Articles</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+    <section id="blog" className="py-12 md:py-20 bg-gradient-secondary">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 gradient-text">Latest Articles</h2>
+          <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto">
             Insights on AI, machine learning, and technology trends
           </p>
         </div>

@@ -6,6 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import translationsFallback from "@/data/translations.json";
 import experienceData from '@/data/experience.json';
 import { useContent } from "@/lib/contentClient";
+import { PhoneFold } from "@/components/ui/phone-fold";
 
 type ExperienceItem = {
   title: string;
@@ -33,13 +34,13 @@ const Experience: React.FC = () => {
   const t = translations[language].experience;
 
   return (
-    <section id="experience" className="py-20">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 gradient-text">
+    <section id="experience" className="py-12 md:py-20">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 gradient-text">
             {t.title}
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto">
             {t.subtitle}
           </p>
         </div>
@@ -48,16 +49,16 @@ const Experience: React.FC = () => {
           {experiences.map((exp, index) => (
             <Card
               key={exp.title + exp.company + index}
-              className={`mb-8 hover-lift bg-card/50 backdrop-blur-sm animate-slide-up border transition-all duration-300 ${
+              className={`mb-4 md:mb-8 hover-lift bg-card/50 backdrop-blur-sm animate-slide-up border transition-all duration-300 ${
                 exp.featured ? 'border-primary/40 shadow-lg shadow-primary/5' : 'border-border'
               }`}
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <CardContent className="p-6 md:p-8">
-                <div className="flex flex-col md:flex-row gap-6">
+              <CardContent className="p-4 sm:p-6 md:p-8">
+                <div className="flex flex-row gap-4 md:gap-6">
                   {/* Company Logo - Professional Card Style */}
                   <div className="flex-shrink-0">
-                    <div className="w-24 h-24 md:w-28 md:h-28 rounded-xl bg-gradient-to-br from-background to-muted border-2 border-border flex items-center justify-center shadow-md overflow-hidden p-3 hover:border-primary/30 transition-all">
+                    <div className="w-12 h-12 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-lg sm:rounded-xl bg-gradient-to-br from-background to-muted border-2 border-border flex items-center justify-center shadow-md overflow-hidden p-1.5 sm:p-3 hover:border-primary/30 transition-all">
                       {exp.logo ? (
                         <img
                           src={exp.logo}
@@ -65,7 +66,7 @@ const Experience: React.FC = () => {
                           className="object-contain w-full h-full"
                         />
                       ) : (
-                        <span className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+                        <span className="text-base sm:text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
                           {exp.company
                             .split(' ')
                             .map(word => word[0])
@@ -80,15 +81,15 @@ const Experience: React.FC = () => {
                   {/* Content - Improved Layout */}
                   <div className="flex-1 min-w-0">
                     {/* Header Section */}
-                    <div className="mb-4">
-                      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3 mb-3">
+                    <div className="mb-2 md:mb-4">
+                      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-2 md:gap-3 mb-2 md:mb-3">
                         <div className="flex-1">
-                          <h3 className="text-2xl font-bold text-foreground mb-1.5 leading-tight">
+                          <h3 className="text-lg md:text-2xl font-bold text-foreground mb-1 md:mb-1.5 leading-tight">
                             {exp.title}
                           </h3>
-                          <div className="flex items-center gap-2 mb-2">
+                          <div className="flex items-center gap-2 md:mb-2">
                             <Building className="h-4 w-4 text-primary flex-shrink-0" />
-                            <span className="text-lg font-semibold text-primary">
+                            <span className="text-sm md:text-lg font-semibold text-primary">
                               {exp.company}
                             </span>
                           </div>
@@ -132,7 +133,13 @@ const Experience: React.FC = () => {
                     </div>
 
                     {/* Responsibilities Section */}
-                    <div className="space-y-2.5 pt-3 border-t border-border">
+                    {exp.description?.length > 0 && (
+                    <PhoneFold
+                      className="space-y-2.5 pt-3 border-t border-border"
+                      more={`Show ${exp.description.length} highlight${exp.description.length === 1 ? "" : "s"}`}
+                      less="Hide highlights"
+                      enabled={exp.description.length > 1}
+                    >
                       {exp.description.map((desc, i) => (
                         <div key={i} className="flex items-start gap-3 group">
                           <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0 group-hover:scale-125 transition-transform" />
@@ -141,7 +148,8 @@ const Experience: React.FC = () => {
                           </p>
                         </div>
                       ))}
-                    </div>
+                    </PhoneFold>
+                    )}
                   </div>
                 </div>
               </CardContent>

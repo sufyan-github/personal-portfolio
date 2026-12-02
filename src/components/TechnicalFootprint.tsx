@@ -140,7 +140,7 @@ const TechnicalFootprint = () => {
     <section
       id="technical-footprint"
       aria-labelledby="technical-footprint-heading"
-      className="py-20 px-6"
+      className="py-12 md:py-20 px-6"
     >
       <div className="container mx-auto max-w-6xl">
         <header className="text-center mb-10">
