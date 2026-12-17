@@ -26,5 +26,22 @@
     "keywords": ["Time-Series Forecasting", "XGBoost", "LSTM", "Prophet", "Healthcare Analytics"],
     "paperUrl": "https://doi.org/10.1109/ICCIT64611.2024.11022396",
     "conferenceUrl": ""
+  },
+  {
+    "title": "A Review on Real-Time Accident Detection and Severity Analysis in CCTV Surveillance Using Deep Learning",
+    "conference": "EFAST 2026",
+    "location": "",
+    "year": "2026",
+    "type": "Conference Abstract (Accepted)",
+    "description": "Accepted conference abstract reviewing deep-learning approaches to real-time accident detection and severity analysis in CCTV surveillance footage. Co-authored with M. A. Hossain, M. A. Raihan, M. Abdullah and K. B. Mahbub (third author).",
+    "keywords": [
+      "Deep Learning",
+      "Computer Vision",
+      "Accident Detection",
+      "CCTV Surveillance",
+      "Review"
+    ],
+    "paperUrl": "",
+    "conferenceUrl": ""
   }
 ]
