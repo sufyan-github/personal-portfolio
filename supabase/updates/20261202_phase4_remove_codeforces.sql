@@ -1,0 +1,5 @@
+-- Phase 4: remove the Codeforces card. The handle on the site (abu_sufyan_cse) does not exist
+-- on Codeforces, so the profile link was broken; the owner chose removal on 2 December 2026.
+BEGIN;
+UPDATE public.site_content SET content_value = $json${"title":"Competitive Programming","subtitle":"Public coding profiles; metrics are shown only when verified.","profiles":[{"platform":"LeetCode","username":"abu_sufyan","profile_url":"https://leetcode.com/abu_sufyan","stats":{"problems_solved":"—","ranking":"—","badges":[]},"badge_color":"from-orange-500 to-yellow-500"},{"platform":"HackerRank","username":"abusufyan_cse20","profile_url":"https://www.hackerrank.com/abusufyan_cse20","stats":{"stars":"—","badges":"—","rank":"—"},"badge_color":"from-emerald-500 to-teal-500"},{"platform":"GitHub","username":"sufyan-github","profile_url":"https://github.com/sufyan-github","stats":{"repositories":"—","contributions":"—","followers":"—"},"badge_color":"from-purple-500 to-indigo-500"}]}$json$::jsonb, updated_at = now() WHERE content_key = 'coding_profiles';
+COMMIT;

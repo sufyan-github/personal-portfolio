@@ -63,7 +63,7 @@ const ResumeDownload = () => {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
       <Button
         onClick={handleView}
         size="lg"

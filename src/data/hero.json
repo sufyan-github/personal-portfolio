@@ -31,6 +31,26 @@
       "label": "GitHub",
       "type": "github",
       "href": "https://github.com/sufyan-github"
+    },
+    {
+      "label": "Google Scholar",
+      "type": "scholar",
+      "href": "https://scholar.google.com/citations?user=tUdc9swAAAAJ"
+    },
+    {
+      "label": "ORCID",
+      "type": "orcid",
+      "href": "https://orcid.org/0009-0005-5708-6452"
+    },
+    {
+      "label": "ResearchGate",
+      "type": "researchgate",
+      "href": "https://www.researchgate.net/profile/Md-Abu-Sufyan"
+    },
+    {
+      "label": "IEEE Xplore",
+      "type": "ieee",
+      "href": "https://ieeexplore.ieee.org/author/448958390707885"
     }
   ],
   "ctas": [

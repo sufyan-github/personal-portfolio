@@ -151,7 +151,7 @@ export const PortfolioChatbot: React.FC = () => {
         <Button
           onClick={() => setIsOpen(true)}
           size="lg"
-          className="fixed bottom-6 right-6 h-12 w-12 rounded-full shadow-glow bg-gradient-primary hover:scale-110 transition-transform z-50 group"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 h-12 w-12 rounded-full shadow-glow bg-gradient-primary hover:scale-110 transition-transform z-50 group"
           aria-label="Open Portfolio Assistant"
         >
           <MessageCircle className="h-5 w-5 text-white" />

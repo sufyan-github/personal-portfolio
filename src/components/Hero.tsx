@@ -1,7 +1,8 @@
 import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowDown, Github, Linkedin, Mail, Brain, Cpu, Database } from "lucide-react";
+import { ArrowRight, Brain, Cpu, Database } from "lucide-react";
+import { Link } from "react-router-dom";
 import { TypeAnimation } from "react-type-animation";
 import ResumeDownload from "@/components/ResumeDownload";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -9,8 +10,8 @@ import translationsFallback from "@/data/translations.json";
 import heroData from "@/data/hero.json";
 import { useContent } from "@/lib/contentClient";
 import AchievementSlider from "@/components/AchievementSlider";
-
-type Social = { label: string; type: "email" | "linkedin" | "github" | "custom"; href: string };
+import ProfileLinks from "@/components/ProfileLinks";
+import type { Social } from "@/lib/socials";
 
 type HeroConfig = {
   name: string;
@@ -33,14 +34,6 @@ const iconForChip = (icon: "brain" | "cpu" | "db") => {
   }
 };
 
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-const scrollToId = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-};
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 16 },
@@ -56,7 +49,7 @@ const Hero: React.FC = () => {
   const t = translations[language].hero;
 
   return (
-    <section className="relative flex flex-col justify-center overflow-hidden pt-28 pb-16 lg:pt-32 lg:pb-24">
+    <section className="relative flex flex-col justify-center overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-24">
       {/* Calm background: single soft radial wash, no JS-driven particles */}
       <div className="absolute inset-0 -z-10" aria-hidden>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,hsl(var(--primary)/0.10),transparent_70%)]" />
@@ -66,7 +59,7 @@ const Hero: React.FC = () => {
         {/* Bismillah */}
         <motion.div
           {...fade(0)}
-          className="flex flex-col items-center justify-center mb-10 px-2"
+          className="flex flex-col items-center justify-center mb-6 sm:mb-10 px-2"
           aria-label="Bismillah ir-Rahman ir-Raheem"
         >
           <span
@@ -92,12 +85,9 @@ const Hero: React.FC = () => {
               Available for research & engineering roles
             </motion.p>
 
-            <motion.h1
-              {...fade(0.1)}
-              className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-3"
-            >
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-3">
               {t.name}
-            </motion.h1>
+            </h1>
 
             <motion.div
               {...fade(0.15)}
@@ -120,12 +110,10 @@ const Hero: React.FC = () => {
               />
             </motion.div>
 
-            <motion.p
-              {...fade(0.2)}
-              className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed mb-6"
-            >
+            {/* Not animated: this is the largest text on first paint. */}
+            <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed mb-6">
               {cfg.summary}
-            </motion.p>
+            </p>
 
             {cfg.chips?.length > 0 && (
               <motion.div
@@ -148,44 +136,18 @@ const Hero: React.FC = () => {
               {...fade(0.3)}
               className="flex flex-col sm:flex-row gap-3 mb-8 w-full sm:w-auto justify-center lg:justify-start"
             >
-              <Button size="lg" className="font-medium" onClick={() => scrollToId("projects")}>
-                {t.cta}
-                <ArrowDown className="ml-2 h-4 w-4" />
+              <Button asChild size="lg" className="font-medium">
+                <Link to="/projects">
+                  {t.cta}
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
               </Button>
               <ResumeDownload />
             </motion.div>
 
             {cfg.socials?.length > 0 && (
-              <motion.div
-                {...fade(0.35)}
-                className="flex flex-wrap gap-2 justify-center lg:justify-start"
-              >
-                {cfg.socials.map((s) => {
-                  const Icon =
-                    s.type === "email" ? Mail : s.type === "linkedin" ? Linkedin : Github;
-                  const href =
-                    s.type === "email" && !s.href.startsWith("mailto:")
-                      ? `mailto:${s.href}`
-                      : s.href;
-                  return (
-                    <Button
-                      key={s.label}
-                      asChild
-                      variant="outline"
-                      size="icon"
-                      className="rounded-full"
-                    >
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={s.label}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </a>
-                    </Button>
-                  );
-                })}
+              <motion.div {...fade(0.35)}>
+                <ProfileLinks links={cfg.socials} variant="icon" className="justify-center lg:justify-start" />
               </motion.div>
             )}
           </div>
@@ -196,7 +158,7 @@ const Hero: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:hidden mt-12">
+        <div className="lg:hidden mt-8 sm:mt-12">
           <AchievementSlider />
         </div>
       </div>

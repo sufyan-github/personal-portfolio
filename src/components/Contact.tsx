@@ -76,7 +76,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-gradient-secondary relative overflow-hidden">
+    <section id="contact" className="py-12 md:py-20 bg-gradient-secondary relative overflow-hidden">
       {/* Animated background blobs */}
       <motion.div
         className="absolute top-10 left-10 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
@@ -99,30 +99,30 @@ const Contact = () => {
         transition={{ duration: 12, repeat: Infinity, delay: 2 }}
       />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div 
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-16"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 font-display">
+          <h2 className="text-3xl sm:text-5xl font-bold mb-4 font-display">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
               Get In Touch
             </span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
             Let's collaborate on exciting projects or discuss opportunities
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-8 max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-5 gap-6 md:gap-8 max-w-7xl mx-auto">
           {/* Contact Info - Sidebar */}
           <motion.div 
             className="lg:col-span-2 space-y-6"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
@@ -225,8 +225,8 @@ const Contact = () => {
           {/* Contact Form */}
           <motion.div
             className="lg:col-span-3"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >

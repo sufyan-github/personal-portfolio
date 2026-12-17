@@ -6,6 +6,7 @@ import "react-pdf/dist/Page/TextLayer.css";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Download, ExternalLink, Loader2 } from "lucide-react";
 import { fetchContent } from "@/lib/contentClient";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 // Bundle a matching pdf.js worker so the preview does not depend on a CDN.
 pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
@@ -13,13 +14,13 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.m
 const FALLBACK_URL = "/assets/cv/Abu_Sufyan_CV.pdf";
 
 const Resume = () => {
+  usePageMeta("Resume", "CV of Md. Abu Sufyan as a PDF to view or download.", "/resume");
   const [pdfUrl, setPdfUrl] = useState<string>(FALLBACK_URL);
   const [numPages, setNumPages] = useState<number>(0);
   const [width, setWidth] = useState<number>(800);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = "Resume — Md. Abu Sufyan";
     fetchContent<{ url?: string }>("cv_url", {}).then((v) => {
       if (v?.url) setPdfUrl(v.url);
     });

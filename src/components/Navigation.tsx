@@ -1,79 +1,53 @@
-import { useContent } from "@/lib/contentClient";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Menu, X, ChevronDown } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
-import translationsFallback from "@/data/translations.json";
-
+import { useContent } from "@/lib/contentClient";
+import { DEFAULT_MENU, resolveMenuHref } from "@/lib/siteMap";
 import navData from "@/data/navigation.json";
 
 type NavItem = { name: string; href: string };
 
 type NavConfig = {
-  siteTitle: string;
-  items: NavItem[];
+  siteTitle?: string;
+  items?: NavItem[];
   enableActiveHighlight?: boolean;
 };
 
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+/**
+ * Menu items come from the "navigation" content (editable in admin).
+ * Page routes ("/cv") and page anchors ("/#contact") are used as they are.
+ * The old one-page menu used "#section" links only; if that is all the
+ * content holds, the default page menu is shown instead.
+ */
+function menuItems(cfg: NavConfig): NavItem[] {
+  const configured = (cfg.items ?? []).filter((item) => item?.name && item?.href);
+  const hasRoutes = configured.some((item) => item.href.startsWith("/"));
+  const source = hasRoutes ? configured : DEFAULT_MENU;
+  const seen = new Set<string>();
+  return source
+    .map((item) => ({ name: item.name, href: resolveMenuHref(item.href) }))
+    .filter((item) => (seen.has(item.href) ? false : (seen.add(item.href), true)));
+}
 
 const Navigation: React.FC = () => {
-  const { value: translations } = useContent("translations", translationsFallback);
   const { value: cfg } = useContent<NavConfig>("navigation", navData as NavConfig);
-  const { language } = useLanguage();
-  const t = translations[language];
-
+  const { pathname, hash } = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState<string>("#home");
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
-
-  // Primary items stay inline; the rest collapse into a "More" menu so the
-  // desktop bar never overflows horizontally.
-  const primaryItems: NavItem[] = [
-    { name: t.nav.about, href: "#about" },
-    { name: t.nav.experience, href: "#experience" },
-    { name: t.nav.skills, href: "#skills" },
-    { name: t.nav.projects, href: "#projects" },
-    { name: t.nav.research, href: "#research" },
-    { name: t.nav.contact, href: "#contact" },
-  ];
-
-  const moreItems: NavItem[] = [
-    { name: "Journey", href: "#journey" },
-    { name: t.nav.academic, href: "#academic" },
-    { name: "Leadership", href: "#leadership" },
-    { name: t.nav.industrial, href: "#industrial-attachment" },
-    { name: "Resume", href: "#resume" },
-    { name: t.nav.certifications, href: "#certifications" },
-    { name: t.nav.achievements, href: "#achievements" },
-    { name: t.nav.memberships, href: "#memberships" },
-    { name: "Community", href: "#community" },
-    { name: t.nav.coding, href: "#coding" },
-    { name: t.nav.gallery, href: "#gallery" },
-    { name: t.nav.testimonials || "Testimonials", href: "#testimonials" },
-    { name: t.nav.blog || "Blog", href: "#blog" },
-  ];
-
-  const configuredItems = cfg.items?.filter(item => /^#[a-zA-Z][\w-]*$/.test(item.href));
-  const menuItems = configuredItems?.length ? configuredItems.filter(item => item.href !== '#home') : [...primaryItems, ...moreItems];
-  primaryItems.splice(0, primaryItems.length, ...menuItems.slice(0, 6).map(item => language === 'bn' ? { ...item, name: [...primaryItems, ...moreItems].find(old => old.href === item.href)?.name ?? item.name } : item));
-  moreItems.splice(0, moreItems.length, ...menuItems.slice(6));
-  const allItems = [...primaryItems, ...moreItems];
+  const items = menuItems(cfg);
+  const highlight = cfg.enableActiveHighlight !== false;
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Close the mobile menu whenever the page changes.
+  useEffect(() => setIsMobileMenuOpen(false), [pathname, hash]);
 
   useEffect(() => {
     const original = document.body.style.overflow;
@@ -82,47 +56,6 @@ const Navigation: React.FC = () => {
       document.body.style.overflow = original;
     };
   }, [isMobileMenuOpen]);
-
-  // Active section highlight via IntersectionObserver
-  useEffect(() => {
-    if (cfg.enableActiveHighlight === false) return;
-    const sections = allItems
-      .map((i) => document.querySelector(i.href))
-      .filter(Boolean) as Element[];
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActiveHash("#" + visible[0].target.id);
-      },
-      { rootMargin: "-30% 0px -60% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
-    );
-
-    sections.forEach((el) => io.observe(el));
-    // Sections mount after Suspense resolves; observe those too.
-    const mutation = new MutationObserver(() => {
-      allItems.forEach(({ href }) => {
-        const el = document.querySelector(href);
-        if (el) io.observe(el);
-      });
-      if (allItems.every(({ href }) => document.querySelector(href))) mutation.disconnect();
-    });
-    mutation.observe(document.getElementById("main")!, { childList: true, subtree: true });
-    return () => { io.disconnect(); mutation.disconnect(); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cfg, language]);
-
-  const scrollToSection = (href: string) => {
-    const el = document.querySelector(href);
-    if (!el) return;
-    el.scrollIntoView({
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-      block: "start",
-    });
-    setIsMobileMenuOpen(false);
-  };
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -136,8 +69,13 @@ const Navigation: React.FC = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [isMobileMenuOpen]);
 
-  const isActive = (href: string) => activeHash === href;
-  const moreActive = moreItems.some((i) => isActive(i.href));
+  // A page link is active on that page; an anchor link only when its anchor is open.
+  const isActive = (href: string) => {
+    if (!highlight) return false;
+    const [path, anchor] = href.split("#");
+    if (anchor) return pathname === (path || "/") && hash === `#${anchor}`;
+    return pathname === path && !(path === "/" && hash === "#contact");
+  };
 
   return (
     <nav
@@ -157,63 +95,33 @@ const Navigation: React.FC = () => {
 
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 gap-4">
-          {/* Brand */}
-          <button
-            onClick={() => scrollToSection("#home")}
-            className="flex items-center gap-2 shrink-0 text-left"
-            aria-label="Go to top"
-          >
+          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="Md. Abu Sufyan — home">
             <span className="font-display text-base sm:text-lg font-semibold tracking-tight text-foreground">
               Md. Abu Sufyan
             </span>
-          </button>
+          </Link>
 
           {/* Desktop navigation */}
-          <div className="hidden lg:flex items-center gap-0.5">
-            {primaryItems.map((item) => (
-              <button
-                key={item.href}
-                onClick={() => scrollToSection(item.href)}
-                className={`relative px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                  isActive(item.href)
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-                aria-current={isActive(item.href) ? "page" : undefined}
-              >
-                {item.name}
-                {isActive(item.href) && (
-                  <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-primary" />
-                )}
-              </button>
-            ))}
-
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  className={`relative flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                    moreActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  More
-                  <ChevronDown className="h-3.5 w-3.5" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52 bg-popover">
-                {moreItems.map((item) => (
-                  <DropdownMenuItem
-                    key={item.href}
-                    onSelect={() => scrollToSection(item.href)}
-                    className={isActive(item.href) ? "text-primary" : ""}
+          <ul className="hidden lg:flex items-center gap-0.5">
+            {items.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    className={`relative block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                      active ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                    }`}
+                    aria-current={active ? "page" : undefined}
                   >
                     {item.name}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+                    {active && <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-primary" />}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-          {/* Right actions */}
           <div className="flex items-center gap-2 shrink-0">
             <ThemeToggle />
             <Button
@@ -221,7 +129,7 @@ const Navigation: React.FC = () => {
               aria-controls="primary-mobile-menu"
               variant="ghost"
               size="sm"
-              onClick={() => setIsMobileMenuOpen((v) => !v)}
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
               className="lg:hidden border border-border rounded-md"
             >
               {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -230,29 +138,30 @@ const Navigation: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile menu */}
         {isMobileMenuOpen && (
           <div
             id="primary-mobile-menu"
-            ref={mobileMenuRef}
             className="lg:hidden absolute top-16 left-0 right-0 bg-background border-b border-border shadow-lg"
-            aria-label="Mobile navigation"
           >
-            <div className="px-4 py-4 grid grid-cols-2 gap-1 max-h-[calc(100vh-4rem)] overflow-y-auto">
-              {allItems.map((item) => (
-                <button
-                  key={item.href}
-                  onClick={() => scrollToSection(item.href)}
-                  className={`block w-full text-left transition-colors py-2.5 px-3 rounded-md text-sm font-medium ${
-                    isActive(item.href)
-                      ? "text-primary bg-primary/5"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
-                  }`}
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
+            <ul className="px-4 py-4 grid grid-cols-2 gap-1 max-h-[calc(100vh-4rem)] overflow-y-auto">
+              {items.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      to={item.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={`block w-full py-2.5 px-3 rounded-md text-sm font-medium transition-colors ${
+                        active ? "text-primary bg-primary/5" : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                      }`}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         )}
       </div>

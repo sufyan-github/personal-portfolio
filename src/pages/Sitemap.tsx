@@ -1,5 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { sectionHref } from "@/lib/siteMap";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +12,7 @@ import {
 } from "lucide-react";
 
 const Sitemap: React.FC = () => {
+  usePageMeta("Sitemap", "Every page and section of Md. Abu Sufyan's portfolio.", "/sitemap");
   const sections = [
     {
       id: "home",
@@ -84,10 +87,10 @@ const Sitemap: React.FC = () => {
       color: "from-teal-500 to-cyan-500"
     },
     {
-      id: "achievements",
-      title: "Achievements",
+      id: "activities",
+      title: "Activities & Milestones",
       icon: Trophy,
-      description: "Notable accomplishments in competitive programming, olympiads, and academic excellence showcasing problem-solving capabilities and dedication.",
+      description: "Dated feed of milestones, recognition, teaching, leadership and community events, with year and topic filters and event photos.",
       category: "Recognition",
       color: "from-amber-500 to-yellow-500"
     },
@@ -103,17 +106,9 @@ const Sitemap: React.FC = () => {
       id: "coding",
       title: "Competitive Programming",
       icon: Github,
-      description: "Coding profiles on LeetCode, Codeforces, HackerRank and GitHub, with available live platform statistics.",
+      description: "Coding profiles on LeetCode, HackerRank and GitHub, with available live platform statistics.",
       category: "Technical",
       color: "from-violet-500 to-purple-500"
-    },
-    {
-      id: "gallery",
-      title: "Gallery & Events",
-      icon: Image,
-      description: "Visual showcase of participation in ICCiT 2024 Conference, AI/ML Workshops, IoT Project Exhibitions, and Hackathons with photo carousels.",
-      category: "Events",
-      color: "from-fuchsia-500 to-pink-500"
     },
     {
       id: "contact",
@@ -216,7 +211,7 @@ const Sitemap: React.FC = () => {
                             </CardTitle>
                             <div className="flex items-center gap-2 text-xs text-muted-foreground">
                               <MapPin className="h-3 w-3" />
-                              <code className="bg-muted px-2 py-0.5 rounded">#{section.id}</code>
+                              <code className="bg-muted px-2 py-0.5 rounded">{sectionHref(section.id)}</code>
                             </div>
                           </div>
                         </div>
@@ -225,7 +220,7 @@ const Sitemap: React.FC = () => {
                         <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                           {section.description}
                         </p>
-                        <Link to={`/#${section.id}`}>
+                        <Link to={sectionHref(section.id)}>
                           <Button 
                             variant="outline" 
                             size="sm" 

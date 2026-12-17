@@ -18,7 +18,6 @@ import {
   HandHeartIcon,
   HandshakeIcon,
   IdentificationCardIcon,
-  ImagesIcon,
   ListBulletsIcon,
   MedalIcon,
   PathIcon,
@@ -59,11 +58,10 @@ const REGISTRY: Record<string, Entry> = {
   education: ["Career", "Education", "Degrees and schools.", GraduationCapIcon],
   timeline: ["Career", "Journey", "Milestones on the journey timeline.", PathIcon],
   industrial_attachment: ["Career", "Industrial training", "The industrial attachment section.", FactoryIcon],
-  achievements: ["Career", "Achievements", "Achievement and milestone cards.", TrophyIcon],
 
   projects: ["Work", "Projects", "Project cards with technologies and links.", CodeIcon],
   skills: ["Work", "Skills", "Skill categories and the skills in each.", WrenchIcon],
-  coding_profiles: ["Work", "Coding profiles", "LeetCode, Codeforces, HackerRank and GitHub cards.", TargetIcon],
+  coding_profiles: ["Work", "Coding profiles", "LeetCode, HackerRank and GitHub cards.", TargetIcon],
   github: ["Work", "GitHub activity", "GitHub username and the activity section.", GithubLogoIcon],
 
   publications: ["Research", "Publications", "Papers with problem, method and result.", ArticleIcon],
@@ -74,7 +72,7 @@ const REGISTRY: Record<string, Entry> = {
 
   memberships: ["Community", "Memberships", "Communities and professional engagement.", UsersThreeIcon],
   community_impact: ["Community", "Community impact", "Service statistics and initiatives.", HandHeartIcon],
-  gallery: ["Community", "Gallery events", "Events and the photos shown for each.", ImagesIcon],
+  activities: ["Community", "Activities feed", "Dated milestones and events on the Activities page. Photos uploaded with a matching event name are added automatically.", TrophyIcon],
 
   navigation: ["Site", "Menu", "Menu items, site title and CV link.", ListBulletsIcon],
   translations: ["Site", "Translations", "English and Bangla interface text.", TranslateIcon],

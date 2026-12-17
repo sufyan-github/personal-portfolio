@@ -1,0 +1,23 @@
+# Md. Abu Sufyan
+
+> Junior Software Engineer at Scalius Labs, machine learning and AI instructor, and research assistant at RUET (Rajshahi University of Engineering & Technology), Bangladesh. B.Sc. in Computer Science & Engineering, degree conferred 11 August 2026. Co-author of two IEEE ICCIT 2024 papers.
+
+This is the personal portfolio at https://abusufyan.online. Every fact on it comes from documents the owner has confirmed; course completions are listed separately from professional certifications.
+
+## Pages
+
+- [Home](https://abusufyan.online/): introduction, highlights and contact form
+- [Research](https://abusufyan.online/research): publications with full author lists, undergraduate thesis on adversarially robust intrusion detection, research interests and lab
+- [Projects](https://abusufyan.online/projects): software, AI and IoT projects with code links, and GitHub activity
+- [CV](https://abusufyan.online/cv): education, experience, leadership, skills, languages and certificates
+- [Activities](https://abusufyan.online/activities): dated milestones, recognition, teaching, leadership and community events
+- [CV (PDF)](https://abusufyan.online/resume)
+
+## Research profiles
+
+- [Google Scholar](https://scholar.google.com/citations?user=tUdc9swAAAAJ)
+- [ORCID 0009-0005-5708-6452](https://orcid.org/0009-0005-5708-6452)
+- [IEEE Xplore author page](https://ieeexplore.ieee.org/author/448958390707885)
+- [ResearchGate](https://www.researchgate.net/profile/Md-Abu-Sufyan)
+- [GitHub](https://github.com/sufyan-github)
+- [LinkedIn](https://www.linkedin.com/in/md-abu-sufyan)

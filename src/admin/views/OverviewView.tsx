@@ -50,7 +50,7 @@ export function OverviewView({ go }: Props) {
     { label: "Photos", value: stats.photos === null ? "…" : String(stats.photos), hint: "Gallery, hero and assets", icon: <ImagesIcon size={18} />, route: "photos" },
     { label: "Inbox", value: stats.messages === null ? "…" : String(stats.messages), hint: "Latest contact messages", icon: <EnvelopeSimpleIcon size={18} />, route: "inbox" },
     { label: "Blog posts", value: stats.posts === null ? "…" : `${stats.posts[0]} / ${stats.posts[1]}`, hint: "Published / total", icon: <NotePencilIcon size={18} />, route: "blog" },
-    { label: "Testimonials", value: stats.testimonials === null ? "…" : `${stats.testimonials[0]} / ${stats.testimonials[1]}`, hint: "Published / total", icon: <QuotesIcon size={18} />, route: "testimonials" },
+    { label: "Recommendations", value: stats.testimonials === null ? "…" : `${stats.testimonials[0]} / ${stats.testimonials[1]}`, hint: "Published / total", icon: <QuotesIcon size={18} />, route: "testimonials" },
   ];
 
   return (

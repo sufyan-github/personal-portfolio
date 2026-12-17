@@ -6,83 +6,27 @@
   "items": [
     {
       "name": "Home",
-      "href": "#home"
-    },
-    {
-      "name": "About",
-      "href": "#about"
-    },
-    {
-      "name": "Academic",
-      "href": "#academic"
-    },
-    {
-      "name": "Experience",
-      "href": "#experience"
-    },
-    {
-      "name": "Industrial Training",
-      "href": "#industrial-attachment"
-    },
-    {
-      "name": "Skills",
-      "href": "#skills"
-    },
-    {
-      "name": "Projects",
-      "href": "#projects"
+      "href": "/"
     },
     {
       "name": "Research",
-      "href": "#research"
+      "href": "/research"
     },
     {
-      "name": "Certifications",
-      "href": "#certifications"
+      "name": "Projects",
+      "href": "/projects"
     },
     {
-      "name": "Achievements",
-      "href": "#achievements"
+      "name": "CV",
+      "href": "/cv"
     },
     {
-      "name": "Memberships",
-      "href": "#memberships"
-    },
-    {
-      "name": "Coding",
-      "href": "#coding"
-    },
-    {
-      "name": "Gallery",
-      "href": "#gallery"
+      "name": "Activities",
+      "href": "/activities"
     },
     {
       "name": "Contact",
-      "href": "#contact"
-    },
-    {
-      "name": "Journey",
-      "href": "#journey"
-    },
-    {
-      "name": "Leadership",
-      "href": "#leadership"
-    },
-    {
-      "name": "Community",
-      "href": "#community"
-    },
-    {
-      "name": "Resume",
-      "href": "#resume"
-    },
-    {
-      "name": "Testimonials",
-      "href": "#testimonials"
-    },
-    {
-      "name": "Blog",
-      "href": "#blog"
+      "href": "/#contact"
     }
   ]
 }

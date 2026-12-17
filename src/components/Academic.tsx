@@ -1,3 +1,4 @@
+import { PhoneClamp } from "@/components/ui/phone-fold";
 import educationFallback from "@/data/education.json";
 import { useContent } from "@/lib/contentClient";
 import React from "react";
@@ -15,12 +16,12 @@ const Academic: React.FC = () => {
   const academicData = education.map(item => ({ ...item, ...(language === 'bn' && ['university', 'college', 'school'].includes(item.type) ? { title: t[item.type === 'university' ? 'bsc' : item.type === 'college' ? 'hsc' : 'ssc'].title, institution: t[item.type === 'university' ? 'bsc' : item.type === 'college' ? 'hsc' : 'ssc'].institution, description: t[item.type === 'university' ? 'bsc' : item.type === 'college' ? 'hsc' : 'ssc'].description } : {}), icon: item.type === "university" ? GraduationCap : item.type === "college" ? School : BookOpen }));
 
   return (
-    <section id="academics" className="py-20 bg-gradient-secondary">
-      <div className="container mx-auto px-6">
+    <section id="academics" className="py-12 md:py-20 bg-gradient-secondary">
+      <div className="container mx-auto px-4 sm:px-6">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 gradient-text">{t.title}</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 gradient-text">{t.title}</h2>
+          <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto">
             {t.subtitle}
           </p>
         </div>
@@ -36,7 +37,7 @@ const Academic: React.FC = () => {
               const isLeft = index % 2 === 0;
               
               return (
-                <div key={item.id} className="relative mb-16 last:mb-0">
+                <div key={item.id} className="relative mb-4 md:mb-16 last:mb-0">
                   {/* Timeline node */}
                   <div className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-8 hidden md:block">
                     <div className="w-16 h-16 rounded-full border-4 border-primary bg-background flex items-center justify-center shadow-lg animate-pulse">
@@ -45,19 +46,18 @@ const Academic: React.FC = () => {
                   </div>
                   
                   {/* Mobile Timeline node */}
-                  <div className="md:hidden absolute left-4 top-8 transform -translate-y-1/2">
-                    <div className="w-12 h-12 rounded-full border-3 border-primary bg-background flex items-center justify-center shadow-lg animate-pulse">
-                      <Icon className="h-6 w-6 text-primary" />
-                    </div>
-                  </div>
+
 
                    {/* Content card */}
-                  <div className={`flex ${isLeft ? 'justify-start md:pr-8 pr-4' : 'justify-end md:pl-8 pl-4'}`}>
-                    <div className={`w-full max-w-lg ${isLeft ? 'md:mr-8 mr-4' : 'md:ml-8 ml-4'}`}>
+                  <div className={`flex justify-start ${isLeft ? 'md:pr-8' : 'md:justify-end md:pl-8'}`}>
+                    <div className={`w-full md:max-w-lg ${isLeft ? 'md:mr-8' : 'md:ml-8'}`}>
                       <Card className="hover-lift glow-border bg-card/50 backdrop-blur-sm animate-slide-up" style={{ animationDelay: `${index * 0.2}s` }}>
-                        <CardContent className="p-6">
+                        <CardContent className="p-4 sm:p-6">
                           {/* Period and CGPA badges */}
-                          <div className={`flex ${isLeft ? 'justify-start' : 'justify-end'} mb-4 gap-2 flex-wrap`}>
+                          <div className={`flex items-center justify-start ${isLeft ? '' : 'md:justify-end'} mb-3 md:mb-4 gap-2 flex-wrap`}>
+                            <span className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary text-primary" aria-hidden="true">
+                              <Icon className="h-4 w-4" />
+                            </span>
                             <span className="px-3 py-1.5 bg-primary/10 text-primary rounded-md text-sm font-medium border border-primary/20">
                               {item.period}
                             </span>
@@ -69,8 +69,8 @@ const Academic: React.FC = () => {
                           </div>
                           
                           {/* Title and Institution */}
-                          <div className={`${isLeft ? 'text-left' : 'text-right'} mb-3`}>
-                            <h3 className="text-xl font-bold mb-2 text-foreground leading-tight">
+                          <div className={`text-left ${isLeft ? '' : 'md:text-right'} mb-3`}>
+                            <h3 className="text-lg md:text-xl font-bold mb-1 md:mb-2 text-foreground leading-tight">
                               {item.title}
                             </h3>
                             <p className="text-base text-primary font-semibold mb-1">
@@ -84,12 +84,10 @@ const Academic: React.FC = () => {
                           </div>
                           
                           {/* Description */}
-                          <p className={`text-muted-foreground leading-relaxed ${isLeft ? 'text-left' : 'text-right'}`}>
-                            {item.description}
-                          </p>
+                          <PhoneClamp text={item.description} className={`text-muted-foreground leading-relaxed text-sm md:text-base text-left ${isLeft ? '' : 'md:text-right'}`} />
                           
                           {/* Arrow pointing to timeline */}
-                          <div className={`absolute top-8 ${
+                          <div className={`hidden md:block absolute top-8 ${
                             isLeft 
                               ? 'right-0 translate-x-full' 
                               : 'left-0 -translate-x-full'

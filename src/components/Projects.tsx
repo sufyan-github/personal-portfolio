@@ -7,6 +7,7 @@ import { Github, ExternalLink, Calendar, Tag } from "lucide-react";
 import demoTrafficImage from "@/assets/demo-traffic.jpg";
 import projectsData from "@/data/projects.json";
 import { useContent } from "@/lib/contentClient";
+import { PhoneClamp } from "@/components/ui/phone-fold";
 
 interface Project {
   id: string;
@@ -40,8 +41,12 @@ const getTypeColor = (type: string) => {
   }
 };
 
+const PHONE_LIMIT = 6;
+
 const Projects: React.FC = () => {
   const [filter, setFilter] = useState<string>("all");
+  // Phones show the first few cards; the rest are one tap away.
+  const [showAll, setShowAll] = useState(false);
   const { value: projectsList } = useContent<Project[]>("projects", projectsData as Project[]);
 
   const projects = useMemo(() => {
@@ -85,7 +90,7 @@ const Projects: React.FC = () => {
   };
 
   return (
-    <section id="projects" className="py-20 bg-gradient-secondary relative overflow-hidden">
+    <section id="projects" className="py-12 md:py-20 bg-gradient-secondary relative overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div
@@ -106,28 +111,28 @@ const Projects: React.FC = () => {
         />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Header */}
         <motion.div 
-          className="text-center mb-12"
+          className="text-center mb-8 md:mb-12"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 font-display">
+          <h2 className="text-3xl sm:text-5xl font-bold mb-4 font-display">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
               Featured Projects
             </span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
             Real-world solutions spanning AI research, web development, and mobile applications
           </p>
         </motion.div>
 
         {/* Filter Tags */}
         <motion.div 
-          className="flex flex-wrap justify-center gap-2 mb-12"
+          className="flex gap-2 mb-8 md:mb-12 overflow-x-auto md:overflow-visible md:flex-wrap md:justify-center -mx-4 px-4 md:mx-0 md:px-0 pb-1 [scrollbar-width:none]"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -136,6 +141,7 @@ const Projects: React.FC = () => {
           {projectTypes.map((type) => (
             <motion.div
               key={type}
+              className="shrink-0"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -153,15 +159,16 @@ const Projects: React.FC = () => {
 
         {/* Projects Grid */}
         <motion.div 
-          className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto"
+          className="grid lg:grid-cols-2 gap-5 md:gap-8 max-w-7xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
         >
-          {filteredProjects.map((project) => (
+          {filteredProjects.map((project, index) => (
             <motion.div
               key={project.id}
+              className={!showAll && index >= PHONE_LIMIT ? "max-md:hidden" : undefined}
               variants={cardVariants}
               whileHover={{ y: -10 }}
               transition={{ duration: 0.3 }}
@@ -171,7 +178,7 @@ const Projects: React.FC = () => {
               }`}>
                 {/* Project Image */}
                 {project.image_url && (
-                  <div className="relative w-full h-56 overflow-hidden bg-muted">
+                  <div className="relative w-full aspect-[25/14] lg:aspect-auto lg:h-56 overflow-hidden bg-muted">
                     <motion.img 
                       src={project.image_url} 
                       alt={project.title}
@@ -200,10 +207,10 @@ const Projects: React.FC = () => {
                 <CardHeader className="pb-4">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
-                      <h3 className="text-2xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+                      <h3 className="text-xl md:text-2xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
                         {project.title}
                       </h3>
-                      <div className="flex items-center gap-3 text-sm">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
                         <Badge variant="outline" className={`${getTypeColor(project.project_type)} border-2`}>
                           <Tag className="h-3 w-3 mr-1" />
                           {project.project_type}
@@ -218,9 +225,9 @@ const Projects: React.FC = () => {
                 </CardHeader>
 
                 <CardContent className="pt-0">
-                  <p className="text-muted-foreground mb-4 leading-relaxed text-sm sm:text-base">
-                    {project.description}
-                  </p>
+                  <div className="mb-4">
+                    <PhoneClamp text={project.description} className="text-muted-foreground leading-relaxed text-sm sm:text-base" />
+                  </div>
 
                   {/* Impact metrics */}
                   {project.impact && project.impact.length > 0 && (
@@ -237,7 +244,7 @@ const Projects: React.FC = () => {
                   )}
 
                   {/* Technologies */}
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="flex flex-wrap gap-2 mb-5 md:mb-6">
                     {project.technologies.map((tech, techIndex) => (
                       <motion.div
                         key={`${project.id}-tech-${techIndex}`}
@@ -289,6 +296,14 @@ const Projects: React.FC = () => {
             </motion.div>
           ))}
         </motion.div>
+
+        {!showAll && filteredProjects.length > PHONE_LIMIT && (
+          <div className="mt-6 text-center md:hidden">
+            <Button variant="outline" onClick={() => setShowAll(true)} className="min-h-[44px] border-primary/40">
+              Show all {filteredProjects.length} projects
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

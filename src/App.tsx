@@ -5,7 +5,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import Index from "./pages/Index";
+import SiteLayout from "@/components/layout/SiteLayout";
+import Home from "./pages/site/Home";
+// Page shells are small and load with the app, so a page's heading paints
+// without waiting for another file; the sections inside each page load lazily.
+import ResearchPage from "./pages/site/ResearchPage";
+import ProjectsPage from "./pages/site/ProjectsPage";
+import CVPage from "./pages/site/CVPage";
+import ActivitiesPage from "./pages/site/ActivitiesPage";
 import NotFound from "./pages/NotFound";
 
 // Secondary routes load on demand so home-page visitors do not download
@@ -37,7 +44,13 @@ const App = () => (
         <BrowserRouter>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
-              <Route path="/" element={<Index />} />
+              <Route element={<SiteLayout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/research" element={<ResearchPage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/cv" element={<CVPage />} />
+                <Route path="/activities" element={<ActivitiesPage />} />
+              </Route>
               <Route path="/sitemap" element={<Sitemap />} />
               <Route path="/admin" element={<AdminRedirect />} />
               <Route path="/resume" element={<Resume />} />
