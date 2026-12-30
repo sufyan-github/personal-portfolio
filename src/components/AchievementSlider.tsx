@@ -177,7 +177,7 @@ const AchievementSlider: React.FC = () => {
         onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false); }}
       >
         {/* Main slide area */}
-        <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gradient-to-br from-card/80 to-card/40 ring-2 ring-primary/20 shadow-2xl shadow-primary/30">
+        <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gradient-to-br from-card/80 to-card/40 ring-2 ring-primary/20">
           {/* Keep active media visible independently of animation lifecycle state. */}
           <div key={current} className="absolute inset-0">
               {!imgErrors.has(current) ? (
@@ -202,7 +202,7 @@ const AchievementSlider: React.FC = () => {
               <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8">
                 <div>
                   {slide.event_name && (
-                    <span className="inline-block mb-2 px-3 py-1 rounded-full bg-primary/30 backdrop-blur-sm text-primary text-xs font-semibold border border-primary/40">
+                    <span className="inline-block mb-2 px-3 py-1 rounded-full bg-black/55 text-white text-xs font-semibold">
                       {slide.event_name}
                     </span>
                   )}
@@ -270,7 +270,7 @@ const AchievementSlider: React.FC = () => {
               <span
                 className={`block rounded-full transition-all duration-300 ${
                   i === current
-                    ? "w-8 h-3 bg-primary shadow-glow ring-2 ring-primary/50"
+                    ? "w-8 h-3 bg-primary ring-2 ring-primary/50"
                     : "w-3 h-3 bg-white/30 group-hover:bg-white/50"
                 }`}
               />

@@ -108,7 +108,7 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl sm:text-5xl font-bold mb-4 font-display">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
+            <span className="text-transparent bg-clip-text bg-primary text-foreground-foreground">
               Get In Touch
             </span>
           </h2>
@@ -126,7 +126,7 @@ const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Card className="bg-card/80 backdrop-blur-xl border-2 border-primary/30 shadow-xl shadow-primary/10">
+            <Card className="bg-card/80 backdrop-blur-xl border border-primary/30 shadow-xl">
               <CardHeader>
                 <CardTitle className="text-xl text-foreground">Contact Info</CardTitle>
               </CardHeader>
@@ -143,7 +143,7 @@ const Contact = () => {
                       transition={{ duration: 0.4, delay: index * 0.1 }}
                       whileHover={{ x: 5 }}
                     >
-                      <div className="p-2 bg-gradient-to-br from-primary to-secondary rounded-lg">
+                      <div className="p-2 bg-primary text-primary-foreground rounded-lg">
                         <Icon className="h-5 w-5 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -168,14 +168,14 @@ const Contact = () => {
             </Card>
 
             {/* Quick Actions: Email + WhatsApp */}
-            <Card className="bg-card/80 backdrop-blur-xl border-2 border-primary/30 shadow-xl shadow-primary/10">
+            <Card className="bg-card/80 backdrop-blur-xl border border-primary/30 shadow-xl">
               <CardHeader>
                 <CardTitle className="text-xl text-foreground">Quick Actions</CardTitle>
               </CardHeader>
               <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Button
                   asChild
-                  className="bg-gradient-to-r from-primary to-secondary hover:shadow-glow text-white border-0"
+                  className="bg-primary text-primary-foreground text-white border-0"
                 >
                   <a href="mailto:abusufyan.cse20@gmail.com">
                     <Mail className="h-4 w-4 mr-2" /> Email Me
@@ -184,7 +184,7 @@ const Contact = () => {
                 <Button
                   asChild
                   variant="outline"
-                  className="border-2 border-green-500/50 hover:border-green-500 hover:bg-green-500/10 text-foreground"
+                  className="border border-green-500/50 hover:border-green-500 hover:bg-green-500/10 text-foreground"
                 >
                   <a
                     href="https://wa.me/8801580352238"
@@ -197,7 +197,7 @@ const Contact = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-card/80 backdrop-blur-xl border-2 border-accent/30 shadow-xl shadow-accent/10">
+            <Card className="bg-card/80 backdrop-blur-xl border border-accent/30 shadow-xl shadow-accent/10">
               <CardHeader>
                 <CardTitle className="text-xl text-foreground">Available For</CardTitle>
               </CardHeader>
@@ -230,7 +230,7 @@ const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Card className="bg-card/80 backdrop-blur-xl border-2 border-primary/30 shadow-2xl shadow-primary/20">
+            <Card className="bg-card/80 backdrop-blur-xl border border-primary/30">
               <CardHeader>
                 <CardTitle className="text-2xl text-foreground">Send a Message</CardTitle>
               </CardHeader>
@@ -307,7 +307,7 @@ const Contact = () => {
                       type="submit"
                       size="lg"
                       disabled={loading}
-                      className="w-full bg-gradient-to-r from-primary to-secondary hover:shadow-2xl hover:shadow-primary/50 font-semibold border-0 text-white"
+                      className="w-full bg-primary text-primary-foreground font-semibold border-0 text-white"
                     >
                       <Send className="h-5 w-5 mr-2" />
                       {loading ? 'Sending...' : 'Send Message'}

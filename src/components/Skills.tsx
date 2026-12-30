@@ -196,16 +196,16 @@ const Skills: React.FC = () => {
             return (
               <Card
                 key={category.title + index}
-                className="hover:shadow-2xl hover:border-primary/50 transition-all duration-500 bg-gradient-to-br from-card/90 to-card/60 backdrop-blur-xl rounded-2xl border border-border/50 group overflow-hidden animate-fade-in"
+                className=" hover:border-primary/50 transition-all duration-500 bg-gradient-to-br from-card/90 to-card/60 backdrop-blur-xl rounded-2xl border border-border/50 group overflow-hidden animate-fade-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 {/* Card Header */}
                 <div className="relative p-5 pb-3 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-primary opacity-5 group-hover:opacity-10 transition-opacity" />
+                  <div className="absolute inset-0 bg-primary text-primary-foreground opacity-5 group-hover:opacity-10 transition-opacity" />
                   <div className="relative flex items-center space-x-3">
                     <div className="relative">
                       <div className="absolute inset-0 bg-primary/20 rounded-xl blur-lg group-hover:blur-xl transition-all" />
-                      <div className="relative p-2.5 rounded-xl bg-gradient-primary shadow-lg">
+                      <div className="relative p-2.5 rounded-xl bg-primary text-primary-foreground shadow-lg">
                         <Icon className="h-5 w-5 text-white" />
                       </div>
                     </div>

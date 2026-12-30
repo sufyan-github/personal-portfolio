@@ -67,7 +67,7 @@ const ResumeDownload = () => {
       <Button
         onClick={handleView}
         size="lg"
-        className="bg-gradient-primary hover:shadow-glow transition-all duration-300 group"
+        className="bg-primary text-primary-foreground transition-all duration-300 group"
       >
         <Eye className="h-5 w-5 mr-2 transition-transform group-hover:scale-110" />
         View Resume

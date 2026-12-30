@@ -55,7 +55,7 @@ const Academic: React.FC = () => {
                         <CardContent className="p-4 sm:p-6">
                           {/* Period and CGPA badges */}
                           <div className={`flex items-center justify-start ${isLeft ? '' : 'md:justify-end'} mb-3 md:mb-4 gap-2 flex-wrap`}>
-                            <span className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary text-primary" aria-hidden="true">
+                            <span className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-full border border-primary text-primary" aria-hidden="true">
                               <Icon className="h-4 w-4" />
                             </span>
                             <span className="px-3 py-1.5 bg-primary/10 text-primary rounded-md text-sm font-medium border border-primary/20">

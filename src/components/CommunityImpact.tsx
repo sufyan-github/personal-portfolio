@@ -10,7 +10,7 @@ const CommunityImpact = () => {
         <div className="text-center mb-10 md:mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/20 mb-4">
             <HeartHandshake className="h-4 w-4 text-accent" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+            <span className="text-xs font-semibold  text-accent">
               Community
             </span>
           </div>

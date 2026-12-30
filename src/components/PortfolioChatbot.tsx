@@ -151,7 +151,7 @@ export const PortfolioChatbot: React.FC = () => {
         <Button
           onClick={() => setIsOpen(true)}
           size="lg"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 h-12 w-12 rounded-full shadow-glow bg-gradient-primary hover:scale-110 transition-transform z-50 group"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 h-12 w-12 rounded-full bg-primary text-primary-foreground hover:scale-110 transition-transform z-50 group"
           aria-label="Open Portfolio Assistant"
         >
           <MessageCircle className="h-5 w-5 text-white" />
@@ -161,9 +161,9 @@ export const PortfolioChatbot: React.FC = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <Card className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-[calc(100vw-2rem)] sm:w-96 max-h-[calc(100dvh-2rem)] h-[600px] shadow-2xl border-2 border-primary/20 bg-background/95 backdrop-blur-xl z-50 flex flex-col animate-scale-in overflow-hidden">
+        <Card className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-[calc(100vw-2rem)] sm:w-96 max-h-[calc(100dvh-2rem)] h-[600px] border border-primary/20 bg-background/95 backdrop-blur-xl z-50 flex flex-col animate-scale-in overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-primary p-4 flex items-center justify-between">
+          <div className="bg-primary text-primary-foreground p-4 flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <div className="relative">
                 <MessageCircle className="h-6 w-6 text-white" />
@@ -196,7 +196,7 @@ export const PortfolioChatbot: React.FC = () => {
                   <div
                     className={`max-w-[80%] rounded-2xl px-4 py-2 ${
                       msg.role === "user"
-                        ? "bg-gradient-primary text-white"
+                        ? "bg-primary text-primary-foreground text-white"
                         : "bg-muted text-foreground border border-border"
                     }`}
                   >
@@ -257,7 +257,7 @@ export const PortfolioChatbot: React.FC = () => {
                 type="submit"
                 size="sm"
                 disabled={!input.trim() || isLoading}
-                className="rounded-full bg-gradient-primary hover:shadow-glow"
+                className="rounded-full bg-primary text-primary-foreground"
               >
                 <Send className="h-4 w-4" />
               </Button>

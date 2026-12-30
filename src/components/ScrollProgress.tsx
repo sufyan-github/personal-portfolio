@@ -42,7 +42,7 @@ export const ScrollProgress = () => {
       {/* Top Progress Bar */}
       <div className="fixed top-0 left-0 right-0 h-1 z-[60] bg-muted/20">
         <div
-          className="h-full bg-gradient-to-r from-primary via-primary/80 to-primary transition-all duration-150 ease-out shadow-glow"
+          className="h-full bg-gradient-to-r from-primary via-primary/80 to-primary transition-all duration-150 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -74,7 +74,7 @@ export const ScrollProgress = () => {
             <div
               className={`w-2 h-2 rounded-full transition-all duration-300 ${
                 index === activeSection
-                  ? "bg-primary scale-150 shadow-glow"
+                  ? "bg-primary scale-150"
                   : index < activeSection
                   ? "bg-primary/50 scale-100"
                   : "bg-muted-foreground/30 scale-100 group-hover:bg-primary/50 group-hover:scale-125"

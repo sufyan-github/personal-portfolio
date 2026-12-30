@@ -24,6 +24,20 @@
     "featured": false
   },
   {
+    "title": "Project Lead, Youth for CARE (Rajshahi)",
+    "company": "The Earth Society",
+    "period": "2026 \u00b7 9 months",
+    "description": [
+      "Led the Rajshahi work of the Clean Air and Renewable Energy project under the Youth for CARE platform.",
+      "Organised youth climate training with a Bangla training module, a climate camp and a district dialogue with public offices.",
+      "Led the Smart Classroom Energy Management System from proposal to demonstration with a ten-member student team."
+    ],
+    "location": "Rajshahi, Bangladesh",
+    "logo": "/logos/yfc.png",
+    "website": "",
+    "featured": true
+  },
+  {
     "title": "Contractual Trainer \u2014 Python, ML & Deep Learning",
     "company": "Bangladesh Computer Council (BCC), Rajshahi",
     "logo": "/assets/logo/research.jpeg",

@@ -60,7 +60,7 @@ import { useContent } from "@/lib/contentClient";
 //               />
 //             </div>
 //             <div className="flex justify-center mt-6">
-//               <Badge variant="secondary" className="bg-gradient-primary text-primary-foreground">
+//               <Badge variant="secondary" className="bg-primary text-primary-foreground text-primary-foreground">
 //                 <a 
 //                   href="https://github.com/sufyan-github" 
 //                   target="_blank" 
@@ -200,7 +200,7 @@ const GitHubActivity: React.FC = () => {
               )}
             </div>
             <div className="flex justify-center mt-6">
-              <Badge variant="secondary" className="bg-gradient-primary text-primary-foreground">
+              <Badge variant="secondary" className="bg-primary text-primary-foreground text-primary-foreground">
                 <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="flex items-center">
                   <Github className="h-4 w-4 mr-2" /> View Full Profile
                 </a>

@@ -144,7 +144,7 @@ const TechnicalFootprint = () => {
     >
       <div className="container mx-auto max-w-6xl">
         <header className="text-center mb-10">
-          <p className="text-xs uppercase tracking-[0.2em] text-primary/80 mb-3">
+          <p className="text-xs  text-primary/80 mb-3">
             Public profiles & activity
           </p>
           <h2
@@ -186,7 +186,7 @@ const TechnicalFootprint = () => {
                       {s.source}
                     </span>
                     {liveSources.includes(s.source) ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider text-primary">
+                      <span className="inline-flex items-center gap-1 text-[10px]  text-primary">
                         <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
                         Live
                       </span>

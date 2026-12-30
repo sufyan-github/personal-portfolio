@@ -71,7 +71,7 @@ const CodingProfiles = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl sm:text-5xl font-bold mb-4 font-display">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+            <span className="text-foreground">
               {codingData.title}
             </span>
           </h2>
@@ -95,7 +95,7 @@ const CodingProfiles = () => {
               whileHover={{ y: -10, scale: 1.02 }}
               transition={{ duration: 0.3 }}
             >
-              <Card className="group overflow-hidden bg-card/80 backdrop-blur-xl border-2 border-primary/20 hover:border-primary/60 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/30 h-full">
+              <Card className="group overflow-hidden bg-card/80 backdrop-blur-xl border border-primary/20 hover:border-primary/60 transition-all duration-300 h-full">
                 <CardContent className="p-6">
                   {/* Platform Icon & Badge */}
                   <div className="flex items-center justify-between mb-6">
@@ -141,7 +141,7 @@ const CodingProfiles = () => {
                       asChild
                       variant="outline"
                       size="sm"
-                      className="w-full border-2 border-primary/40 hover:border-primary hover:bg-primary/20"
+                      className="w-full border border-primary/40 hover:border-primary hover:bg-primary/20"
                     >
                       <a
                         href={profile.profile_url}

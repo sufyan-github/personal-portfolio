@@ -32,16 +32,16 @@ export function HomeHighlights() {
   const { value: timeline } = useContent<Milestone[]>("timeline", timelineFallback as Milestone[]);
 
   const latest = publications[0];
-  // The thesis has its own card, so pick the first two other featured projects.
-  const featured = projects.filter((project) => project.featured && !/thesis/i.test(project.year)).slice(0, 2);
+  // The lead projects have their own section above; these two are also in development.
+  const featured = projects.filter((project) => ["p13", "p15"].includes(project.id)).slice(0, 2);
   const milestones = [...timeline].reverse().slice(0, 3);
 
   return (
     <section id="highlights" className="py-12 md:py-20" aria-labelledby="highlights-heading">
       <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <div className="mb-10 text-center">
-          <h2 id="highlights-heading" className="text-3xl md:text-4xl font-bold font-display gradient-text mb-3">Highlights</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+        <div className="mb-10">
+          <h2 id="highlights-heading" className="text-3xl md:text-4xl font-bold font-display mb-3">Highlights</h2>
+          <p className="text-muted-foreground max-w-2xl">
             A short tour. Each card opens the page with the full details.
           </p>
         </div>
@@ -49,7 +49,7 @@ export function HomeHighlights() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {latest && (
             <article className={cardClass}>
-              <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+              <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold  text-primary">
                 <BookOpen className="h-4 w-4" aria-hidden="true" /> Research
               </p>
               <h3 className="text-lg font-semibold leading-snug mb-2">{latest.title}</h3>
@@ -64,7 +64,7 @@ export function HomeHighlights() {
           )}
 
           <article className={cardClass}>
-            <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+            <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold  text-primary">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Undergraduate thesis
             </p>
             <h3 className="text-lg font-semibold leading-snug mb-2">CNN-BiLSTM intrusion detection with adversarial defense and SHAP explainability</h3>
@@ -73,8 +73,8 @@ export function HomeHighlights() {
           </article>
 
           <article className={`${cardClass} md:col-span-2 lg:col-span-1`}>
-            <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
-              <Code2 className="h-4 w-4" aria-hidden="true" /> Selected projects
+            <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold  text-primary">
+              <Code2 className="h-4 w-4" aria-hidden="true" /> Also building
             </p>
             <ul className="space-y-4">
               {featured.map((project) => (

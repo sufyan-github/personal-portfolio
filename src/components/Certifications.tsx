@@ -197,7 +197,7 @@ const Certifications: React.FC = () => {
                   }}
                 >
                   <Card className={`w-[min(420px,calc(100vw-3rem))] h-[520px] hover-lift glow-border bg-card/50 backdrop-blur-sm transition-all duration-300 ${
-                    isCenter ? 'shadow-2xl shadow-primary/20' : 'shadow-lg shadow-black/10'
+                    isCenter ? '' : 'shadow-lg shadow-black/10'
                   }`}>
                     <CardHeader className="text-center pb-2">
                       <div className="flex justify-center mb-2">

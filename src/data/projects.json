@@ -1,5 +1,153 @@
 [
   {
+    "id": "p17",
+    "title": "Smart Classroom Energy Management System",
+    "role": "Project Lead",
+    "description": "A camera and an on-device vision model find where people sit, then switch 4 lights, 4 fans and 2 air-conditioners zone by zone. Built by a RUET IoT Club team of ten, funded by The Earth Society, and demonstrated in a RUET classroom on 17 November 2026.",
+    "technologies": [
+      "Raspberry Pi 5",
+      "ESP32",
+      "MobileNet",
+      "Computer Vision"
+    ],
+    "project_type": "IoT",
+    "year": "2026",
+    "featured": true,
+    "github_url": "",
+    "demo_url": "",
+    "image_url": "/projects/room.jpg",
+    "impact": []
+  },
+  {
+    "id": "p10",
+    "title": "Project NEXUS: Water-Quality Monitoring",
+    "description": "A low-cost water-quality monitoring prototype that became a hands-on IoT programme, reaching about 250 students in three Rajshahi schools with support from the IID Policy Action Award.",
+    "technologies": [
+      "IoT",
+      "Sensors",
+      "Data Acquisition"
+    ],
+    "project_type": "IoT",
+    "year": "2025 to now",
+    "featured": true,
+    "github_url": "",
+    "demo_url": "",
+    "image_url": "/projects/nexus.jpg",
+    "impact": [],
+    "role": "Project Lead"
+  },
+  {
+    "id": "p18",
+    "title": "Bangla IoT Lab",
+    "role": "Creator",
+    "description": "A virtual electronics lab in the browser, in Bangla and English. Students build a circuit, program a board and watch it run without any hardware. 53 step-by-step lessons and more than 70 parts.",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Circuit Simulation",
+      "WebAssembly"
+    ],
+    "project_type": "IoT",
+    "year": "2026, in development",
+    "featured": true,
+    "github_url": "https://github.com/sufyan-github/bangla-iot-lab",
+    "demo_url": "",
+    "image_url": "/projects/lab.jpg",
+    "impact": []
+  },
+  {
+    "id": "p19",
+    "title": "IoT Explorer (Bangla book)",
+    "role": "Author",
+    "description": "A Bangla book on electronics and IoT that starts from everyday questions. Two volumes, 56 chapters and 142 compiled ESP32 programs, with a shorter companion for the school kit.",
+    "technologies": [
+      "ESP32",
+      "Arduino",
+      "Technical Writing"
+    ],
+    "project_type": "Publication",
+    "year": "2026, preparing for print",
+    "featured": true,
+    "github_url": "https://github.com/sufyan-github/IoT-Explorer-Code",
+    "demo_url": "",
+    "image_url": "/projects/book.jpg",
+    "impact": []
+  },
+  {
+    "id": "p16",
+    "title": "RUET IoT Club Platform",
+    "description": "Web platform for RUET IoT Club with events and registration, courses, verifiable certificates, a blog, member and team pages, and role-based admin and moderator dashboards. Built with React, TypeScript and Supabase.",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS"
+    ],
+    "project_type": "Web Development",
+    "year": "2026",
+    "featured": true,
+    "github_url": "https://github.com/sufyan-github/ruet-iot-club-75338f35",
+    "demo_url": "",
+    "image_url": "/projects/ric.jpg",
+    "impact": [],
+    "role": "Designer and developer"
+  },
+  {
+    "id": "p20",
+    "title": "Youth for CARE: Clean Air and Renewable Energy",
+    "role": "Led for 9 months",
+    "description": "Led the Rajshahi work with The Earth Society: youth climate training with a Bangla training module, a climate camp, and a district dialogue with public offices.",
+    "technologies": [
+      "Programme Leadership",
+      "Training",
+      "Stakeholder Outreach"
+    ],
+    "project_type": "Community",
+    "year": "2026",
+    "featured": true,
+    "github_url": "",
+    "demo_url": "",
+    "image_url": "/projects/care.jpg",
+    "impact": []
+  },
+  {
+    "id": "p14",
+    "title": "KAJ — Local Work & Service Marketplace",
+    "description": "Bangla-first local work and service marketplace for a Rajshahi pilot, in early development. A pnpm monorepo with a NestJS API, Prisma on PostgreSQL, Redis and shared TypeScript contracts; a Next.js admin app and a Flutter mobile app are planned.",
+    "technologies": [
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "TypeScript",
+      "Docker"
+    ],
+    "project_type": "Web Development",
+    "year": "2026 · In development",
+    "featured": true,
+    "github_url": "https://github.com/sufyan-github/KaJ-App",
+    "demo_url": "",
+    "image_url": "/projects/p14.svg",
+    "impact": [],
+    "role": "Founder and developer"
+  },
+  {
+    "id": "p21",
+    "title": "Shwapnojoyee",
+    "role": "Creator",
+    "description": "A digital platform for women who run their own businesses. Work has just begun.",
+    "technologies": [
+      "Web Platform"
+    ],
+    "project_type": "Web Development",
+    "year": "Ongoing",
+    "featured": false,
+    "github_url": "",
+    "demo_url": "",
+    "image_url": "/projects/p21.svg",
+    "impact": []
+  },
+  {
     "id": "p07",
     "title": "Explainable AI for Adversarial Intrusion Detection",
     "description": "Undergraduate thesis: Explaining the Attack Surface — XAI-driven defense against adversarial perturbations in deep learning-based intrusion detection. Explored a CNN-BiLSTM detector, FGSM/PGD/C&W attacks through IBM ART, SHAP explanations and an interactive defense visualizer.",
@@ -38,26 +186,6 @@
     "impact": []
   },
   {
-    "id": "p14",
-    "title": "KAJ — Local Work & Service Marketplace",
-    "description": "Bangla-first local work and service marketplace for a Rajshahi pilot, in early development. A pnpm monorepo with a NestJS API, Prisma on PostgreSQL, Redis and shared TypeScript contracts; a Next.js admin app and a Flutter mobile app are planned.",
-    "technologies": [
-      "NestJS",
-      "Prisma",
-      "PostgreSQL",
-      "Redis",
-      "TypeScript",
-      "Docker"
-    ],
-    "project_type": "Web Development",
-    "year": "2026 · In development",
-    "featured": true,
-    "github_url": "https://github.com/sufyan-github/KaJ-App",
-    "demo_url": "",
-    "image_url": "/projects/p14.svg",
-    "impact": []
-  },
-  {
     "id": "p15",
     "title": "CareMate — Medication Support App",
     "description": "Medication-support and family-care app for Bangladesh, in development. An Android-first Flutter app with a NestJS API: phone OTP sign-in with rotating refresh tokens, patient profiles, medication records and timezone-aware dose schedules.",
@@ -74,24 +202,6 @@
     "github_url": "https://github.com/sufyan-github/CareMate-App",
     "demo_url": "",
     "image_url": "/projects/p15.svg",
-    "impact": []
-  },
-  {
-    "id": "p16",
-    "title": "RUET IoT Club Platform",
-    "description": "Web platform for RUET IoT Club with events and registration, courses, verifiable certificates, a blog, member and team pages, and role-based admin and moderator dashboards. Built with React, TypeScript and Supabase.",
-    "technologies": [
-      "React",
-      "TypeScript",
-      "Supabase",
-      "Tailwind CSS"
-    ],
-    "project_type": "Web Development",
-    "year": "2026",
-    "featured": true,
-    "github_url": "https://github.com/sufyan-github/ruet-iot-club-75338f35",
-    "demo_url": "",
-    "image_url": "/projects/p16.svg",
     "impact": []
   },
   {
@@ -131,23 +241,6 @@
     "github_url": "",
     "demo_url": "",
     "image_url": "/projects/p09.svg",
-    "impact": []
-  },
-  {
-    "id": "p10",
-    "title": "Project NEXUS — Water-Quality Monitoring",
-    "description": "IoT water-quality monitoring initiative involving sensing, data acquisition and prototype development with RUET IoT Club.",
-    "technologies": [
-      "IoT",
-      "Sensors",
-      "Data Acquisition"
-    ],
-    "project_type": "IoT",
-    "year": "2025",
-    "featured": true,
-    "github_url": "",
-    "demo_url": "",
-    "image_url": "/projects/p10.svg",
     "impact": []
   },
   {

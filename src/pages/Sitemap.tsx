@@ -20,7 +20,7 @@ const Sitemap: React.FC = () => {
       icon: Home,
       description: "Welcome section featuring introduction, tagline, and quick navigation to explore the portfolio.",
       category: "Overview",
-      color: "from-blue-500 to-cyan-500"
+      color: "from-primary to-primary"
     },
     {
       id: "about",
@@ -28,7 +28,7 @@ const Sitemap: React.FC = () => {
       icon: User,
       description: "Personal introduction, educational background, interests in Machine Learning, Deep Learning, AI, Bioinformatics, and Medical Imaging. Includes language proficiency and soft skills.",
       category: "Profile",
-      color: "from-purple-500 to-pink-500"
+      color: "from-primary to-primary"
     },
     {
       id: "academic",
@@ -36,7 +36,7 @@ const Sitemap: React.FC = () => {
       icon: GraduationCap,
       description: "Educational journey from secondary school to Bachelor of Science in Computer Science & Engineering at RUET with CGPA 3.60/4.00. Timeline of academic achievements.",
       category: "Education",
-      color: "from-green-500 to-emerald-500"
+      color: "from-primary to-primary"
     },
     {
       id: "experience",
@@ -44,7 +44,7 @@ const Sitemap: React.FC = () => {
       icon: Briefcase,
       description: "Work history including ML & AI Instructor at AI Bangladesh, Campus Representative at FutureNation, Alumni Affairs Advisor and former President of RUET IoT Club, Research Assistant, and various volunteer positions.",
       category: "Career",
-      color: "from-orange-500 to-red-500"
+      color: "from-primary to-primary"
     },
     {
       id: "industrial-attachment",
@@ -52,7 +52,7 @@ const Sitemap: React.FC = () => {
       icon: FileText,
       description: "15-day industrial attachment experience developing real-time traffic sign detection system using YOLOv8, MobileNet, and ResNet models. Full-cycle development training.",
       category: "Training",
-      color: "from-indigo-500 to-purple-500"
+      color: "from-primary to-primary"
     },
     {
       id: "skills",
@@ -60,7 +60,7 @@ const Sitemap: React.FC = () => {
       icon: Code,
       description: "Technical proficiency across Programming & Web Development, Machine Learning & AI, Databases & Backend, Hardware Design & VLSI, and Tools & Platforms. Features certification counts and proficiency levels.",
       category: "Technical",
-      color: "from-cyan-500 to-blue-500"
+      color: "from-primary to-primary"
     },
     {
       id: "projects",
@@ -68,7 +68,7 @@ const Sitemap: React.FC = () => {
       icon: Target,
       description: "Portfolio of AI/ML and web development projects including Traffic Sign Detection, Sentiment Analysis, Monkeypox Prediction, Attendance Management App, and Full-Stack projects.",
       category: "Portfolio",
-      color: "from-pink-500 to-rose-500"
+      color: "from-primary to-primary"
     },
     {
       id: "research",
@@ -76,7 +76,7 @@ const Sitemap: React.FC = () => {
       icon: Lightbulb,
       description: "Research papers presented at ICCiT 2024 on Sentiment Analysis in Social Media and Monkeypox Outbreak Prediction. Research interests and RA profile.",
       category: "Academic",
-      color: "from-yellow-500 to-orange-500"
+      color: "from-primary to-primary"
     },
     {
       id: "certifications",
@@ -84,7 +84,7 @@ const Sitemap: React.FC = () => {
       icon: Award,
       description: "22+ professional certifications including CAPM, Flutter Development, Machine Learning, Data Science, Agile Scrum, Networking, and specialized AI courses.",
       category: "Credentials",
-      color: "from-teal-500 to-cyan-500"
+      color: "from-primary to-primary"
     },
     {
       id: "activities",
@@ -92,7 +92,7 @@ const Sitemap: React.FC = () => {
       icon: Trophy,
       description: "Dated feed of milestones, recognition, teaching, leadership and community events, with year and topic filters and event photos.",
       category: "Recognition",
-      color: "from-amber-500 to-yellow-500"
+      color: "from-primary to-primary"
     },
     {
       id: "memberships",
@@ -100,7 +100,7 @@ const Sitemap: React.FC = () => {
       icon: Users,
       description: "Active participation in RUET Computing Society, RUET IoT Club, Volunteer for Bangladesh, FutureNation, Programming Hero, and WSDA New Zealand.",
       category: "Community",
-      color: "from-lime-500 to-green-500"
+      color: "from-lime-500 to-primary"
     },
     {
       id: "coding",
@@ -108,7 +108,7 @@ const Sitemap: React.FC = () => {
       icon: Github,
       description: "Coding profiles on LeetCode, HackerRank and GitHub, with available live platform statistics.",
       category: "Technical",
-      color: "from-violet-500 to-purple-500"
+      color: "from-primary to-primary"
     },
     {
       id: "contact",
@@ -116,7 +116,7 @@ const Sitemap: React.FC = () => {
       icon: Mail,
       description: "Get in touch via email, phone, LinkedIn, or GitHub. Includes contact form, social media links, and location information in Rajshahi, Bangladesh.",
       category: "Connect",
-      color: "from-sky-500 to-blue-500"
+      color: "from-sky-500 to-primary"
     }
   ];
 

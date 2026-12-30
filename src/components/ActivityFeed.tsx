@@ -157,7 +157,7 @@ export function ActivityFeed() {
               const internal = item.link?.startsWith("/");
               return (
                 <li key={`${item.date}-${item.title}`} className="relative">
-                  <span className="absolute -left-[27px] md:-left-[39px] top-5 h-3 w-3 rounded-full border-2 border-primary bg-background" aria-hidden="true" />
+                  <span className="absolute -left-[27px] md:-left-[39px] top-5 h-3 w-3 rounded-full border border-primary bg-background" aria-hidden="true" />
                   <article className="rounded-2xl border border-border bg-card/60 p-4 md:p-6 backdrop-blur-sm">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-2 text-sm">
                       <span className="inline-flex items-center gap-1.5 font-semibold text-primary">

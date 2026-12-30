@@ -13,6 +13,12 @@
 @font-face { font-family: "Space Grotesk"; font-style: normal; font-display: swap; font-weight: 300 700;
   src: url("/fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2-variations"), url("/fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2");
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Nunito"; font-style: normal; font-display: swap; font-weight: 200 1000;
+  src: url("/fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Nunito"; font-style: normal; font-display: swap; font-weight: 200 1000;
+  src: url("/fonts/nunito-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: "Amiri"; font-style: normal; font-display: swap; font-weight: 400;
   src: url("/fonts/amiri-arabic-400-normal.woff2") format("woff2");
   unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
@@ -25,103 +31,34 @@
 All colors MUST be HSL.
 */
 
+/* Meadow theme: white page, deep olive bands, leaf green for links and buttons. */
 @layer base {
   :root {
-    /* Researcher / Architect Theme — Deep Navy + Slate + Cyan */
-    --background: 217 65% 11%;          /* #0A192F Deep Navy */
-    --foreground: 210 30% 92%;          /* slate light */
-
-    --card: 217 50% 15%;                /* navy-elevated */
-    --card-foreground: 210 30% 95%;
-
-    --popover: 217 50% 15%;
-    --popover-foreground: 210 30% 95%;
-
-    /* Primary: Cyan accent (signature) */
-    --primary: 187 92% 55%;             /* #22d3ee-ish */
-    --primary-foreground: 217 65% 11%;
-    --primary-glow: 187 92% 70%;
-
-    /* Secondary: Soft slate-cyan */
-    --secondary: 200 35% 30%;
-    --secondary-foreground: 210 30% 95%;
-
-    --muted: 215 25% 22%;
-    --muted-foreground: 210 18% 70%;
-
-    /* Accent: deeper cyan/teal */
-    --accent: 187 92% 45%;
-    --accent-foreground: 217 65% 11%;
-
-    --destructive: 0 70% 55%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 215 30% 25%;
-    --input: 217 40% 18%;
-    --ring: 187 92% 55%;
-
-    --radius: 0.625rem;
-
-    /* Restrained, professional gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(187 92% 55%) 0%, hsl(200 80% 50%) 100%);
-    --gradient-secondary: linear-gradient(180deg, hsl(217 60% 13%) 0%, hsl(217 50% 16%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(187 92% 50%) 0%, hsl(210 70% 50%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(217 65% 9%) 0%, hsl(217 60% 13%) 60%, hsl(200 50% 18%) 100%);
-    --gradient-diamond: radial-gradient(circle at 50% 50%, hsl(187 92% 65%) 0%, hsl(187 92% 45%) 60%, hsl(217 65% 15%) 100%);
-
-    /* Subtle shadows — no neon halos */
-    --shadow-glow: 0 0 30px hsla(187, 92%, 55%, 0.18);
-    --shadow-card: 0 8px 24px hsla(217, 65%, 5%, 0.45);
-    --shadow-elevation: 0 18px 48px hsla(217, 65%, 5%, 0.55);
-
-    /* Sidebar */
-    --sidebar-background: 217 55% 13%;
-    --sidebar-foreground: 210 30% 92%;
-    --sidebar-primary: 187 92% 55%;
-    --sidebar-primary-foreground: 217 65% 11%;
-    --sidebar-accent: 215 25% 22%;
-    --sidebar-accent-foreground: 210 30% 92%;
-    --sidebar-border: 215 30% 25%;
-    --sidebar-ring: 187 92% 55%;
+    --background: 0 0% 100%; --foreground: 88 18% 12%; --card: 0 0% 100%; --card-foreground: 88 18% 12%; --popover: 0 0% 100%; --popover-foreground: 88 18% 12%;
+    --primary: 104 55% 25%; --primary-foreground: 0 0% 100%; --primary-glow: 104 45% 38%;
+    --secondary: 84 22% 91%; --secondary-foreground: 90 20% 18%; --muted: 80 22% 95%; --muted-foreground: 88 9% 35%;
+    --accent: 104 50% 28%; --accent-foreground: 0 0% 100%; --destructive: 0 70% 42%; --destructive-foreground: 0 0% 100%;
+    --border: 82 14% 85%; --input: 82 12% 78%; --ring: 104 55% 25%;
+    --band: 88 17% 15%; --band-foreground: 80 20% 96%;
+    --radius: 1rem;
+    --gradient-primary: linear-gradient(hsl(var(--primary)), hsl(var(--primary)));
+    --gradient-secondary: linear-gradient(hsl(var(--background)), hsl(var(--background)));
+    --gradient-accent: linear-gradient(hsl(var(--accent)), hsl(var(--accent)));
+    --gradient-hero: linear-gradient(hsl(var(--background)), hsl(var(--background)));
+    --gradient-diamond: linear-gradient(hsl(var(--primary)), hsl(var(--primary)));
+    --shadow-glow: 0 10px 26px hsl(88 18% 12% / 0.1);
+    --shadow-card: 0 8px 24px hsl(88 18% 12% / 0.12);
+    --shadow-elevation: 0 16px 38px hsl(88 18% 12% / 0.16);
+    --sidebar-background: var(--card); --sidebar-foreground: var(--foreground); --sidebar-primary: var(--primary); --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--muted); --sidebar-accent-foreground: var(--foreground); --sidebar-border: var(--border); --sidebar-ring: var(--ring);
   }
-
   .dark {
-    --background: 217 65% 11%;
-    --foreground: 210 30% 92%;
-    --card: 217 50% 15%;
-    --card-foreground: 210 30% 95%;
-    --popover: 217 50% 15%;
-    --popover-foreground: 210 30% 95%;
-    --primary: 187 92% 55%;
-    --primary-foreground: 217 65% 11%;
-    --secondary: 200 35% 30%;
-    --secondary-foreground: 210 30% 95%;
-    --muted: 215 25% 22%;
-    --muted-foreground: 210 18% 70%;
-    --accent: 187 92% 45%;
-    --accent-foreground: 217 65% 11%;
-    --border: 215 30% 25%;
-  }
-
-  :root:not(.dark) {
-    /* Light mode — clean slate */
-    --background: 210 30% 98%;
-    --foreground: 217 65% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 217 65% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 217 65% 11%;
-    --primary: 187 92% 27%;             /* 5.4:1 on white (WCAG AA) */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 215 25% 90%;
-    --secondary-foreground: 217 65% 15%;
-    --muted: 215 25% 94%;
-    --muted-foreground: 215 15% 40%;
-    --accent: 187 92% 27%;
-    --accent-foreground: 0 0% 100%;
-    --border: 215 20% 85%;
-    --input: 215 25% 94%;
-    --ring: 187 92% 27%;
+    --background: 90 14% 9%; --foreground: 80 18% 94%; --card: 90 13% 13%; --card-foreground: 80 18% 94%; --popover: 90 13% 13%; --popover-foreground: 80 18% 94%;
+    --primary: 100 45% 66%; --primary-foreground: 90 25% 9%; --primary-glow: 100 45% 74%;
+    --secondary: 90 12% 21%; --secondary-foreground: 80 18% 94%; --muted: 90 12% 17%; --muted-foreground: 82 10% 73%;
+    --accent: 100 40% 60%; --accent-foreground: 90 25% 9%; --destructive: 0 75% 66%; --destructive-foreground: 0 0% 8%;
+    --border: 90 10% 25%; --input: 90 10% 32%; --ring: 100 45% 66%;
+    --band: 90 16% 6%; --band-foreground: 80 18% 94%;
   }
 }
 
@@ -274,12 +211,7 @@ All colors MUST be HSL.
 
   /* Gradient Text Effect */
   .gradient-text {
-    background: var(--gradient-primary);
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: gradient-flow 3s ease infinite;
+    color: hsl(var(--foreground));
   }
 
   /* Interactive Elements */
@@ -420,3 +352,28 @@ All colors MUST be HSL.
 /* Keep anchored sections visible below the fixed navigation. */
 /* Room for the fixed menu plus the sticky "On this page" bar. */
 html { scroll-padding-top: 8rem; }
+
+/* Meadow scenery */
+.hero-hills { position: absolute; inset-inline: 0; top: 390px; height: 330px; background: url("/theme/hills.webp") 50% 0 / cover; -webkit-mask: linear-gradient(#000 42%, transparent 94%); mask: linear-gradient(#000 42%, transparent 94%); }
+.page-hills { position: absolute; inset-inline: 0; bottom: 0; height: 150px; background: url("/theme/hills.webp") 50% 4% / cover; }
+.footer-hills { position: absolute; inset-inline: 0; bottom: 0; height: clamp(150px, 19vw, 230px); background: url("/theme/hills.webp") 50% 0 / cover; }
+.hills-low { position: absolute; inset: auto 0 0; height: 190px; opacity: 0.45; background: url("/theme/hills.webp") 50% 0 / cover; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
+.dark :is(.hero-hills, .page-hills, .footer-hills) { filter: brightness(0.55) saturate(0.85); }
+.hero-card { position: absolute; overflow: hidden; border-radius: 26px; box-shadow: var(--shadow-elevation); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.hero-card-photo { width: 174px; height: 214px; left: calc(50% - 170px); top: 24px; background: linear-gradient(#8fc46f, #4d9a31); transform: rotate(-8deg); }
+.hero-card-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; padding-top: 12px; }
+.hero-card-dark { width: 164px; height: 200px; left: calc(50% + 4px); top: 32px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; background: hsl(88 17% 15%); color: #fff; transform: rotate(8deg); }
+.hero-fan:hover .hero-card-photo { transform: rotate(-3deg) translateX(-8px); }
+.hero-fan:hover .hero-card-dark { transform: rotate(3deg) translateX(8px); }
+@media (min-width: 640px) {
+  .hero-hills { top: 400px; }
+  .hero-card-photo { width: 226px; height: 270px; left: calc(50% - 224px); }
+  .hero-card-dark { width: 212px; height: 254px; left: calc(50% + 6px); padding: 24px; }
+  .page-hills { height: 175px; }
+}
+
+/* The meadow theme has no blurred colour blobs behind sections. */
+section .blur-3xl { display: none; }
+@media (max-width: 639px) {
+  .hero-hills { top: 385px; height: 215px; -webkit-mask: linear-gradient(#000 55%, transparent 98%); mask: linear-gradient(#000 55%, transparent 98%); }
+}

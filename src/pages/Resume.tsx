@@ -69,7 +69,7 @@ const Resume = () => {
               <ExternalLink className="h-4 w-4 mr-1" />
               Open PDF
             </Button>
-            <Button size="sm" onClick={handleDownload} className="bg-gradient-primary">
+            <Button size="sm" onClick={handleDownload} className="bg-primary text-primary-foreground">
               <Download className="h-4 w-4 mr-1" />
               Download
             </Button>

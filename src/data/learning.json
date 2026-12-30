@@ -1,0 +1,8 @@
+{
+  "title": "Learning and research support",
+  "items": [
+    { "title": "Cloud computing", "place": "Varendra University", "description": "Taking a cloud computing course and preparing for an AWS certification exam." },
+    { "title": "Japanese", "place": "Varendra University", "description": "Taking a Japanese language course." },
+    { "title": "GIS-based research", "place": "Technical contributor", "description": "Supporting a colleague's GIS-based study. The data, study area and findings stay with its lead author until publication." }
+  ]
+}

@@ -38,7 +38,7 @@ const IndustrialAttachment: React.FC = () => {
               <div className="flex flex-col md:flex-row gap-6">
                 {/* Icon Section */}
                 <div className="flex-shrink-0">
-                  <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/20">
+                  <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
                     <Briefcase className="h-10 w-10 text-primary" />
                   </div>
                 </div>

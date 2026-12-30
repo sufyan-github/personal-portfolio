@@ -75,7 +75,7 @@ const Testimonials = () => {
                 <div className="flex items-center space-x-4">
                   <Avatar className="h-12 w-12 ring-2 ring-primary/20">
                     <AvatarImage src={testimonial.avatar_url || undefined} />
-                    <AvatarFallback className="bg-gradient-primary text-primary-foreground">
+                    <AvatarFallback className="bg-primary text-primary-foreground text-primary-foreground">
                       {getInitials(testimonial.name)}
                     </AvatarFallback>
                   </Avatar>

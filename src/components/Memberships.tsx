@@ -1,3 +1,4 @@
+import { orgInitials, orgLogo } from "@/lib/orgLogos";
 import { PhoneClamp } from "@/components/ui/phone-fold";
 import React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,20 +31,16 @@ const Memberships: React.FC = () => {
           {membershipData.memberships.map((membership, index) => (
             <Card
               key={index}
-              className="group hover:shadow-glow transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm hover:-translate-y-1"
+              className="group transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm hover:-translate-y-1"
             >
               <CardHeader className="p-4 sm:p-6 space-y-3 sm:space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="relative w-12 h-12 sm:w-16 sm:h-16 rounded-lg overflow-hidden bg-muted flex items-center justify-center">
-                    <img
-                      src={membership.logo}
-                      alt={`${membership.name} logo`}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                        e.currentTarget.parentElement!.innerHTML = '<Award class="w-8 h-8 text-primary" />';
-                      }}
-                    />
+                  <div className="relative w-12 h-12 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-white p-1 border border-border flex items-center justify-center">
+                    {orgLogo(membership.name, membership.logo) ? (
+                      <img src={orgLogo(membership.name, membership.logo)} alt="" loading="lazy" className="h-full w-full object-contain" />
+                    ) : (
+                      <span className="text-lg font-bold text-[#2f6a1c]">{orgInitials(membership.name)}</span>
+                    )}
                   </div>
                   <Badge variant="secondary" className="text-xs">
                     {membership.role}

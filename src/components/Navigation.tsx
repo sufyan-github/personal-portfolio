@@ -102,20 +102,19 @@ const Navigation: React.FC = () => {
           </Link>
 
           {/* Desktop navigation */}
-          <ul className="hidden lg:flex items-center gap-0.5">
+          <ul className="hidden lg:flex items-center gap-1 rounded-full bg-muted p-1">
             {items.map((item) => {
               const active = isActive(item.href);
               return (
                 <li key={item.href}>
                   <Link
                     to={item.href}
-                    className={`relative block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                      active ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                    className={`relative block px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
+                      active ? "bg-[hsl(var(--band))] text-[hsl(var(--band-foreground))]" : "text-foreground/80 hover:bg-background hover:text-foreground"
                     }`}
                     aria-current={active ? "page" : undefined}
                   >
                     {item.name}
-                    {active && <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-primary" />}
                   </Link>
                 </li>
               );

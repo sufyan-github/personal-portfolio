@@ -64,7 +64,7 @@ const CareerTimeline = () => {
                     >
                       <div className="flex items-center gap-2 mb-2">
                         <Icon className="h-5 w-5 text-primary shrink-0" />
-                        <span className="text-xs font-medium text-primary uppercase tracking-wider">
+                        <span className="text-xs font-medium text-primary ">
                           {item.phase}
                         </span>
                       </div>

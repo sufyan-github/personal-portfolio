@@ -17,6 +17,7 @@ interface Project {
   technologies: string[];
   project_type: string;
   year: string;
+  role?: string;
   featured: boolean;
   github_url?: string | null;
   demo_url?: string | null;
@@ -28,14 +29,14 @@ const getTypeColor = (type: string) => {
     case "AI/ML":
       return "bg-primary/20 text-primary border-primary/50";
     case "Research":
-      return "bg-accent/20 text-accent border-accent/50";
+      return "bg-muted text-foreground border-border";
     case "Mobile":
     case "Mobile Development":
-      return "bg-secondary/20 text-secondary border-secondary/50";
+      return "bg-muted text-foreground border-border";
     case "IoT & Hardware":
-      return "bg-amber-500/20 text-amber-300 border-amber-500/50";
+      return "bg-muted text-foreground border-border";
     case "Web Development":
-      return "bg-purple-500/20 text-purple-700 dark:text-purple-300 border-purple-500/50";
+      return "bg-muted text-foreground border-border";
     default:
       return "bg-muted/20 text-muted-foreground border-border";
   }
@@ -121,12 +122,12 @@ const Projects: React.FC = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl sm:text-5xl font-bold mb-4 font-display">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+            <span className="text-foreground">
               Featured Projects
             </span>
           </h2>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Real-world solutions spanning AI research, web development, and mobile applications
+            Work I led or built, newest first. Student projects follow.
           </p>
         </motion.div>
 
@@ -149,7 +150,7 @@ const Projects: React.FC = () => {
                 variant={filter === type ? "default" : "outline"}
                 size="sm"
                 onClick={() => setFilter(type)}
-                className={filter === type ? "bg-primary border-0 shadow-lg shadow-primary/50" : "border-primary/30 hover:border-primary"}
+                className={filter === type ? "bg-primary border-0 shadow-lg" : "border-primary/30 hover:border-primary"}
               >
                 {type === "all" ? "All Projects" : type}
               </Button>
@@ -170,10 +171,10 @@ const Projects: React.FC = () => {
               key={project.id}
               className={!showAll && index >= PHONE_LIMIT ? "max-md:hidden" : undefined}
               variants={cardVariants}
-              whileHover={{ y: -10 }}
+              whileHover={{ y: -5 }}
               transition={{ duration: 0.3 }}
             >
-              <Card className={`group overflow-hidden bg-card/80 backdrop-blur-xl border-2 hover:border-primary/60 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/30 h-full ${
+              <Card className={`group overflow-hidden bg-card/80 backdrop-blur-xl border hover:border-primary/60 transition-all duration-300 h-full ${
                 project.featured ? "ring-2 ring-primary/30" : "border-primary/20"
               }`}>
                 {/* Project Image */}
@@ -184,7 +185,7 @@ const Projects: React.FC = () => {
                       alt={project.title}
                       className="w-full h-full object-cover"
                       loading="lazy"
-                      whileHover={{ scale: 1.1 }}
+                      whileHover={{ scale: 1.04 }}
                       transition={{ duration: 0.5 }}
                       onError={(e) => {
                         e.currentTarget.src = "/placeholder.svg";
@@ -196,8 +197,8 @@ const Projects: React.FC = () => {
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ duration: 0.5, delay: 0.2 }}
                       >
-                        <Badge className="absolute top-4 right-4 bg-gradient-to-r from-primary to-secondary text-white border-0 shadow-lg">
-                          ⭐ Featured
+                        <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground border-0">
+                          Featured
                         </Badge>
                       </motion.div>
                     )}
@@ -215,6 +216,7 @@ const Projects: React.FC = () => {
                           <Tag className="h-3 w-3 mr-1" />
                           {project.project_type}
                         </Badge>
+                        {project.role && <span className="font-semibold">{project.role}</span>}
                         <span className="flex items-center text-muted-foreground">
                           <Calendar className="h-3 w-3 mr-1" />
                           {project.year}
@@ -252,7 +254,7 @@ const Projects: React.FC = () => {
                       >
                         <Badge
                           variant="secondary"
-                          className="text-xs bg-secondary/20 text-blue-700 dark:text-blue-300 font-medium backdrop-blur-sm hover:bg-secondary/40 transition-colors border border-secondary/30"
+                          className="text-xs bg-secondary text-secondary-foreground font-medium backdrop-blur-sm hover:bg-secondary/40 transition-colors border border-secondary/30"
                         >
                           {tech}
                         </Badge>
@@ -268,7 +270,7 @@ const Projects: React.FC = () => {
                           asChild
                           variant="outline"
                           size="sm"
-                          className="border-2 border-primary/40 hover:border-primary hover:bg-primary/20"
+                          className="border border-primary/40 hover:border-primary hover:bg-primary/20"
                         >
                           <a href={project.github_url} target="_blank" rel="noreferrer">
                             <Github className="h-4 w-4 mr-2" /> Code
@@ -282,7 +284,7 @@ const Projects: React.FC = () => {
                         <Button
                           asChild
                           size="sm"
-                          className="bg-gradient-to-r from-primary to-secondary hover:shadow-lg hover:shadow-primary/50 border-0"
+                          className="bg-primary text-primary-foreground hover:shadow-lg border-0"
                         >
                           <a href={project.demo_url} target="_blank" rel="noreferrer">
                             <ExternalLink className="h-4 w-4 mr-2" /> Live Demo

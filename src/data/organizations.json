@@ -34,5 +34,40 @@
   {
     "name": "ICCiT 2024",
     "short": "ICCiT 2024"
+  },
+  {
+    "name": "RUET IoT Club",
+    "short": "RUET IoT Club",
+    "logo": "/logos/ric.png"
+  },
+  {
+    "name": "The Earth Society",
+    "short": "The Earth Society",
+    "logo": "/logos/earth.png"
+  },
+  {
+    "name": "Youth for CARE",
+    "short": "Youth for CARE",
+    "logo": "/logos/yfc.png"
+  },
+  {
+    "name": "Project NEXUS",
+    "short": "Project NEXUS",
+    "logo": "/logos/nexus.png"
+  },
+  {
+    "name": "Institute of Informatics and Development (IID)",
+    "short": "IID",
+    "logo": "/logos/iid.png"
+  },
+  {
+    "name": "EcoTech Youth Alliance",
+    "short": "EcoTech",
+    "logo": "/logos/eco.png"
+  },
+  {
+    "name": "Volunteer for Bangladesh",
+    "short": "VBD",
+    "logo": "/logos/vbd.png"
   }
 ]

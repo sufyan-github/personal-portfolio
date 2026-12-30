@@ -1,3 +1,4 @@
+import { orgLogo } from "@/lib/orgLogos";
 import React, { useMemo, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -48,14 +49,14 @@ const initials = (company: string) =>
 const CompanyLogo = ({ exp, className, textClass }: { exp: ExperienceItem; className?: string; textClass?: string }) => (
   <div
     className={cn(
-      'flex-shrink-0 rounded-lg bg-gradient-to-br from-background to-muted border border-border flex items-center justify-center overflow-hidden',
+      'flex-shrink-0 rounded-lg bg-white p-1 border border-border flex items-center justify-center overflow-hidden',
       className,
     )}
   >
-    {exp.logo ? (
-      <img src={exp.logo} alt="" className="object-contain w-full h-full" loading="lazy" />
+    {orgLogo(exp.company, exp.logo) ? (
+      <img src={orgLogo(exp.company, exp.logo)} alt="" className="object-contain w-full h-full" loading="lazy" />
     ) : (
-      <span className={cn('font-bold bg-gradient-primary bg-clip-text text-transparent', textClass)}>
+      <span className={cn('font-bold text-[#2f6a1c]', textClass)}>
         {initials(exp.company)}
       </span>
     )}
@@ -219,7 +220,7 @@ const Experience: React.FC = () => {
             <Card
               key={exp.title + exp.company + index}
               className={`mb-8 hover-lift bg-card/50 backdrop-blur-sm animate-slide-up border transition-all duration-300 ${
-                exp.featured ? 'border-primary/40 shadow-lg shadow-primary/5' : 'border-border'
+                exp.featured ? 'border-primary/40 shadow-lg' : 'border-border'
               }`}
               style={{ animationDelay: `${index * 0.1}s` }}
             >
@@ -227,7 +228,7 @@ const Experience: React.FC = () => {
                 <div className="flex flex-row gap-6">
                   <CompanyLogo
                     exp={exp}
-                    className="w-24 h-24 md:w-28 md:h-28 rounded-xl border-2 shadow-md p-3 hover:border-primary/30 transition-all"
+                    className="w-24 h-24 md:w-28 md:h-28 rounded-xl border shadow-md p-3 hover:border-primary/30 transition-all"
                     textClass="text-3xl"
                   />
 

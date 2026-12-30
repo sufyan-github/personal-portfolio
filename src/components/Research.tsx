@@ -84,7 +84,7 @@ const Research: React.FC = () => {
           {pubs.map((paper, index) => (
             <Card
               key={paper.title + index}
-              className="hover-lift glow-border bg-card/50 backdrop-blur-sm border-primary shadow-glow animate-slide-up"
+              className="hover-lift glow-border bg-card/50 backdrop-blur-sm border-primary animate-slide-up"
               style={{ animationDelay: `${index * 0.2}s` }}
             >
               <CardHeader className="p-4 sm:p-6">
@@ -132,19 +132,19 @@ const Research: React.FC = () => {
                   <PhoneFold className="grid md:grid-cols-3 gap-3 md:gap-4" more="Problem, method and impact" less="Hide summary">
                     {paper.problem && (
                       <div className="p-4 rounded-lg bg-card/60 border border-border">
-                        <div className="text-xs uppercase tracking-wider text-primary font-semibold mb-2">Problem</div>
+                        <div className="text-xs  text-primary font-semibold mb-2">Problem</div>
                         <p className="text-sm text-muted-foreground leading-relaxed">{paper.problem}</p>
                       </div>
                     )}
                     {paper.methodology && (
                       <div className="p-4 rounded-lg bg-card/60 border border-border">
-                        <div className="text-xs uppercase tracking-wider text-primary font-semibold mb-2">Methodology</div>
+                        <div className="text-xs  text-primary font-semibold mb-2">Methodology</div>
                         <p className="text-sm text-muted-foreground leading-relaxed">{paper.methodology}</p>
                       </div>
                     )}
                     {paper.impact && (
                       <div className="p-4 rounded-lg bg-card/60 border border-border">
-                        <div className="text-xs uppercase tracking-wider text-primary font-semibold mb-2">Impact</div>
+                        <div className="text-xs  text-primary font-semibold mb-2">Impact</div>
                         <p className="text-sm text-muted-foreground leading-relaxed">{paper.impact}</p>
                       </div>
                     )}
@@ -212,7 +212,7 @@ const Research: React.FC = () => {
               {interests.map((interest, index) => (
                 <Badge
                   key={interest + index}
-                  className="bg-gradient-primary text-primary-foreground px-4 py-2 text-sm hover-lift animate-scale-in"
+                  className="bg-primary text-primary-foreground text-primary-foreground px-4 py-2 text-sm hover-lift animate-scale-in"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   {interest}
@@ -238,7 +238,7 @@ const Research: React.FC = () => {
             )}
             {ra.profileUrl && (
               <div className="mt-6">
-                <Button asChild className="bg-gradient-primary hover:shadow-glow">
+                <Button asChild className="bg-primary text-primary-foreground">
                   <a href={ra.profileUrl} target="_blank" rel="noreferrer">
                     {ra.ctaText ?? "View Research Profile"}
                   </a>
@@ -255,7 +255,7 @@ const Research: React.FC = () => {
               <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <FlaskConical className="h-5 w-5" aria-hidden="true" />
               </div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">Research lab</p>
+              <p className="text-xs font-semibold  text-primary mb-2">Research lab</p>
               <h3 className="text-2xl font-bold mb-4">{ra.labName}</h3>
               <p className="text-muted-foreground mb-4">
                 {[ra.labRole, "Department of CSE, RUET"].filter(Boolean).join(" · ")}

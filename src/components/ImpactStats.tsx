@@ -1,38 +1,18 @@
 import impactFallback from "@/data/impact_stats.json";
 import { useContent } from "@/lib/contentClient";
-import React from "react";
-import { motion } from "framer-motion";
-import { GraduationCap, FolderGit2, BrainCircuit, Users } from "lucide-react";
 
-const icons = [GraduationCap, FolderGit2, BrainCircuit, Users];
-
-const ImpactStats: React.FC = () => {
+const ImpactStats = () => {
   const { value: stats } = useContent("impact_stats", impactFallback);
   return (
-    <section aria-label="Impact at a glance" className="py-10 sm:py-14 border-y border-border/40 bg-card/30 backdrop-blur-sm">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-          {stats.map((s, i) => {
-            const Icon = icons[i % icons.length];
-            return (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.08 }}
-                className="flex flex-col items-center text-center p-4 sm:p-5 rounded-xl border border-primary/20 bg-background/40 hover:border-primary/50 hover:shadow-glow transition-all"
-              >
-                <div className="p-2.5 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 mb-3">
-                  <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
-                </div>
-                <div className="text-2xl sm:text-3xl font-bold gradient-text font-display">{s.value}</div>
-                <div className="text-xs sm:text-sm text-muted-foreground mt-1">{s.label}</div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
+    <section aria-label="At a glance" className="pb-16 md:pb-20">
+      <dl className="container mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 sm:gap-4 sm:px-6 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <div key={s.label} className={`flex min-h-[132px] flex-col justify-end rounded-3xl p-5 sm:p-6 ${i === 0 ? "bg-[hsl(var(--band))] text-[hsl(var(--band-foreground))]" : "bg-muted"}`}>
+            <dt className="order-2 text-sm sm:text-base">{s.label}</dt>
+            <dd className="text-3xl font-bold sm:text-4xl">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 };
