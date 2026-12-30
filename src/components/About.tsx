@@ -6,10 +6,10 @@ const About = () => {
   const { value: data } = useContent<typeof aboutData>("about", aboutData);
   const { personal } = data;
   return (
-    <section id="about" className="py-16 md:py-24" aria-labelledby="about-heading">
+    <section id="about" className="py-10 md:py-14" aria-labelledby="about-heading">
       <div className="container mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] md:gap-14">
-        <div className="overflow-hidden rounded-3xl bg-muted">
-          <img src="/theme/campus.jpg" alt="Md. Abu Sufyan in front of the Department of Computer Science and Engineering, RUET" loading="lazy" className="h-full max-h-[460px] w-full object-cover object-[50%_40%]" />
+        <div className="self-center overflow-hidden rounded-3xl bg-muted">
+          <img src="/theme/campus.jpg" alt="Md. Abu Sufyan in front of the Department of Computer Science and Engineering, RUET" loading="lazy" className="block h-[320px] md:h-[400px] w-full object-cover object-[50%_40%]" />
         </div>
         <div className="space-y-5 self-center leading-relaxed">
           <h2 id="about-heading" className="text-3xl font-bold md:text-4xl">About me</h2>

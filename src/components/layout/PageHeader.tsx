@@ -1,5 +1,13 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+
+/** A real photo from the work each page is about. */
+const PHOTOS: Record<string, string> = {
+  "/research": "/gallery/ruet-ml-session-1.jpg",
+  "/projects": "/projects/nexus.jpg",
+  "/cv": "/gallery/vu-ml-workshop-3.jpg",
+  "/activities": "/gallery/tree-plantation-4.jpg",
+};
 
 interface Props {
   eyebrow?: string;
@@ -11,15 +19,17 @@ interface Props {
 }
 
 export function PageHeader({ eyebrow, title, intro, contents, actions }: Props) {
+  const photo = PHOTOS[useLocation().pathname];
   return (
     <>
-      <header className="page-head relative overflow-hidden pt-28 pb-32 sm:pb-40 lg:pt-32">
-        <div className="page-hills" aria-hidden="true" />
-        <div className="container relative z-10 mx-auto px-4 sm:px-6 max-w-5xl text-center">
-          {eyebrow && <p className="text-xs font-semibold  text-primary mb-3">{eyebrow}</p>}
-          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-4">{title}</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">{intro}</p>
-          {actions && <div className="mt-6 flex justify-center [&>div]:justify-center">{actions}</div>}
+      <header className="dark relative isolate mt-16 overflow-hidden bg-[hsl(var(--band))] py-8 text-foreground sm:py-10">
+        {photo && <img src={photo} alt="" className="hero-scene is-on" />}
+        <div className="hero-shade" aria-hidden="true" />
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+          {eyebrow && <p className="text-xs font-semibold text-primary mb-1">{eyebrow}</p>}
+          <h1 className="font-display text-4xl sm:text-5xl font-bold mb-2">{title}</h1>
+          <p className="text-lg text-foreground/90 max-w-2xl leading-relaxed">{intro}</p>
+          {actions && <div className="mt-5 flex">{actions}</div>}
         </div>
       </header>
       {contents && contents.length > 1 && (

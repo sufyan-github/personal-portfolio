@@ -12,13 +12,12 @@ const OrgLogos: React.FC = () => {
   const withLogo = listed.filter((o) => orgLogo(o.name, o.logo));
   const named = listed.filter((o) => !orgLogo(o.name, o.logo));
   return (
-    <section aria-labelledby="orgs-heading" className="relative overflow-hidden bg-[hsl(var(--band))] py-16 text-[hsl(var(--band-foreground))] md:py-20">
-      <div className="hills-low" aria-hidden="true" />
+    <section aria-labelledby="orgs-heading" className="relative overflow-hidden bg-[hsl(var(--band))] py-10 text-[hsl(var(--band-foreground))] md:py-14">
       <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 id="orgs-heading" className="mb-8 text-3xl font-bold md:text-4xl">Worked with</h2>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+        <h2 id="orgs-heading" className="mb-6 text-3xl font-bold md:text-4xl">Worked with</h2>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
           {withLogo.map((o) => (
-            <li key={o.name} className="grid h-24 place-items-center rounded-2xl bg-white p-3 transition-transform duration-300 hover:-translate-y-1 sm:h-28">
+            <li key={o.name} className="grid h-20 place-items-center rounded-2xl bg-white p-3 transition-transform duration-300 hover:-translate-y-1 sm:h-24">
               <img src={orgLogo(o.name, o.logo)} alt={o.name} loading="lazy" className="max-h-16 max-w-[130px] object-contain" />
             </li>
           ))}

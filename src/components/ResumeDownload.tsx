@@ -70,7 +70,7 @@ const ResumeDownload = () => {
         className="bg-primary text-primary-foreground transition-all duration-300 group"
       >
         <Eye className="h-5 w-5 mr-2 transition-transform group-hover:scale-110" />
-        View Resume
+        View CV
       </Button>
       <Button
         onClick={handleDownload}
@@ -80,7 +80,7 @@ const ResumeDownload = () => {
         aria-label="Download Resume PDF"
       >
         <Download className="h-5 w-5 mr-2 transition-transform group-hover:translate-y-0.5" />
-        Download
+        Download CV
       </Button>
     </div>
   );

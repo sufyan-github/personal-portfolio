@@ -1,7 +1,7 @@
 {
   "name": "Md. Abu Sufyan",
   "title": "Junior Software Engineer at Scalius Labs | AI & ML Instructor | RUET CSE Graduate",
-  "summary": "Junior Software Engineer at Scalius Labs, AI & ML instructor, and research assistant. RUET CSE graduate (degree conferred August 2026; CGPA 3.60/4.00), building software and exploring explainable AI, computer vision, and secure intelligent systems.",
+  "summary": "I build software and IoT systems, teach machine learning, and lead student teams from a first idea to something people can use.",
   "chips": [
     {
       "icon": "brain",
@@ -59,5 +59,37 @@
       "targetId": "projects"
     }
   ],
-  "showBackgroundIcons": true
+  "showBackgroundIcons": true,
+  "scenes": [
+    {
+      "role": "Junior Software Engineer",
+      "caption": "Bangla IoT Lab, a virtual electronics lab I am building",
+      "image": "/projects/lab.jpg",
+      "position": "50% 40%"
+    },
+    {
+      "role": "AI & ML Instructor",
+      "caption": "Machine learning workshop, Varendra University, 2025",
+      "image": "/gallery/vu-ml-workshop-2.jpg",
+      "position": "50% 40%"
+    },
+    {
+      "role": "Project Lead",
+      "caption": "Smart Classroom demonstration, RUET, 17 November 2026",
+      "image": "/projects/room.jpg",
+      "position": "50% 60%"
+    },
+    {
+      "role": "Machine Learning Researcher",
+      "caption": "Machine learning session, Department of CSE, RUET, 2025",
+      "image": "/gallery/ruet-ml-session-1.jpg",
+      "position": "50% 40%"
+    },
+    {
+      "role": "Community Organiser",
+      "caption": "Tree plantation drive, Rajshahi, 2024",
+      "image": "/gallery/tree-plantation-4.jpg",
+      "position": "50% 60%"
+    }
+  ]
 }

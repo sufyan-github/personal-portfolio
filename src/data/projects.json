@@ -16,7 +16,13 @@
     "github_url": "",
     "demo_url": "",
     "image_url": "/projects/room.jpg",
-    "impact": []
+    "impact": [],
+    "details": [
+      "Proposal on 22 August 2026, demonstration on 17 November 2026",
+      "Team of ten RUET students",
+      "Runs on a Raspberry Pi 5 with ESP32 switching",
+      "Six seating zones, each switched on its own"
+    ]
   },
   {
     "id": "p10",
@@ -34,7 +40,12 @@
     "demo_url": "",
     "image_url": "/projects/nexus.jpg",
     "impact": [],
-    "role": "Project Lead"
+    "role": "Project Lead",
+    "details": [
+      "About 250 students reached",
+      "Three schools in Rajshahi",
+      "Supported by the IID Policy Action Award"
+    ]
   },
   {
     "id": "p18",
@@ -53,7 +64,13 @@
     "github_url": "https://github.com/sufyan-github/bangla-iot-lab",
     "demo_url": "",
     "image_url": "/projects/lab.jpg",
-    "impact": []
+    "impact": [],
+    "details": [
+      "53 step-by-step lessons",
+      "More than 70 electronic parts",
+      "Bangla and English",
+      "Runs in the browser with no hardware"
+    ]
   },
   {
     "id": "p19",
@@ -71,7 +88,12 @@
     "github_url": "https://github.com/sufyan-github/IoT-Explorer-Code",
     "demo_url": "",
     "image_url": "/projects/book.jpg",
-    "impact": []
+    "impact": [],
+    "details": [
+      "Two volumes and 56 chapters",
+      "142 compiled ESP32 programs",
+      "A shorter companion book for the school kit"
+    ]
   },
   {
     "id": "p16",
@@ -87,10 +109,15 @@
     "year": "2026",
     "featured": true,
     "github_url": "https://github.com/sufyan-github/ruet-iot-club-75338f35",
-    "demo_url": "",
+    "demo_url": "https://ruetiotclub.org",
     "image_url": "/projects/ric.jpg",
     "impact": [],
-    "role": "Designer and developer"
+    "role": "Designer and developer",
+    "details": [
+      "Event registration and courses",
+      "Certificates that anyone can verify",
+      "Separate admin and moderator dashboards"
+    ]
   },
   {
     "id": "p20",
@@ -108,7 +135,12 @@
     "github_url": "",
     "demo_url": "",
     "image_url": "/projects/care.jpg",
-    "impact": []
+    "impact": [],
+    "details": [
+      "Climate training for young people, with a Bangla module",
+      "Climate camp",
+      "District dialogue with public offices"
+    ]
   },
   {
     "id": "p14",

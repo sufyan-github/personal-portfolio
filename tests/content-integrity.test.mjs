@@ -21,7 +21,7 @@ test('public profile reflects confirmed career transitions',()=>{
  assert.equal(experience.find(e=>e.company==='Aachol Foundation').period,'July 2025 – June 2026');
  assert.equal(experience.find(e=>e.company==='RUET Computing Society').period,'November 2025 – June 2026');
  assert.equal(experience.find(e=>e.company==='The Earth').period,'April 2026 – Present');
- assert.match(data('hero').summary,/degree conferred August 2026; CGPA 3.60\/4.00/);
+ for(const name of ['hero','impact_stats']) assert.doesNotMatch(JSON.stringify(data(name)),/CGPA/,`${name}: CGPA belongs on the CV page only`);
  assert.match(data('education')[0].period,/Degree conferred 11 August 2026 · 2024 examination/);
  for(const name of ['hero','education','activities','timeline','faq','ai_profile','impact_stats']){
   assert.doesNotMatch(JSON.stringify(data(name)),/[Gg]raduat(ed|ion year) 2024|graduated in .* 2024/,`${name}: outdated graduation wording`);

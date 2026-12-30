@@ -1,115 +1,139 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Code2, GraduationCap, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Languages, MapPinned } from "lucide-react";
+import AchievementSlider from "@/components/AchievementSlider";
+import { DetailDialog, type Detail } from "@/components/DetailDialog";
+import ProfileLinks from "@/components/ProfileLinks";
 import { useContent } from "@/lib/contentClient";
+import { orgInitials, orgLogo } from "@/lib/orgLogos";
+import type { Social } from "@/lib/socials";
 import publicationsFallback from "@/data/publications.json";
-import projectsFallback from "@/data/projects.json";
 import timelineFallback from "@/data/timeline.json";
+import learningFallback from "@/data/learning.json";
+import heroData from "@/data/hero.json";
 
-interface Publication { title: string; conference: string; year: string; type: string }
-interface Project { id: string; title: string; description: string; year: string; featured: boolean; project_type: string }
-interface Milestone { year: string; title: string; org: string }
+interface Publication {
+  title: string; authors: string[]; conference: string; year: string; type: string; description: string;
+  problem?: string; methodology?: string; impact?: string; keywords?: string[]; paperUrl?: string; scholarUrl?: string;
+}
+interface Milestone { year: string; title: string; org: string; description?: string }
 
-const firstSentence = (text: string) => {
-  const match = text.match(/^.*?[.!?](\s|$)/);
-  return (match ? match[0] : text).trim();
+const THESIS: Detail = {
+  title: "CNN-BiLSTM intrusion detection with adversarial defense and SHAP explainability",
+  meta: "Undergraduate thesis, RUET CSE, 2026",
+  image: "/projects/thesis.png",
+  imageContain: true,
+  body: "The thesis trains a CNN-BiLSTM network-intrusion detector, attacks it with FGSM, BIM and PGD, and uses SHAP explanations to understand and strengthen it. Supervised by Md. Azmain Yakin Srizon.",
+  tags: ["Python", "CNN-BiLSTM", "SHAP", "IBM ART", "CIC-IDS2017"],
 };
 
-const cardClass =
-  "group flex h-full flex-col rounded-2xl border border-border bg-card/60 p-6 backdrop-blur-sm transition-colors hover:border-primary/50";
+const cleanOrg = (org: string) => org.replace(/\s*·?\s*CGPA.*$/i, "");
+const card = "flex flex-col rounded-3xl border border-border bg-card p-5 sm:p-6";
+const row = "flex w-full items-center gap-3 rounded-2xl p-2 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-function MoreLink({ to, children }: { to: string; children: string }) {
+function Mark({ name }: { name: string }) {
+  const logo = orgLogo(name);
   return (
-    <Link to={to} className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-primary hover:underline underline-offset-4">
-      {children} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-    </Link>
+    <span className="grid h-14 w-20 shrink-0 place-items-center rounded-xl border border-border bg-white p-1.5 font-bold text-[#2f6a1c]">
+      {logo ? <img src={logo} alt="" className="max-h-11 max-w-[68px] object-contain" /> : orgInitials(name)}
+    </span>
   );
 }
 
-/** Home-page summary: latest research, thesis, two projects and recent milestones. */
+/** Research, thesis, current learning, milestones and photos. Details open in a dialog. */
 export function HomeHighlights() {
   const { value: publications } = useContent<Publication[]>("publications", publicationsFallback as Publication[]);
-  const { value: projects } = useContent<Project[]>("projects", projectsFallback as Project[]);
   const { value: timeline } = useContent<Milestone[]>("timeline", timelineFallback as Milestone[]);
+  const { value: learning } = useContent("learning", learningFallback);
+  const { value: hero } = useContent<{ socials: Social[] }>("hero", heroData as { socials: Social[] });
+  const [detail, setDetail] = useState<Detail | null>(null);
 
-  const latest = publications[0];
-  // The lead projects have their own section above; these two are also in development.
-  const featured = projects.filter((project) => ["p13", "p15"].includes(project.id)).slice(0, 2);
-  const milestones = [...timeline].reverse().slice(0, 3);
+  const milestones = [...timeline].reverse().slice(0, 4);
+  const scholarly = (hero.socials ?? []).filter((link) => ["scholar", "orcid", "researchgate", "ieee"].includes(link.type));
+
+  const openPaper = (paper: Publication) =>
+    setDetail({
+      title: paper.title,
+      meta: `${paper.type}, ${paper.conference}`,
+      body: paper.description,
+      points: [paper.problem, paper.methodology, paper.impact].filter(Boolean) as string[],
+      tags: paper.keywords,
+      links: [
+        ...(paper.paperUrl ? [{ label: "Read paper", href: paper.paperUrl }] : []),
+        ...(paper.scholarUrl ? [{ label: "Google Scholar", href: paper.scholarUrl }] : []),
+      ],
+    });
 
   return (
-    <section id="highlights" className="py-12 md:py-20" aria-labelledby="highlights-heading">
-      <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <div className="mb-10">
-          <h2 id="highlights-heading" className="text-3xl md:text-4xl font-bold font-display mb-3">Highlights</h2>
-          <p className="text-muted-foreground max-w-2xl">
-            A short tour. Each card opens the page with the full details.
-          </p>
-        </div>
+    <section id="highlights" className="py-12 md:py-16" aria-labelledby="highlights-heading">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 id="highlights-heading" className="mb-6 text-3xl font-bold md:text-4xl">Highlights</h2>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {latest && (
-            <article className={cardClass}>
-              <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold  text-primary">
-                <BookOpen className="h-4 w-4" aria-hidden="true" /> Research
-              </p>
-              <h3 className="text-lg font-semibold leading-snug mb-2">{latest.title}</h3>
-              <p className="text-sm text-muted-foreground">
-                {latest.type} · {latest.conference} · {latest.year}
-              </p>
-              <p className="text-sm text-muted-foreground mt-3">
-                {publications.length} {publications.length === 1 ? "publication" : "publications and abstracts"} in total.
-              </p>
-              <MoreLink to="/research">All research</MoreLink>
-            </article>
-          )}
-
-          <article className={cardClass}>
-            <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold  text-primary">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Undergraduate thesis
-            </p>
-            <h3 className="text-lg font-semibold leading-snug mb-2">CNN-BiLSTM intrusion detection with adversarial defense and SHAP explainability</h3>
-            <p className="text-sm text-muted-foreground">Supervised by Md. Azmain Yakin Srizon, Department of CSE, RUET.</p>
-            <MoreLink to="/research#thesis">About the thesis</MoreLink>
-          </article>
-
-          <article className={`${cardClass} md:col-span-2 lg:col-span-1`}>
-            <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold  text-primary">
-              <Code2 className="h-4 w-4" aria-hidden="true" /> Also building
-            </p>
-            <ul className="space-y-4">
-              {featured.map((project) => (
-                <li key={project.id}>
-                  <h3 className="font-semibold leading-snug">{project.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-1">{firstSentence(project.description)}</p>
+        <div className="grid gap-4 lg:grid-cols-3">
+          <div className={card}>
+            <h3 className="mb-2 text-xl font-bold">Research papers</h3>
+            <ul className="-mx-2">
+              {publications.slice(0, 3).map((paper) => (
+                <li key={paper.title}>
+                  <button type="button" aria-haspopup="dialog" onClick={() => openPaper(paper)} className={row}>
+                    <span className="min-w-0 flex-1">
+                      <span className="line-clamp-2 font-semibold leading-snug">{paper.title}</span>
+                      <span className="text-sm text-muted-foreground">{paper.conference}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  </button>
                 </li>
               ))}
             </ul>
-            <MoreLink to="/projects">All projects</MoreLink>
-          </article>
+            <ProfileLinks links={scholarly} variant="icon" className="mt-auto pt-3" />
+          </div>
+
+          <button type="button" aria-haspopup="dialog" onClick={() => setDetail(THESIS)} className={`${card} group gap-3 text-left transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}>
+            <span className="grid h-40 w-full flex-1 place-items-center rounded-2xl border border-border bg-white p-3">
+              <img src="/projects/thesis.png" alt="Pipeline diagram from the thesis" loading="lazy" className="max-h-40 w-full object-contain" />
+            </span>
+            <span className="text-xl font-bold">Undergraduate thesis</span>
+            <span className="text-muted-foreground">Detecting network attacks with AI, then testing how that AI can be fooled.</span>
+          </button>
+
+          <div className={card}>
+            <h3 className="mb-2 text-xl font-bold">Learning now</h3>
+            <ul className="grid flex-1 content-between gap-3">
+              {learning.items.map((item) => (
+                <li key={item.title} className="flex items-start gap-3">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-border bg-white p-1.5 text-[#2f6a1c]">
+                    {/cloud/i.test(item.title) ? <img src="/logos/aws.svg" alt="AWS" className="max-h-full" /> : /gis/i.test(item.title) ? <MapPinned className="h-6 w-6" aria-hidden="true" /> : <Languages className="h-6 w-6" aria-hidden="true" />}
+                  </span>
+                  <span>
+                    <span className="block font-semibold leading-snug">{item.title}</span>
+                    <span className="block text-sm leading-snug text-muted-foreground">{item.description}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {milestones.length > 0 && (
-          <div className="mt-6 rounded-2xl border border-border bg-card/60 p-6 backdrop-blur-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <h3 className="inline-flex items-center gap-2 font-semibold">
-                <GraduationCap className="h-5 w-5 text-primary" aria-hidden="true" /> Recent milestones
-              </h3>
-              <Link to="/cv" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4">
-                Full CV <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <ol className="grid gap-4 md:grid-cols-3">
+        <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div className={card}>
+            <h3 className="mb-2 text-xl font-bold">Recent milestones</h3>
+            <ol className="-mx-2 grid flex-1 content-between">
               {milestones.map((item) => (
-                <li key={`${item.year}-${item.title}`} className="border-l-2 border-primary/40 pl-4">
-                  <p className="text-xs font-semibold text-primary">{item.year}</p>
-                  <p className="font-medium leading-snug mt-1">{item.title}</p>
-                  <p className="text-sm text-muted-foreground">{item.org}</p>
+                <li key={`${item.year}-${item.title}`}>
+                  <button type="button" aria-haspopup="dialog" className={row} onClick={() => setDetail({ title: item.title, meta: `${cleanOrg(item.org)}, ${item.year}`, body: item.description ?? "" })}>
+                    <Mark name={item.org} />
+                    <span className="min-w-0">
+                      <span className="block font-semibold leading-snug">{item.title}</span>
+                      <span className="block text-sm text-muted-foreground">{cleanOrg(item.org)}, {item.year}</span>
+                    </span>
+                  </button>
                 </li>
               ))}
             </ol>
           </div>
-        )}
+          <div aria-label="Photos from events" role="group"><AchievementSlider /></div>
+        </div>
       </div>
+      <DetailDialog detail={detail} onClose={() => setDetail(null)} />
     </section>
   );
 }

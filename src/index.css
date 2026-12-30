@@ -83,9 +83,9 @@ All colors MUST be HSL.
     font-family: "Amiri Quran", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Traditional Arabic", serif;
     font-weight: 400;
     /* Fluid responsive sizing: 1.25rem → 1.875rem */
-    font-size: clamp(1.25rem, 0.95rem + 1.4vw, 1.875rem);
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
     /* Arabic needs generous line-height for diacritics (harakat) */
-    line-height: 1.85;
+    line-height: 1.6;
     letter-spacing: 0;
     /* Better Arabic shaping & ligatures */
     font-feature-settings: "liga" 1, "calt" 1, "ccmp" 1, "mark" 1, "mkmk" 1;
@@ -101,8 +101,7 @@ All colors MUST be HSL.
 
   @media (max-width: 480px) {
     .bismillah-text {
-      white-space: normal;
-      line-height: 2;
+      line-height: 1.5;
     }
   }
 }
@@ -353,27 +352,14 @@ All colors MUST be HSL.
 /* Room for the fixed menu plus the sticky "On this page" bar. */
 html { scroll-padding-top: 8rem; }
 
-/* Meadow scenery */
-.hero-hills { position: absolute; inset-inline: 0; top: 390px; height: 330px; background: url("/theme/hills.webp") 50% 0 / cover; -webkit-mask: linear-gradient(#000 42%, transparent 94%); mask: linear-gradient(#000 42%, transparent 94%); }
-.page-hills { position: absolute; inset-inline: 0; bottom: 0; height: 150px; background: url("/theme/hills.webp") 50% 4% / cover; }
-.footer-hills { position: absolute; inset-inline: 0; bottom: 0; height: clamp(150px, 19vw, 230px); background: url("/theme/hills.webp") 50% 0 / cover; }
-.hills-low { position: absolute; inset: auto 0 0; height: 190px; opacity: 0.45; background: url("/theme/hills.webp") 50% 0 / cover; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
-.dark :is(.hero-hills, .page-hills, .footer-hills) { filter: brightness(0.55) saturate(0.85); }
-.hero-card { position: absolute; overflow: hidden; border-radius: 26px; box-shadow: var(--shadow-elevation); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.hero-card-photo { width: 174px; height: 214px; left: calc(50% - 170px); top: 24px; background: linear-gradient(#8fc46f, #4d9a31); transform: rotate(-8deg); }
-.hero-card-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; padding-top: 12px; }
-.hero-card-dark { width: 164px; height: 200px; left: calc(50% + 4px); top: 32px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; background: hsl(88 17% 15%); color: #fff; transform: rotate(8deg); }
-.hero-fan:hover .hero-card-photo { transform: rotate(-3deg) translateX(-8px); }
-.hero-fan:hover .hero-card-dark { transform: rotate(3deg) translateX(8px); }
-@media (min-width: 640px) {
-  .hero-hills { top: 400px; }
-  .hero-card-photo { width: 226px; height: 270px; left: calc(50% - 224px); }
-  .hero-card-dark { width: 212px; height: 254px; left: calc(50% + 6px); padding: 24px; }
-  .page-hills { height: 175px; }
-}
-
 /* The meadow theme has no blurred colour blobs behind sections. */
 section .blur-3xl { display: none; }
-@media (max-width: 639px) {
-  .hero-hills { top: 385px; height: 215px; -webkit-mask: linear-gradient(#000 55%, transparent 98%); mask: linear-gradient(#000 55%, transparent 98%); }
-}
+
+/* Photo scenes behind the home hero and the page headers. */
+.hero-scene { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
+.hero-scene.is-on { opacity: 1; animation: scene-drift 9s ease-out both; }
+.hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, hsl(95 24% 7% / 0.97) 28%, hsl(95 24% 7% / 0.7) 55%, hsl(95 24% 7% / 0.15)); }
+.hero-portrait { background: linear-gradient(#9ccb7f, #4d9a31); }
+@keyframes scene-drift { from { transform: scale(1.09); } to { transform: scale(1.01); } }
+@media (max-width: 1023px) { .hero-shade { background: hsl(95 24% 7% / 0.76); } }
+@media (prefers-reduced-motion: reduce) { .hero-scene.is-on { animation: none; } }

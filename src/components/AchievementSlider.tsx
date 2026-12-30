@@ -271,7 +271,7 @@ const AchievementSlider: React.FC = () => {
                 className={`block rounded-full transition-all duration-300 ${
                   i === current
                     ? "w-8 h-3 bg-primary ring-2 ring-primary/50"
-                    : "w-3 h-3 bg-white/30 group-hover:bg-white/50"
+                    : "w-3 h-3 bg-foreground/25 group-hover:bg-foreground/50"
                 }`}
               />
             </button>

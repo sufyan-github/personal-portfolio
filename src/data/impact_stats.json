@@ -1,18 +1,18 @@
 [
   {
-    "value": "2026",
-    "label": "RUET Degree Conferred"
+    "value": "87",
+    "label": "days from proposal to a working smart classroom"
+  },
+  {
+    "value": "~250",
+    "label": "students reached by Project NEXUS"
+  },
+  {
+    "value": "53",
+    "label": "lessons built into Bangla IoT Lab"
   },
   {
     "value": "2",
-    "label": "ICCiT 2024 Papers"
-  },
-  {
-    "value": "AI/ML",
-    "label": "Core Focus"
-  },
-  {
-    "value": "3.60",
-    "label": "Final CGPA / 4.00"
+    "label": "papers at IEEE ICCIT 2024"
   }
 ]

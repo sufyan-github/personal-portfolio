@@ -74,7 +74,7 @@ const Navigation: React.FC = () => {
     if (!highlight) return false;
     const [path, anchor] = href.split("#");
     if (anchor) return pathname === (path || "/") && hash === `#${anchor}`;
-    return pathname === path && !(path === "/" && hash === "#contact");
+    return pathname === path && !items.some((item) => item.href === `${pathname}${hash}` && hash);
   };
 
   return (
@@ -109,7 +109,7 @@ const Navigation: React.FC = () => {
                 <li key={item.href}>
                   <Link
                     to={item.href}
-                    className={`relative block px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
+                    className={`relative block px-3 xl:px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
                       active ? "bg-[hsl(var(--band))] text-[hsl(var(--band-foreground))]" : "text-foreground/80 hover:bg-background hover:text-foreground"
                     }`}
                     aria-current={active ? "page" : undefined}

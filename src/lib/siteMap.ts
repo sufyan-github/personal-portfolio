@@ -24,12 +24,15 @@ export const PAGES: PageInfo[] = [
 /** Default menu: the pages, then a jump to the contact form. */
 export const DEFAULT_MENU = [
   ...PAGES.map(({ path, label }) => ({ name: label, href: path })),
+  { name: "Skills", href: "/cv#skills" },
+  { name: "Certificates", href: "/cv#certifications" },
   { name: "Contact", href: "/#contact" },
 ];
 
 // Section anchors, in page order. Each id must match an element id on that page.
 export const SECTIONS: SectionInfo[] = [
   { id: "home", label: "Home", path: "/" },
+  { id: "work", label: "Work", path: "/" },
   { id: "about", label: "About", path: "/" },
   { id: "highlights", label: "Highlights", path: "/" },
   { id: "contact", label: "Contact", path: "/" },

@@ -49,7 +49,7 @@ export const ScrollProgress = () => {
 
       {/* Section Indicators - Right Side */}
       {sections.length >= 3 && (
-      <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-2">
+      <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden xl:flex flex-col gap-2">
         {sections.map((section, index) => (
           <button
             key={section.id}

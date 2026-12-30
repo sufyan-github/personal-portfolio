@@ -1,6 +1,11 @@
 /** Real logos by organisation name. Used when the saved content has no logo,
  *  or still points at the old generic picture. */
 const LOGOS: [RegExp, string][] = [
+  [/scalius/i, "/logos/scalius.png"],
+  [/computer council|\bBCC\b/i, "/logos/bcc.png"],
+  [/brain ?station/i, "/logos/bs23.png"],
+  [/jaago/i, "/logos/jaago.png"],
+  [/artificial intelligence bangladesh|\bAI Bangladesh\b/i, "/logos/aibd.jpg"],
   [/youth for care/i, "/logos/yfc.png"],
   [/earth/i, "/logos/earth.png"],
   [/iot club/i, "/logos/ric.png"],

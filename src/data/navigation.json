@@ -21,6 +21,14 @@
       "href": "/cv"
     },
     {
+      "name": "Skills",
+      "href": "/cv#skills"
+    },
+    {
+      "name": "Certificates",
+      "href": "/cv#certifications"
+    },
+    {
       "name": "Activities",
       "href": "/activities"
     },

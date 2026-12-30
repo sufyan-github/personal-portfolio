@@ -95,7 +95,6 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="footer-hills" aria-hidden="true" />
     </footer>
   );
 }
